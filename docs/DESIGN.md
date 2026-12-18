@@ -131,8 +131,9 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 
 | Component | Specification | Status |
 |---|---|---|
-| Button, primary | `accent` background, white text, hover `accent-hover`, pressed `accent-pressed`, 8px radius, minimum height 44px | [A] colors and radius, [P] height |
-| Button, secondary | `foreground` text with a border. Border color must give at least 3:1 against the background, so `line` alone is not enough. Exact color chosen in T12. | [P] |
+| Button, primary | `accent` background, white text, hover `accent-hover`, pressed `accent-pressed`, 8px radius, 44px minimum height, with a transparent 1px border so both variants have the same size | [A] |
+| Button, secondary | `foreground` text with a 1px `field` border (4.76:1 on white, 4.55:1 on `surface`). On hover the text and border turn `accent`, and when pressed `accent-pressed`. No fill. | [A] |
+| Button, both variants | Geist Sans at the body size, weight 500, 24px side padding, 8px vertical padding (so wrapped text keeps its spacing) and a 150ms color transition (none for visitors who prefer reduced motion). It renders a link (`<a>`) when given an `href`, and otherwise a `<button>` that defaults to `type="button"`. Implemented in `src/components/ui/Button.tsx` (T12, `408f79a`). | [A] |
 | Tag | `accent-soft` background, `accent` text, Geist Mono 14px, 6px radius | [A] |
 | Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow | [A] |
 | Link | `accent` color, underlined on hover and focus | [P] |
@@ -248,6 +249,7 @@ public/                     images, icons, documents
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
 | Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). Nothing renders them yet, so they cannot be checked visually until the page shell (T15). |
+| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). It cannot be checked visually until the page shell (T15). |
 | Other components, sections, navbar, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
@@ -265,6 +267,7 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 | O10 | Display order and any featured project among the five projects. | Projects section |
 | O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
 | O12 | Spacing between items in non-grid lists such as Experience and Education. This is the part of the original O8 that is still undecided. Items in a grid use the 24px grid gap (O5). To be proposed in the Experience task. | Experience and Education sections |
+| O13 | Style of a disabled button. It is not specified, so a disabled button currently looks the same as an enabled one. To be proposed when the contact form needs it. | Contact form (T27) |
 
 ### Resolved decisions
 
