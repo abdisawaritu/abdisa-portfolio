@@ -19,7 +19,7 @@ Personal content (biography, project descriptions, dates, links) is not stored h
 - **[A]** Not allowed: dark mode, gradients, 3D effects, particles, skill bars, testimonials, a database, a blog.
 - **[A]** No vague headline counters (for example "2+ Experience" or "100+ Commits").
 - **[A]** The section list and structure in section 9 are fixed.
-- **[P]** No decorative animation. Short color transitions only (150ms or less).
+- **[P]** No decorative animation. Short color transitions only (150ms or less). One exception, approved by the owner on 2026-12-18 (O14): the fade between the rotating phrases of the Hero introduction, which must follow the rules in section 9.
 
 ## 2. Technology and constraints
 
@@ -148,7 +148,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Mobile menu | The navigation for screens below 768px, in `src/components/layout/MobileMenu.tsx` (T17, `7550b52`), rendered by the Navbar. It is a disclosure button and a panel with the same six links. The behavior and look are in section 8. It is the only client component so far. The links reach it as plain `{ label, href }` data from the server-rendered Navbar, and no third-party library is used. | [A] button look, [P] behavior and panel |
 | Focus ring | 2px solid `accent`, 2px offset on `:focus-visible` (already in `globals.css`). On the footer it uses `footer-focus`. | [A] |
 | Icons | Inline SVG only, no icon library | [P] |
-| Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`) | [A] |
+| Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`). The one exception is the fade between the Hero's rotating phrases (section 9, O14), which also stops for visitors who prefer reduced motion. | [A] |
 
 ## 8. Navigation
 
@@ -174,7 +174,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Section | Anchor id | Background | Layout on the 12-column grid | Status |
 |---|---|---|---|---|
 | Navbar | none | `background` | Full width bar, content inside the container | [A] section, [P] details |
-| Hero | `hero` | `background` | Text in columns 1 to 8. Optional photo in columns 9 to 12 if one is provided. | [A] section, [P] layout |
+| Hero | `hero` | `background` | Text in columns 1 to 8 and the owner's photo in columns 9 to 12, from 768px. Below 768px it is one full-width column. Details below the table. | [A] section, photo and responsive layout, [P] other details |
 | About | `about` | `surface` | Text in columns 1 to 8. Languages are shown here. | [A] section and languages, [P] layout |
 | Skills | `skills` | `background` | Category cards containing tags. No levels or bars. | [A] section, [P] layout |
 | Projects | `projects` | `surface` | Cards: one column on mobile, two on desktop. | [A] section, [P] layout |
@@ -184,6 +184,37 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Footer | none | `footer` | `footer-text` on `footer`, copyright and the same links as the navbar. | [A] section, [P] details |
 
 **[A]** Page shell (T15, `38ff47d`): `src/app/page.tsx` renders `<main id="main">` with seven empty `Section` wrappers in the order Hero, About, Skills, Projects, Experience, Education and Contact. Their ids and backgrounds follow the table above, alternating `background` and `surface` and starting with `background`. The wrappers have no headings and no text of their own, and each one is replaced by its section component as that section is built. **[P]** The navbar and footer belong to the root layout (`src/app/layout.tsx`), outside `<main>`.
+
+### Hero
+
+**[A] Implemented and tested in T19 (`3204f36`):** `src/components/sections/Hero.tsx` is a Server Component that renders `Section id="hero"` on `background`, labelled by its H1 through `aria-labelledby`. The H1 is the profile name and is the page's only H1. Under it is a role line (`profile.role`, "Full-Stack AI Developer", O9) in the Heading 3 style in `muted` (20px, 24px from 1024px, weight 600). A summary paragraph and up to two Buttons are shown only when they have content, so an empty paragraph or an unlabeled button never appears. `src/app/page.tsx` passes `null` for all three for now, so the real page shows only the H1 and the role line. The text sits in columns 1 to 8 from 768px (`md:grid-12` with `md:col-span-8`) and fills the full width below 768px as a plain block. The grid does not start earlier because its eleven 24px gaps (in `rem`) are wider than the 320px content area once the visitor enlarges the text size to 150%.
+
+**[A] Approved by the owner on 2026-12-18 (O14):**
+
+- The responsive layout above (`md:grid-12`, full width below 768px).
+- The Hero spacing: 8px from the H1 to the line under it, 24px from that line to the summary, 32px from the summary to the buttons, and 16px between the two buttons. The buttons wrap onto a second row when they do not fit. The owner called these values "O12". O12 in section 16 is about spacing in non-grid lists such as Experience and Education, so these four gaps are recorded as O14 and O12 stays open.
+- The owner's professional photo in the right column (columns 9 to 12). O11 is resolved.
+- The Hero content: the H1 "Abdisa Waritu"; a rotating introduction with the three phrases "I am a Software Engineer", "I am a Computer Engineer" and "I am a Full-Stack AI Developer" (the role keeps the O9 wording); a one-sentence professional summary written by the owner (it goes into `profile.summary` when implemented and is not copied here); a primary button "View Projects" that links to `#projects`; a secondary button "Contact Me" that links to `#contact`.
+- The rotating introduction changes automatically and continuously with a smooth, professional transition that stays readable and is not distracting. It respects the visitor's reduced-motion preference. It is the one exception to the no-decorative-animation principle (section 1).
+- A group of social icons for GitHub, LinkedIn, Telegram and X (Twitter), in that order. The icons are recognizable and consistent with the design system. Each links to its own profile and external profiles open in a new tab safely. Each has an accessible label for screen readers, a visible keyboard focus state and a hover state.
+- The photo uses a responsive image treatment, keeps its aspect ratio and has meaningful alt text. No placeholder and no generated photo is used.
+- The responsive behavior and the accessibility standards of section 10 stay unchanged.
+
+**Not implemented yet.** The layout and spacing above are in the code. The content, the rotating introduction, the social icons and the photo are not, because they wait for the owner's files, URLs and answers:
+
+- **[O]** Social profile URLs (O15). The project data has none: `links.github` and `links.linkedin` are `null` and there is no Telegram or X field. None may be invented or copied from the owner's previous portfolio.
+- **[O]** The photo file, where to save it and its alt text (O16). `public/images/profile/` exists but is empty, and no suitable photo is anywhere in the project.
+- **[O]** The rotating-line decisions in O17.
+
+**[P] Proposed implementation (the owner can change it):**
+
+- **Rotating line.** It replaces the static role line, in the same place and style. `profile.role` stays in the data for other uses. It is a small client component, `src/components/ui/RotatingText.tsx`. Each phrase stays about 3.5 seconds and the change is a 500ms cross-fade of opacity only, with no movement. All phrases sit stacked in one grid cell, so the line is always as tall as the longest phrase and the page below never shifts.
+- **Screen readers.** The rotating display is hidden from assistive technology. A visually hidden list holds all three phrases, so they are read once and a change is never announced (no live region).
+- **Pause control.** A small icon button (pause and play, 44px target, labelled "Pause rotating text" and "Play rotating text") sits next to the line. Text that updates by itself for more than 5 seconds beside other content needs a way to pause it (WCAG 2.2.2, Level A), and the target is Level AA.
+- **Reduced motion.** For visitors who prefer reduced motion the text does not rotate and the pause control is not shown. All three phrases stay visible, stacked on separate lines. The first phrase alone is the alternative (O17).
+- **Social icons.** A row under the buttons with 32px above it. Each icon is a 44px square target with a 24px glyph and 8px between icons, in `foreground` and `accent` on hover with the 150ms color transition, plus the global focus ring. The group is a list labelled "Social media". Each link has `target="_blank"` and `rel="noopener noreferrer"`, and an accessible name such as "GitHub (opens in a new tab)". The glyph is an inline SVG that is hidden from assistive technology, in one color (no brand colors). The glyphs are copied from an open-licensed icon set with a license note in a code comment, with no new package (section 7, Icons). A link is rendered only when its URL has been provided.
+- **Photo.** It uses `next/image` with the file in `public/images/profile/` and its real pixel size, so the aspect ratio is kept and nothing is cropped. It has the `rounded-card` radius, no border and no drop effects. It is above the fold, so it loads eagerly with `fetchPriority="high"` (`priority` is deprecated in Next.js 16). It takes columns 9 to 12 from 768px, centered vertically against the text, and sits below the text on mobile, so reading order and Tab order follow the visual order.
+- **Data.** `SocialLinks` gets `telegram` and `x` (both pending), `ImageAsset` gets `width` and `height`, and a new `src/data/hero.ts` holds the phrases, the two buttons and the photo. The summary goes into `profile.summary`. The code comment in `Hero.tsx` that calls the spacing "O12" is corrected in the same commit.
 
 ## 10. Accessibility
 
@@ -199,6 +230,7 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 - Form fields have visible labels, programmatic error messages and an announced success message.
 - The page works at 320px width and at 200% zoom.
 - Motion respects `prefers-reduced-motion`.
+- **[P]** Text that updates by itself for more than 5 seconds beside other content can be paused (WCAG 2.2.2). This applies to the Hero's rotating introduction (section 9).
 - `lang="en"` on the `html` element (already set).
 
 ## 11. Content rules that constrain the design
@@ -259,16 +291,18 @@ public/                     images, icons, documents
 |---|---|
 | Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
-| Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). Used so far by Section (`text-h2`, `text-label`) and Tag (`text-label`). No component uses `text-h1` or `text-h3` yet. |
-| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button and SkipLink (`rounded-button`), Card (`card-padding`, `rounded-card`), Tag (`rounded-tag`) and the form fields (`rounded-field`). No component uses `grid-12` yet. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
+| Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). Used so far by Section (`text-h2`, `text-label`), Tag (`text-label`) and the Hero (`text-h1`, `text-h3`, T19). |
+| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button and SkipLink (`rounded-button`), Card (`card-padding`, `rounded-card`), Tag (`rounded-tag`) and the form fields (`rounded-field`). The Hero uses `grid-12` from 768px as `md:grid-12` (T19). The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
 | Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). SkipLink done in T15 (`38ff47d`). Navbar done in T16 (`3251064`) and MobileMenu in T17 (`7550b52`), see section 8. Container and Section are rendered by the page shell, still without any content. |
-| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). No section uses them yet, so they cannot be checked visually until the sections are built. |
+| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). The Hero imports Button (T19) and was checked in the browser with temporary test content that was not committed. The real page shows no button until the owner's labels are added. Tag, Card, TextField and TextArea have no user yet, so they cannot be checked visually until the sections are built. |
 | Navbar checks (T16) | Checked in headless Chrome at 320, 767, 768, 1024 and 1440px, 89 checks: sticky 64px bar, the links switch at exactly 768px, real clicks on all six links, the brand click and a repeated click on the same link all land correctly (section 80px from the top, below the bar), Tab order is skip link, brand, then the six links with a 2px focus ring inside the bar, and the console has no warnings. |
 | Mobile menu checks (T17) | Checked in headless Chrome at 320, 375, 767, 768 and 1024px and in a 320x300px viewport, 47 checks: the button shows below 768px and the inline links from 768px, `aria-expanded` and `aria-controls` are correct and the closed panel is not exposed, mouse and keyboard-only opening, Tab through the six links with a 2px focus ring, Escape from a link, from the button and from the page body returns focus to the button, selecting a section by mouse or keyboard closes the menu and lands it 80px below the bar, the brand closes the menu, the panel scrolls on a short screen with the last link's focus ring fully visible, reduced motion, the not-found page, and a clean console. |
-| Other components (footer), sections | Not started |
-| `src/app/page.tsx` | Page shell done in T15 (`38ff47d`), see section 9. The starter page and all of its `dark:` classes are gone. The page has no heading yet, so its single `h1` arrives with the Hero. Checked in headless Chrome at 320, 768, 1024 and 1440px: the skip link is the first Tab stop, nothing overflows horizontally and the console has no warnings. The starter SVGs in `public/` are no longer used. Removing them is a later task and needs the owner's approval. |
+| Hero section (T19, `3204f36`) | Structure done, see section 9: the H1, the role line, an optional summary and optional buttons in columns 1 to 8 from 768px. The approved enhancements (rotating introduction, summary, buttons, social icons and photo) are not implemented yet. They wait for the owner's photo and profile URLs (O15, O16) and the rotating-line decisions (O17). |
+| Hero checks (T19) | Checked in headless Chrome at 320, 767, 768, 1024 and 1440px, plus a 640px 200% zoom case, 198 checks, using temporary test routes (deleted, never committed) for the summary and button states: one `h1`; type sizes, weights and colors; the 8, 24, 32 and 16px gaps; the text column equals columns 1 to 8 from 768px and the full width below; the section is labelled by the H1; no focusable element in the Hero on the real page; the summary and each button appear only with content; long button labels wrap and two buttons wrap onto a second row at 320px; no horizontal overflow at the default size, at 150% text size at 320px and at 200% zoom; Tab order, the 2px focus ring and Shift+Tab; Enter and click on both buttons; hover states; reduced motion; the brand link and the `/#hero` and `/#about` links; a clean console. Observed limit: forcing only the text size to 200%, with no zoom, overflows the navbar at 320, 768 and 1024px, because the breakpoints follow the viewport width. The Hero's own content fits, except for a very long unbroken button word at 320px. |
+| Other components (footer), other sections | Not started |
+| `src/app/page.tsx` | Page shell done in T15 (`38ff47d`), see section 9. The starter page and all of its `dark:` classes are gone. The Hero (T19) later added the page's single `h1`. Checked in headless Chrome at 320, 768, 1024 and 1440px: the skip link is the first Tab stop, nothing overflows horizontally and the console has no warnings. The starter SVGs in `public/` are no longer used. Removing them is a later task and needs the owner's approval. |
 
 ## 15. Out of scope
 
@@ -282,9 +316,11 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 | O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
 | O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
 | O10 | Display order and any featured project among the five projects. | Projects section |
-| O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
-| O12 | Spacing between items in non-grid lists such as Experience and Education. This is the part of the original O8 that is still undecided. Items in a grid use the 24px grid gap (O5). To be proposed in the Experience task. | Experience and Education sections |
+| O12 | Spacing between items in non-grid lists such as Experience and Education. This is the part of the original O8 that is still undecided. Items in a grid use the 24px grid gap (O5). To be proposed in the Experience task. The four Hero gaps were decided separately (O14). | Experience and Education sections |
 | O13 | Style of a disabled button or form field. It is not specified, so a disabled button or field currently looks the same as an enabled one. To be proposed when the contact form needs it. | Contact form (T27) |
+| O15 | The owner's profile URLs for GitHub, LinkedIn, Telegram and X (Twitter). The project data has none, and none may be invented or copied from the owner's previous portfolio. | Hero social icons, and the Contact section and footer links |
+| O16 | The professional photo file (JPG, PNG or WebP), where to save it (proposed: `public/images/profile/`) and its alt text. No placeholder and no generated photo. | Hero photo |
+| O17 | Rotating-line details, with the proposals in section 9: (a) the line replaces the static role line; (b) for visitors who prefer reduced motion all three phrases stay visible and stacked, or only the first phrase; (c) a visible pause and play icon button next to the line, which WCAG 2.2.2 needs for text that changes by itself. | Hero rotating introduction |
 
 ### Resolved decisions
 
@@ -298,3 +334,5 @@ Decision IDs are not renumbered, so earlier references stay valid.
 | O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). |
 | O8 | Inside a section, the gap between the label and the heading is 8px, the gap between the heading and the content is 32px, and the label color is `muted` (#475569). | Applied by the Section component (section 7). Implemented in T11. Spacing between non-grid list items was split out as O12. |
 | O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the Hero (section 11). Not yet applied to `layout.tsx`. |
+| O11 | The Hero shows the owner's professional photo, in columns 9 to 12 (approved 2026-12-18). | The photo file and alt text are still needed (O16). Details in section 9. |
+| O14 | The Hero's responsive layout (`md:grid-12`, full width below 768px), its four gaps (8px, 24px, 32px and 16px), its final content, the group of four social icons and the rotating introduction, as an exception to the no-decorative-animation principle (approved 2026-12-18). | The layout and gaps are implemented in T19 (`3204f36`). The content, social icons, rotating introduction and photo wait for O15, O16 and O17. Details in section 9. |
