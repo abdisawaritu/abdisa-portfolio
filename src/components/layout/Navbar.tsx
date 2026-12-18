@@ -1,0 +1,73 @@
+import { navigation } from "@/data/navigation";
+import { profile } from "@/data/profile";
+import type { SectionId } from "@/types";
+import { Container } from "./Container";
+
+/*
+ * The sticky site header (docs/DESIGN.md, section 8): 64px high including its
+ * 1px `line` bottom border, with an opaque `background` (no transparency or
+ * blur). `z-40` keeps it above the page, and the skip link (`z-50`) above it.
+ * Anchor targets are not hidden under it because `globals.css` sets
+ * `scroll-padding-top: 5rem`.
+ */
+const headerClasses =
+  "sticky top-0 z-40 h-16 border-b border-line bg-background";
+
+/*
+ * The brand: the owner's name in the body size, weight 600, `foreground`. The
+ * minimum height gives a 44px touch target.
+ */
+const brandClasses =
+  "inline-flex min-h-11 items-center font-semibold text-foreground";
+
+/*
+ * A section link: body size, weight 500, `foreground`, turning `accent` on
+ * hover (the same hover as the secondary Button, 4.5:1 or better on white).
+ * The 12px side padding and 44px minimum height give a 44px touch target. The
+ * focus ring comes from the global `:focus-visible` rule.
+ */
+const linkClasses =
+  "inline-flex min-h-11 items-center px-3 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+
+/*
+ * The links are plain anchors, not `next/link`. A router link to the URL the
+ * visitor is already on does nothing, so a second click on the same section
+ * link (after scrolling away) would not scroll. A plain anchor always does.
+ * The hrefs start with `/`, so they also work from other routes, such as the
+ * not-found page, which uses the same layout.
+ */
+function sectionHref(sectionId: SectionId): string {
+  return `/#${sectionId}`;
+}
+
+/**
+ * The site header: the brand on the left, linking to the top of the page, and
+ * the section links in page order on the right. The links appear from the
+ * 768px `md` breakpoint up. Below that only the brand is shown, until the
+ * mobile menu is added. It does not track the active section (O3).
+ *
+ * The `-mr-3` on the list cancels the last link's 12px side padding, so its
+ * text lines up with the right edge of the page content.
+ */
+export function Navbar() {
+  return (
+    <header className={headerClasses}>
+      <Container className="flex h-full items-center justify-between">
+        <a href={sectionHref("hero")} className={brandClasses}>
+          {profile.name}
+        </a>
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="-mr-3 flex items-center gap-1">
+            {navigation.map((item) => (
+              <li key={item.sectionId}>
+                <a href={sectionHref(item.sectionId)} className={linkClasses}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
+    </header>
+  );
+}
