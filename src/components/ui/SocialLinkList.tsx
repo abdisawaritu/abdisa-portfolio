@@ -4,6 +4,8 @@ import { GitHubIcon, LinkedInIcon, TelegramIcon, XIcon } from "./SocialIcons";
 
 type SocialLinkListProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {
   links: SocialLinks;
+  /** `footer` is for the dark footer background; the default is for light sections. */
+  tone?: "default" | "footer";
 };
 
 type Network = {
@@ -22,13 +24,21 @@ const networks: Network[] = [
 ];
 
 /*
- * Each link is a 44px square target around a 24px glyph, in `foreground`
- * with `accent` on hover (the navbar link hover, 150ms, none for visitors who
- * prefer reduced motion). The focus ring comes from the global
- * `:focus-visible` rule in `src/app/globals.css`.
+ * Each link is a 44px square target around a 24px glyph. On light sections
+ * the glyph is `foreground` with `accent` on hover (the navbar link hover,
+ * 150ms, none for visitors who prefer reduced motion). In the footer it is
+ * `footer-text` with white on hover, because `accent` must never be used on
+ * the footer (docs/DESIGN.md, section 3). The focus ring comes from the global
+ * `:focus-visible` rule in `src/app/globals.css`, and the footer swaps it for
+ * `footer-focus`.
  */
-const linkClasses =
-  "inline-flex size-11 items-center justify-center rounded-button text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+const baseLinkClasses =
+  "inline-flex size-11 items-center justify-center rounded-button transition-colors duration-150 motion-reduce:transition-none";
+
+const toneClasses = {
+  default: "text-foreground hover:text-accent",
+  footer: "text-footer-text hover:text-white",
+};
 
 /**
  * A row of social profile icons (docs/DESIGN.md, section 9). A network is
@@ -40,6 +50,7 @@ const linkClasses =
  */
 export function SocialLinkList({
   links,
+  tone = "default",
   className,
   ...props
 }: SocialLinkListProps) {
@@ -62,7 +73,7 @@ export function SocialLinkList({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${name} (opens in a new tab)`}
-            className={linkClasses}
+            className={`${baseLinkClasses} ${toneClasses[tone]}`}
           >
             {icon}
           </a>
