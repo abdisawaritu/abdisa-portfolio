@@ -24,6 +24,7 @@ export const profile: Profile = {
     telegram: "https://t.me/abdisa092658",
     x: "https://x.com/abdisawaritu4",
   },
-  // TODO(content): public email address, pending the contact decision (docs/DESIGN.md, O1).
-  email: null,
+  // Public email address, approved by the owner on 2026-12-18 (the address of
+  // the owner's Git commits). The contact form delivery is still open (O1).
+  email: "abdisawaritu4@gmail.com",
 };

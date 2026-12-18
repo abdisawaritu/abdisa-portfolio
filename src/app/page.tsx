@@ -1,5 +1,5 @@
-import { Section } from "@/components/layout/Section";
 import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
@@ -16,11 +16,9 @@ import { skills } from "@/data/skills";
 /*
  * The page shell (docs/DESIGN.md, section 9). `<main id="main">` is the target
  * of the skip link and holds the sections in page order. The backgrounds
- * alternate between `background` and `surface`. The Hero, About, Skills,
- * Projects, Experience and Education are built; the Contact section is still
- * an empty wrapper, with no text of its own, and is replaced by its real
- * section component when it is built. The navbar and footer belong to the
- * root layout, outside `<main>`.
+ * alternate between `background` and `surface`. Every section is built: the
+ * Contact section shows the contact details, and its form (T27) comes later.
+ * The navbar and footer belong to the root layout, outside `<main>`.
  */
 export default function Home() {
   return (
@@ -39,7 +37,11 @@ export default function Home() {
       <Projects projects={projects} />
       <Experience entries={experience} />
       <Education education={education} credentials={certifications} />
-      <Section id="contact" tone="background" />
+      <Contact
+        email={profile.email}
+        location={profile.location}
+        links={profile.links}
+      />
     </main>
   );
 }
