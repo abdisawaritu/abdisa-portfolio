@@ -13,9 +13,13 @@ import type { ReactNode } from "react";
  * as Button). Typed text is `foreground` and the placeholder is `field`
  * (4.76:1 on white). The border is `field` (4.76:1 on white, 4.55:1 on the
  * `surface` background), or `error` while the field has an error.
+ *
+ * A read-only or disabled field (O13, proposed) is filled with `surface`
+ * instead of `background`, so it looks inactive while its text stays readable.
+ * A disabled field also gets `muted` text and a "not allowed" cursor.
  */
 const controlClasses =
-  "block min-h-11 w-full rounded-field border bg-background px-4 py-2 text-foreground placeholder:text-field";
+  "block min-h-11 w-full rounded-field border bg-background px-4 py-2 text-foreground placeholder:text-field read-only:bg-surface disabled:cursor-not-allowed disabled:text-muted";
 
 export function fieldControlClasses(hasError: boolean): string {
   return `${controlClasses} ${hasError ? "border-error" : "border-field"}`;

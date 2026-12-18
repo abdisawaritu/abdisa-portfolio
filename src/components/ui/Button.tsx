@@ -20,18 +20,26 @@ type ButtonProps = ButtonAsLink | ButtonAsButton;
  * for the primary variant, so both variants have the same size), and a color
  * transition of 150ms. The focus ring comes from the global `:focus-visible`
  * rule in `src/app/globals.css`.
+ *
+ * A disabled button (O13, proposed) is one that has the `disabled` attribute
+ * or `aria-disabled="true"` (the `inactive` variant in `globals.css` matches
+ * both). It gets a "not allowed" cursor and a muted look, and the hover and
+ * pressed colors below do not apply to it. `aria-disabled` is what a button
+ * should use while it is busy, because a `disabled` button loses keyboard
+ * focus.
  */
 const baseClasses =
-  "inline-flex min-h-11 items-center justify-center rounded-button border px-6 py-2 text-center font-medium transition-colors duration-150 motion-reduce:transition-none";
+  "inline-flex min-h-11 items-center justify-center rounded-button border px-6 py-2 text-center font-medium transition-colors duration-150 motion-reduce:transition-none inactive:cursor-not-allowed";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  // White text on accent; hover and pressed use the darker blues.
+  // White text on accent; hover and pressed use the darker blues. Disabled:
+  // white text on `field` (4.76:1), so it still reads clearly.
   primary:
-    "border-transparent bg-accent text-white hover:bg-accent-hover active:bg-accent-pressed",
+    "border-transparent bg-accent text-white not-inactive:hover:bg-accent-hover not-inactive:active:bg-accent-pressed inactive:bg-field",
   // Dark text with a 4.5:1 `field` border; hover and pressed turn the text and
-  // border blue.
+  // border blue. Disabled: `field` text (4.76:1) and a `line` border.
   secondary:
-    "border-field text-foreground hover:border-accent hover:text-accent active:border-accent-pressed active:text-accent-pressed",
+    "border-field text-foreground not-inactive:hover:border-accent not-inactive:hover:text-accent not-inactive:active:border-accent-pressed not-inactive:active:text-accent-pressed inactive:border-line inactive:text-field",
 };
 
 /**

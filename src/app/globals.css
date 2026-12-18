@@ -86,6 +86,10 @@
   font-weight: 500;
 }
 
+/* A disabled control (docs/DESIGN.md, O13): one with the `disabled` attribute
+   or `aria-disabled="true"`. Used as `inactive:` and `not-inactive:`. */
+@custom-variant inactive (&:is(:disabled, [aria-disabled="true"]));
+
 /* Layout foundations (docs/DESIGN.md, section 6).
    Values are in rem, so the px values in the comments apply at the default
    16px. Breakpoints: mobile below 768px, tablet 768px to 1023px, desktop
