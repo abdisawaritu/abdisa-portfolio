@@ -8,6 +8,8 @@ export type Education = {
   /** For an in-progress program, the end date is the expected graduation. */
   period: Pending<DateRange>;
   status: Pending<EducationStatus>;
+  /** City and region, left out when not shown. */
+  location?: string;
   /** Relevant courses, one string per course. */
   coursework?: string[];
   notes?: string;
