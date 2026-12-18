@@ -1,7 +1,7 @@
 # Portfolio Design Specification
 
 Single source of truth for the design and architecture of this personal developer portfolio.
-Last updated: 2026-12-17.
+Last updated: 2026-12-18.
 
 ## How to read this document
 
@@ -116,6 +116,7 @@ Rules:
 | Section backgrounds | Alternating `background` and `surface` | [A] |
 | Grid gap | 24px | [A] |
 | Tag radius | 6px | [A] |
+| Tag padding | 8px at the sides, 4px at the top and bottom | [A] |
 | Container alignment | Centered in the viewport, with text left-aligned inside | [P] |
 | Side padding relative to the 1152px width | Padding sits outside the 1152px (outer width up to 1216px at desktop) | [A] |
 | First section background | `background`, then alternating | [P] |
@@ -134,8 +135,8 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Button, primary | `accent` background, white text, hover `accent-hover`, pressed `accent-pressed`, 8px radius, 44px minimum height, with a transparent 1px border so both variants have the same size | [A] |
 | Button, secondary | `foreground` text with a 1px `field` border (4.76:1 on white, 4.55:1 on `surface`). On hover the text and border turn `accent`, and when pressed `accent-pressed`. No fill. | [A] |
 | Button, both variants | Geist Sans at the body size, weight 500, 24px side padding, 8px vertical padding (so wrapped text keeps its spacing) and a 150ms color transition (none for visitors who prefer reduced motion). It renders a link (`<a>`) when given an `href`, and otherwise a `<button>` that defaults to `type="button"`. Implemented in `src/components/ui/Button.tsx` (T12, `408f79a`). | [A] |
-| Tag | `accent-soft` background, `accent` text, Geist Mono 14px, 6px radius | [A] |
-| Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow | [A] |
+| Tag | `accent-soft` background, `accent` text, Geist Mono 14px (the `text-label` style), 6px radius, 8px side and 4px top and bottom padding. It is an `inline-block` `<span>`, so tags sit side by side. Implemented in `src/components/ui/Tag.tsx` (T13, `e536eff`). | [A] |
+| Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow. It is a plain `<div>` with no heading or link of its own, and the content decides the semantics. Implemented in `src/components/ui/Card.tsx` (T13, `e536eff`). | [A] |
 | Link | `accent` color, underlined on hover and focus | [P] |
 | Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
 | Page container | Centered, 1152px content width, with 16px, 24px and 32px side padding outside it. Implemented in `src/components/layout/Container.tsx` (T10, `7583645`). | [A] |
@@ -238,18 +239,18 @@ src/lib/                    small helpers
 public/                     images, icons, documents
 ```
 
-## 14. Implementation status (2026-12-17)
+## 14. Implementation status (2026-12-18)
 
 | Area | Status |
 |---|---|
 | Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
-| Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
-| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
+| Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). Used so far by Section (`text-h2`, `text-label`) and Tag (`text-label`). No component uses `text-h1` or `text-h3` yet. |
+| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button (`rounded-button`), Card (`card-padding`, `rounded-card`) and Tag (`rounded-tag`). No component uses `grid-12` or `rounded-field` yet. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
 | Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). Nothing renders them yet, so they cannot be checked visually until the page shell (T15). |
-| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). It cannot be checked visually until the page shell (T15). |
+| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). They cannot be checked visually until the page shell (T15). Form fields are not started. |
 | Other components, sections, navbar, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
