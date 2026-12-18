@@ -114,12 +114,14 @@ Rules:
 | Radius for cards, buttons and fields | 8px | [A] |
 | Card shadows | None | [A] |
 | Section backgrounds | Alternating `background` and `surface` | [A] |
-| Grid gap | 24px | [P] |
-| Tag radius | 6px | [P] |
+| Grid gap | 24px | [A] |
+| Tag radius | 6px | [A] |
 | Container alignment | Centered in the viewport, with text left-aligned inside | [P] |
-| Side padding relative to the 1152px width | Padding sits outside the 1152px (outer width up to 1216px at desktop) | [P] |
+| Side padding relative to the 1152px width | Padding sits outside the 1152px (outer width up to 1216px at desktop) | [A] |
 | First section background | `background`, then alternating | [P] |
 | Borders | 1px `line` | [P] |
+
+**[A]** Implemented in `globals.css` as the utilities `page-container`, `section-spacing`, `card-padding` and `grid-12`, and the radius tokens `rounded-card`, `rounded-button`, `rounded-field` and `rounded-tag`. Values are in `rem`. Task T06 (`68c5c41`).
 
 Spacing inside sections (heading-to-content gap, gaps between cards and list items) is not specified. See O8.
 
@@ -131,7 +133,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 |---|---|---|
 | Button, primary | `accent` background, white text, hover `accent-hover`, pressed `accent-pressed`, 8px radius, minimum height 44px | [A] colors and radius, [P] height |
 | Button, secondary | `foreground` text with a border. Border color must give at least 3:1 against the background, so `line` alone is not enough. Exact color chosen in T12. | [P] |
-| Tag | `accent-soft` background, `accent` text, Geist Mono 14px | [A] colors and font, [P] radius |
+| Tag | `accent-soft` background, `accent` text, Geist Mono 14px, 6px radius | [A] |
 | Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow | [A] |
 | Link | `accent` color, underlined on hover and focus | [P] |
 | Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
@@ -227,7 +229,7 @@ public/                     images, icons, documents
 | Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
 | Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
-| Layout, spacing and radius tokens | Not started (T06) |
+| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component (T11). |
 | Types, data, components, sections, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
@@ -241,7 +243,6 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 |---|---|---|
 | O1 | Hosting provider and contact form delivery (mailto, third-party endpoint, or a Server Action with an email provider). No external service, API key or Server Action is to be implemented until approved. | Contact form, site URL metadata, image handling, `next.config.ts` flags |
 | O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
-| O5 | Confirm that side padding sits outside the 1152px content width, and confirm the grid gap (24px) and tag radius (6px). | T06 |
 | O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
 | O8 | Spacing inside sections (heading-to-content, between cards and list items). To be proposed in T11. | Section component |
 | O10 | Display order and any featured project among the five projects. | Projects section |
@@ -255,5 +256,6 @@ Decision IDs are not renumbered, so earlier references stay valid.
 |---|---|---|
 | O3 | Active-section navigation highlighting is outside the current scope. | The optional task T18 is dropped. The navbar has no scroll tracking (sections 8 and 10). |
 | O4 | Tablet uses the mobile typography sizes until the 1024px desktop breakpoint. | The type size changes once, at 1024px (section 4). Implemented in T05. |
+| O5 | Side padding sits outside the 1152px content width. The grid gap is 24px. The tag radius is 6px. | The container is up to 1216px wide at desktop (1152px content plus 2 x 32px padding). Implemented in T06 (section 6). |
 | O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). |
 | O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the Hero (section 11). Not yet applied to `layout.tsx`. |
