@@ -1,0 +1,249 @@
+# Portfolio Design Specification
+
+Single source of truth for the design and architecture of this personal developer portfolio.
+Last updated: 2026-12-17.
+
+## How to read this document
+
+Every decision carries a status tag:
+
+- **[A] Approved**: decided by the project owner. Do not change without the owner's approval.
+- **[P] Proposed**: needed to implement, but derived or suggested and not yet explicitly approved. Implementation may follow it, and the owner can still change it.
+- **[O] Open**: unresolved. Do not implement until the owner decides. See section 16.
+
+Personal content (biography, projects, dates, links) is not stored here. This document covers design and structure only.
+
+## 1. Principles
+
+- **[A]** Light, minimal, professional, responsive and accessible.
+- **[A]** Not allowed: dark mode, gradients, 3D effects, particles, skill bars, testimonials, a database, a blog.
+- **[A]** No vague headline counters (for example "2+ Experience" or "100+ Commits").
+- **[A]** The section list and structure in section 9 are fixed.
+- **[P]** No decorative animation. Short color transitions only (150ms or less).
+
+## 2. Technology and constraints
+
+| Item | Decision | Status |
+|---|---|---|
+| Framework | Next.js 16 App Router (16.5.3 installed) | [A] |
+| UI library | React 19 (19.3.1 installed) | [A] |
+| Language | TypeScript (strict mode) | [A] |
+| Styling | Tailwind CSS 4 (4.3.3 installed), loaded through `@tailwindcss/turbopack` in `next.config.ts` | [A] |
+| Data | Static TypeScript modules in `src/data`; no database | [A] |
+| Fonts | Geist Sans and Geist Mono via `next/font/google` | [A] |
+| Next.js config | `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts` | existing config |
+
+Framework constraints (verified in the bundled docs at `node_modules/next/dist/docs/`):
+
+- Next.js 16 differs from older versions. Read the relevant bundled guide before writing framework code (see `AGENTS.md`).
+- With `cacheComponents` on, `new Date()` in a Server Component causes a prerender error unless it is inside a `"use cache"` function or behind a Suspense boundary. This affects the footer copyright year.
+- `cacheComponents`, `partialPrefetching` and Server Actions are not supported with `output: 'export'`. A static-hosting choice would require changing `next.config.ts`.
+- Tailwind through `@tailwindcss/turbopack` applies to Turbopack builds only. A `--webpack` build would need `@tailwindcss/postcss` and a `postcss.config.mjs`.
+
+## 3. Colors
+
+All colors are **[A]**. They are defined as Tailwind theme tokens in `src/app/globals.css`, so each name below is also a Tailwind utility suffix (for example `bg-surface`, `text-muted`).
+
+| Token | Hex | Purpose | Contrast |
+|---|---|---|---|
+| `background` | `#FFFFFF` | Primary background | n/a |
+| `surface` | `#F8FAFC` | Secondary background | n/a |
+| `foreground` | `#0F172A` | Primary text | 17.85:1 on white |
+| `muted` | `#475569` | Secondary text | 7.58:1 on white, 7.24:1 on `surface` |
+| `accent` | `#1D4ED8` | Primary blue (links, primary buttons, focus ring) | 6.70:1 on white |
+| `accent-hover` | `#1E40AF` | Hover state | 8.72:1 with white text |
+| `accent-pressed` | `#1E3A8A` | Pressed state | 10.36:1 with white text |
+| `accent-soft` | `#EFF6FF` | Tag background | `accent` text 6.16:1 |
+| `line` | `#E2E8F0` | Borders | 1.23:1 (decorative only) |
+| `field` | `#64748B` | Form field color | 4.76:1 on white |
+| `error` | `#B91C1C` | Error | 6.47:1 on white |
+| `success` | `#15803D` | Success | 5.02:1 on white |
+| `footer` | `#0F172A` | Footer background | n/a |
+| `footer-text` | `#CBD5E1` | Footer text | 12.02:1 on `footer` |
+| `footer-focus` | `#93C5FD` | Focus ring on the footer | 9.90:1 on `footer` |
+
+Contrast ratios were calculated with the WCAG relative-luminance formula.
+
+Rules:
+
+- **[A]** `footer-focus` is kept. `accent` on `footer` is only 2.66:1, which is below the 3:1 needed for focus indicators.
+- **[A]** The `card` token (`#FFFFFF`) is not part of the spec and is removed. Cards use `background`. It remains in `globals.css` until task T04.
+- **[P]** Never use `accent` for text or links on `footer`. Footer links use `footer-text`.
+- **[P]** `line` is decorative only. A boundary that identifies an interactive control must use a color with at least 3:1 contrast (for example `field`).
+- **[P]** `field` is used for form field borders and placeholder text. Typed text uses `foreground`.
+- **[P]** Primary buttons use white text on `accent`. Tags use `accent` text on `accent-soft`.
+
+## 4. Typography
+
+| Style | Mobile and tablet (below 1024px) | Desktop (1024px and above) | Weight | Line height |
+|---|---|---|---|---|
+| H1 | 36px | 56px | 600 | 1.1 |
+| H2 | 28px | 36px | 600 | 1.2 |
+| H3 | 20px | 24px | 600 | 1.3 |
+| Body | 16px | 17px | 400 | 1.65 |
+| Label | 14px | 14px | 500 | 1.4 |
+
+- **[A]** Geist Sans for general text. Geist Mono for labels.
+- **[A]** The sizes in the table, the line heights and the font weights.
+- **[A]** The type size changes at the desktop breakpoint (1024px).
+- **[P]** Tablet uses the mobile sizes (see O4).
+- **[P]** Labels are not forced to uppercase.
+- **[P]** Tailwind has no 56px, 28px or 17px step, so these sizes are defined as theme tokens or utilities in `globals.css` (task T05).
+- **[A]** The global body line height of 1.65 is already set in `globals.css`.
+
+## 5. Breakpoints
+
+| Name | Range | Tailwind prefix |
+|---|---|---|
+| Mobile | below 768px | none (mobile first) |
+| Tablet | 768px to 1023px | `md` |
+| Desktop | 1024px and above | `lg` |
+
+- **[A]** Tablet breakpoint 768px and desktop breakpoint 1024px (they match Tailwind's `md` and `lg` defaults).
+- **[P]** Styles are written mobile first. The layout must work from 320px width and at 200% zoom.
+
+## 6. Layout and spacing
+
+| Item | Value | Status |
+|---|---|---|
+| Maximum content width | 1152px | [A] |
+| Grid | 12 columns, left-aligned | [A] |
+| Section vertical spacing | 64px mobile, 80px tablet, 96px desktop | [A] |
+| Page side padding | 16px mobile, 24px tablet, 32px desktop | [A] |
+| Card padding | 24px | [A] |
+| Radius for cards, buttons and fields | 8px | [A] |
+| Card shadows | None | [A] |
+| Section backgrounds | Alternating `background` and `surface` | [A] |
+| Grid gap | 24px | [P] |
+| Tag radius | 6px | [P] |
+| Container alignment | Centered in the viewport, with text left-aligned inside | [P] |
+| Side padding relative to the 1152px width | Padding sits outside the 1152px (outer width up to 1216px at desktop) | [P] |
+| First section background | `background`, then alternating | [P] |
+| Borders | 1px `line` | [P] |
+
+Spacing inside sections (heading-to-content gap, gaps between cards and list items) is not specified. See O8.
+
+## 7. Components
+
+Reusable components live in `src/components/ui` and `src/components/layout`.
+
+| Component | Specification | Status |
+|---|---|---|
+| Button, primary | `accent` background, white text, hover `accent-hover`, pressed `accent-pressed`, 8px radius, minimum height 44px | [A] colors and radius, [P] height |
+| Button, secondary | `foreground` text with a border. Border color must give at least 3:1 against the background, so `line` alone is not enough. Exact color chosen in T12. | [P] |
+| Tag | `accent-soft` background, `accent` text, Geist Mono 14px | [A] colors and font, [P] radius |
+| Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow | [A] |
+| Link | `accent` color, underlined on hover and focus | [P] |
+| Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
+| Section wrapper | `id`, `aria-labelledby`, a Geist Mono label above an H2, section spacing and alternating background | [P] |
+| Focus ring | 2px solid `accent`, 2px offset on `:focus-visible` (already in `globals.css`). On the footer it uses `footer-focus`. | [A] |
+| Icons | Inline SVG only, no icon library | [P] |
+| Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`) | [A] |
+
+## 8. Navigation
+
+- **[A]** Sticky navbar, 64px high.
+- **[A]** Accessible mobile navigation using a disclosure button.
+- **[P]** The bar has an opaque `background` and a 1px `line` bottom border, with no transparency or blur.
+- **[P]** The brand sits on the left and links to the top of the page. Section links are About, Skills, Projects, Experience, Education and Contact, in that order.
+- **[P]** Disclosure behavior: the button has an accessible name, `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the button. Selecting a link closes the menu. No third-party library is used.
+- **[P]** Anchor targets use `scroll-padding-top: 5rem` (already in `globals.css`) so headings are not hidden under the 64px bar.
+- **[O]** Highlighting the active section is not approved. See O3.
+
+## 9. Page sections
+
+**[A]** Sections, in order: 1. Navbar, 2. Hero, 3. About, 4. Skills, 5. Projects, 6. Experience, 7. Education, 8. Contact, 9. Footer. Testimonials are excluded.
+
+| Section | Anchor id | Background | Layout on the 12-column grid | Status |
+|---|---|---|---|---|
+| Navbar | none | `background` | Full width bar, content inside the container | [A] section, [P] details |
+| Hero | `hero` | `background` | Text in columns 1 to 8. Optional photo in columns 9 to 12 if one is provided. | [A] section, [P] layout |
+| About | `about` | `surface` | Text in columns 1 to 8. Languages are shown here. | [A] section and languages, [P] layout |
+| Skills | `skills` | `background` | Category cards containing tags. No levels or bars. | [A] section, [P] layout |
+| Projects | `projects` | `surface` | Cards: one column on mobile, two on desktop. | [A] section, [P] layout |
+| Experience | `experience` | `background` | List with a Geist Mono date label in columns 1 to 3 and details in columns 4 to 12. | [A] section, [P] layout |
+| Education | `education` | `surface` | Same pattern as Experience. | [A] section, [P] layout |
+| Contact | `contact` | `background` | Intro in columns 1 to 5, form in columns 6 to 12. | [A] section, [P] layout, [O] form delivery |
+| Footer | none | `footer` | `footer-text` on `footer`, copyright and the same links as the navbar. | [A] section, [P] details |
+
+## 10. Accessibility
+
+Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used for acceptance.
+
+- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop.
+- One `h1` per page, with headings in order.
+- Every interactive element is reachable by keyboard and shows the focus ring.
+- `aria-current` marks the current item in navigation, if the active-section highlight is approved (O3).
+- Text contrast of at least 4.5:1 and interactive boundaries of at least 3:1.
+- Touch targets of at least 44px.
+- Meaningful images have alt text. Decorative images have an empty `alt`.
+- Form fields have visible labels, programmatic error messages and an announced success message.
+- The page works at 320px width and at 200% zoom.
+- Motion respects `prefers-reduced-motion`.
+- `lang="en"` on the `html` element (already set).
+
+## 11. Content rules that constrain the design
+
+- **[A]** No invented content. Anything missing is a clearly labeled placeholder.
+- **[A]** Skills are shown as names grouped in categories, with no proficiency levels, ratings or bars.
+- **[A]** The three spoken languages go inside the About section.
+- **[A]** Projects show: description, technologies, key features, GitHub repository link, live demo link and project image.
+- **[A]** Experience entries show: title, organization, employment type, dates, location and work mode.
+- **[P]** Certifications and training appear as a second group inside Education (see O6).
+- **[P]** Placeholders are stored as `null` with a `TODO(content)` comment. The final QA task searches for them before release.
+
+## 12. Data model (summary)
+
+**[P]** Static TypeScript modules, finalized in tasks T07 to T09.
+
+- `profile`: name, role, location, summary, about text, languages, links and email.
+- `navigation`: label and section id.
+- `skills`: categories, each with a list of skill names.
+- `projects`: slug, title, description, technologies, features, repository URL, live URL, image and alt text.
+- `experience`: title, organization, employment type, start, end, location, work mode and highlights.
+- `education`: institution, qualification, dates or expected graduation, coursework and notes.
+- `certifications`: title, issuer, kind (certificate or training), dates and an optional verification URL.
+
+## 13. File structure
+
+```
+docs/                       this specification
+src/app/                    layout.tsx, page.tsx, globals.css, favicon.ico
+src/components/layout/      Container, Section, Navbar, Footer, SkipLink
+src/components/sections/    one file per page section
+src/components/ui/          Button, Tag, Card, form fields
+src/data/                   static content modules
+src/types/                  shared TypeScript types
+src/lib/                    small helpers
+public/                     images, icons, documents
+```
+
+## 14. Implementation status (2026-12-17)
+
+| Area | Status |
+|---|---|
+| Color tokens and base styles | Committed (`9b486a9`). The `card` token is still present and is removed in T04. |
+| Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
+| Type scale, layout, spacing and radius tokens | Not started (T05, T06) |
+| Types, data, components, sections, footer | Not started |
+| `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
+
+## 15. Out of scope
+
+Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a database, a blog and vague headline counters.
+
+## 16. Open decisions
+
+| ID | Decision | Blocks |
+|---|---|---|
+| O1 | Hosting provider and contact form delivery (mailto, third-party endpoint, or a Server Action with an email provider). No external service, API key or Server Action is to be implemented until approved. | Contact form, site URL metadata, image handling, `next.config.ts` flags |
+| O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
+| O3 | Whether to highlight the active section in the navbar (not in the approved spec). | Optional task T18 |
+| O4 | Confirm that tablet uses the mobile type sizes. | T05 |
+| O5 | Confirm that side padding sits outside the 1152px content width, and confirm the grid gap (24px) and tag radius (6px). | T06 |
+| O6 | Confirm showing certifications and training as a group inside Education. | Education section |
+| O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
+| O8 | Spacing inside sections (heading-to-content, between cards and list items). To be proposed in T11. | Section component |
+| O9 | Wording of the role: "Full-Stack AI Developer" (hyphenated, as the owner writes it) or the current unhyphenated site title. | Metadata, Hero |
+| O10 | Display order and any featured project among the five projects. | Projects section |
+| O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
