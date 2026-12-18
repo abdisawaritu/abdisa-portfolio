@@ -194,11 +194,11 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 - **[A]** The professional role is written exactly as "Full-Stack AI Developer" (hyphenated) wherever it appears, including the site title and the Hero (O9, resolved). The site title in `src/app/layout.tsx` is still unhyphenated and will be corrected in a separate code commit.
 - **[A]** The Education section includes a certifications and training group (O6, resolved). A completed program with a certificate (Evangadi Tech) is listed as a certification. Training without a certificate (ALX) is listed as training and is never described as a certification.
 - **[P]** Any other item is labeled a certification only if the owner confirms that a certificate exists. Otherwise it is labeled training.
-- **[P]** Placeholders are stored as `null` with a `TODO(content)` comment. The final QA task searches for them before release.
+- **[A]** Placeholders are stored as `null` with a `TODO(content)` comment (the `Pending<T>` type in `src/types/common.ts`). A property that does not apply to an entry is left out instead. The final QA task searches for pending values before release.
 
 ## 12. Data model (summary)
 
-**[P]** Static TypeScript modules, finalized in tasks T07 to T09.
+**[A]** The types are implemented in `src/types` in task T07 (`665456d`): one file per area, plus `common.ts` and an `index.ts` so they can be imported from `@/types`. **[P]** The static data modules in `src/data` follow in tasks T08 and T09.
 
 - `profile`: name, role, location, summary, about text, languages, links and email.
 - `navigation`: label and section id.
@@ -207,6 +207,13 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 - `experience`: title, organization, employment type, start, end, location, work mode and highlights.
 - `education`: institution, qualification, dates or expected graduation, coursework and notes.
 - `certifications`: title, issuer, kind (certificate or training), dates and an optional verification URL.
+
+How the types express the rules above:
+
+- Fields whose content is still unresolved are `Pending<T>`, which means `T` or `null`. Fields that may not apply (for example a project with no live demo) are optional and left out.
+- A project `image` is one object holding `src` and `alt`, so alt text is required whenever an image is present.
+- Dates use `DateRange` (`"2026"` or `"2026-10"`, with an end of `"present"` for ongoing). Experience, education and certifications use a `period`.
+- Skills have no level field. `EmploymentType` is currently only `"Internship"`, and `WorkMode` is `"Hybrid"`, `"On-site"` or `"Remote"`.
 
 ## 13. File structure
 
@@ -230,7 +237,8 @@ public/                     images, icons, documents
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
 | Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
 | Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component (T11). |
-| Types, data, components, sections, footer | Not started |
+| Types (`src/types`) | Done in T07 (`665456d`) |
+| Data, components, sections, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
 ## 15. Out of scope
