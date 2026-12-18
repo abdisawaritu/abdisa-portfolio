@@ -123,7 +123,7 @@ Rules:
 
 **[A]** Implemented in `globals.css` as the utilities `page-container`, `section-spacing`, `card-padding` and `grid-12`, and the radius tokens `rounded-card`, `rounded-button`, `rounded-field` and `rounded-tag`. Values are in `rem`. Task T06 (`68c5c41`).
 
-Spacing inside sections (heading-to-content gap, gaps between cards and list items) is not specified. See O8.
+**[A]** Spacing inside sections: the gap between the label and the heading is 8px, and the gap between the heading and the content is 32px (O8, resolved). Items in a `grid-12` grid use the 24px grid gap. Spacing between items in non-grid lists is not specified yet (O12).
 
 ## 7. Components
 
@@ -137,7 +137,8 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow | [A] |
 | Link | `accent` color, underlined on hover and focus | [P] |
 | Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
-| Section wrapper | `id`, `aria-labelledby`, a Geist Mono label above an H2, section spacing and alternating background | [P] |
+| Page container | Centered, 1152px content width, with 16px, 24px and 32px side padding outside it. Implemented in `src/components/layout/Container.tsx` (T10, `7583645`). | [A] |
+| Section wrapper | `id`, `aria-labelledby` pointing at the H2, a Geist Mono 14px label in `muted` above an H2, section spacing and a required `tone` (white `background` or light `surface`). Label-to-heading gap 8px, heading-to-content gap 32px. Implemented in `src/components/layout/Section.tsx` (T11, `d99eb70`). A section without a heading (the Hero) can pass its own `aria-labelledby`. | [A] |
 | Focus ring | 2px solid `accent`, 2px offset on `:focus-visible` (already in `globals.css`). On the footer it uses `footer-focus`. | [A] |
 | Icons | Inline SVG only, no icon library | [P] |
 | Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`) | [A] |
@@ -243,10 +244,11 @@ public/                     images, icons, documents
 | Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
 | Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
-| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component (T11). |
+| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
-| Components, sections, footer | Not started |
+| Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). Nothing renders them yet, so they cannot be checked visually until the page shell (T15). |
+| Other components, sections, navbar, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
 ## 15. Out of scope
@@ -260,9 +262,9 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 | O1 | Hosting provider and contact form delivery (mailto, third-party endpoint, or a Server Action with an email provider). No external service, API key or Server Action is to be implemented until approved. | Contact form, site URL metadata, image handling, `next.config.ts` flags |
 | O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
 | O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
-| O8 | Spacing inside sections (heading-to-content, between cards and list items). To be proposed in T11. | Section component |
 | O10 | Display order and any featured project among the five projects. | Projects section |
 | O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
+| O12 | Spacing between items in non-grid lists such as Experience and Education. This is the part of the original O8 that is still undecided. Items in a grid use the 24px grid gap (O5). To be proposed in the Experience task. | Experience and Education sections |
 
 ### Resolved decisions
 
@@ -274,4 +276,5 @@ Decision IDs are not renumbered, so earlier references stay valid.
 | O4 | Tablet uses the mobile typography sizes until the 1024px desktop breakpoint. | The type size changes once, at 1024px (section 4). Implemented in T05. |
 | O5 | Side padding sits outside the 1152px content width. The grid gap is 24px. The tag radius is 6px. | The container is up to 1216px wide at desktop (1152px content plus 2 x 32px padding). Implemented in T06 (section 6). |
 | O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). |
+| O8 | Inside a section, the gap between the label and the heading is 8px, the gap between the heading and the content is 32px, and the label color is `muted` (#475569). | Applied by the Section component (section 7). Implemented in T11. Spacing between non-grid list items was split out as O12. |
 | O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the Hero (section 11). Not yet applied to `layout.tsx`. |
