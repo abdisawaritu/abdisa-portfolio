@@ -139,8 +139,11 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow. It is a plain `<div>` with no heading or link of its own, and the content decides the semantics. Implemented in `src/components/ui/Card.tsx` (T13, `e536eff`). | [A] |
 | Link | `accent` color, underlined on hover and focus | [P] |
 | Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
+| Form field, label and control | The label is Geist Sans at the body size, weight 500, `foreground`, with an 8px gap above the field. A required field also shows "(required)" in `muted` after the label. That text is hidden from screen readers because the native `required` attribute already announces it. The control has a `background` fill, a 16px side and 8px vertical padding, a 44px minimum height and a `field` border, with `foreground` typed text and a `field` placeholder (4.76:1 on white). | [A] |
+| Form field, error and behavior | While a field has an error its border turns `error`, the message appears below it in `error` text at the body size with an 8px gap, and the control gets `aria-invalid` and an `aria-describedby` that points at the message (a caller's own `aria-describedby` is kept). `label` is a required prop, and `TextField` accepts only the types `text`, `email`, `tel` and `url`. `TextArea` shows 5 rows by default and can be resized vertically. An extra `className` goes on the wrapper around the label, control and error. The components hold no state and no submission logic, so they are Server Components that work inside a client form. The announced `success` text belongs to the form (T27), not to a single field. Implemented in `src/components/ui/TextField.tsx`, `TextArea.tsx` and the shared `FieldParts.tsx` (T14, `a092e67`). | [P] |
 | Page container | Centered, 1152px content width, with 16px, 24px and 32px side padding outside it. Implemented in `src/components/layout/Container.tsx` (T10, `7583645`). | [A] |
 | Section wrapper | `id`, `aria-labelledby` pointing at the H2, a Geist Mono 14px label in `muted` above an H2, section spacing and a required `tone` (white `background` or light `surface`). Label-to-heading gap 8px, heading-to-content gap 32px. Implemented in `src/components/layout/Section.tsx` (T11, `d99eb70`). A section without a heading (the Hero) can pass its own `aria-labelledby`. | [A] |
+| Skip link | The first focus stop on every page, with the text "Skip to main content" that jumps to `<main id="main">`. It sits just above the top edge of the viewport, out of sight but reachable by keyboard and screen reader. On focus it moves 16px into view at the top left and looks like the primary Button: white text on `accent`, 8px radius, weight 500, 44px minimum height, plus the global focus ring. `z-50` keeps it above the sticky navbar. There is no animation. Implemented in `src/components/layout/SkipLink.tsx` and rendered first in the body by `src/app/layout.tsx` (T15, `38ff47d`). | [A] |
 | Focus ring | 2px solid `accent`, 2px offset on `:focus-visible` (already in `globals.css`). On the footer it uses `footer-focus`. | [A] |
 | Icons | Inline SVG only, no icon library | [P] |
 | Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`) | [A] |
@@ -171,11 +174,13 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Contact | `contact` | `background` | Intro in columns 1 to 5, form in columns 6 to 12. | [A] section, [P] layout, [O] form delivery |
 | Footer | none | `footer` | `footer-text` on `footer`, copyright and the same links as the navbar. | [A] section, [P] details |
 
+**[A]** Page shell (T15, `38ff47d`): `src/app/page.tsx` renders `<main id="main">` with seven empty `Section` wrappers in the order Hero, About, Skills, Projects, Experience, Education and Contact. Their ids and backgrounds follow the table above, alternating `background` and `surface` and starting with `background`. The wrappers have no headings and no text of their own, and each one is replaced by its section component as that section is built. **[P]** The navbar and footer belong to the root layout (`src/app/layout.tsx`), outside `<main>`.
+
 ## 10. Accessibility
 
 Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used for acceptance.
 
-- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop. The skip link and the `main` landmark are done (T15). The other landmarks come with the navbar and footer.
 - One `h1` per page, with headings in order.
 - Every interactive element is reachable by keyboard and shows the focus ring.
 - Navigation does not track the active section (O3, resolved), so `aria-current` is not used for scroll position.
@@ -246,13 +251,13 @@ public/                     images, icons, documents
 | Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
 | Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). Used so far by Section (`text-h2`, `text-label`) and Tag (`text-label`). No component uses `text-h1` or `text-h3` yet. |
-| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button (`rounded-button`), Card (`card-padding`, `rounded-card`) and Tag (`rounded-tag`). No component uses `grid-12` or `rounded-field` yet. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
+| Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button and SkipLink (`rounded-button`), Card (`card-padding`, `rounded-card`), Tag (`rounded-tag`) and the form fields (`rounded-field`). No component uses `grid-12` yet. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
-| Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). Nothing renders them yet, so they cannot be checked visually until the page shell (T15). |
-| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). They cannot be checked visually until the page shell (T15). Form fields are not started. |
+| Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). SkipLink done in T15 (`38ff47d`). Container and Section are rendered by the page shell, still without any content. |
+| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). No section uses them yet, so they cannot be checked visually until the sections are built. |
 | Other components, sections, navbar, footer | Not started |
-| `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
+| `src/app/page.tsx` | Page shell done in T15 (`38ff47d`), see section 9. The starter page and all of its `dark:` classes are gone. The page has no heading yet, so its single `h1` arrives with the Hero. Checked in headless Chrome at 320, 768, 1024 and 1440px: the skip link is the first Tab stop, nothing overflows horizontally and the console has no warnings. The starter SVGs in `public/` are no longer used. Removing them is a later task and needs the owner's approval. |
 
 ## 15. Out of scope
 
@@ -268,7 +273,7 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 | O10 | Display order and any featured project among the five projects. | Projects section |
 | O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
 | O12 | Spacing between items in non-grid lists such as Experience and Education. This is the part of the original O8 that is still undecided. Items in a grid use the 24px grid gap (O5). To be proposed in the Experience task. | Experience and Education sections |
-| O13 | Style of a disabled button. It is not specified, so a disabled button currently looks the same as an enabled one. To be proposed when the contact form needs it. | Contact form (T27) |
+| O13 | Style of a disabled button or form field. It is not specified, so a disabled button or field currently looks the same as an enabled one. To be proposed when the contact form needs it. | Contact form (T27) |
 
 ### Resolved decisions
 
