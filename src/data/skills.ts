@@ -3,11 +3,12 @@ import type { SkillGroup } from "@/types";
 /*
  * Skill names only, with no levels or ratings (docs/DESIGN.md, section 11).
  * The categories and names come from the Skills section of the owner's résumé,
- * in its own wording. TypeScript, Next.js and LLM integration are not in that
- * list: the owner asked for them to be included, so they are added to
- * "Frontend" (TypeScript, Next.js) and to their own "AI Integration" category.
- * Anything else is added only after the owner confirms it (docs/DESIGN.md,
- * O20).
+ * in its own wording. Six names are not in that list and were added at the
+ * owner's request: TypeScript and Next.js (in "Frontend"), NestJS, Prisma and
+ * LLM integration (in "Backend"), and WordPress (in "Testing, Integrations &
+ * Tools"). NestJS, Prisma and WordPress appear in the résumé's experience and
+ * projects. Anything else is added only after the owner confirms it
+ * (docs/DESIGN.md, O20).
  */
 export const skills: SkillGroup[] = [
   {
@@ -28,19 +29,18 @@ export const skills: SkillGroup[] = [
     skills: [
       "Node.js",
       "Express.js",
+      "NestJS",
+      "Prisma",
       "Python (Django)",
       "Java",
       "REST APIs",
       "JWT Authentication",
+      "LLM integration",
     ],
   },
   {
     category: "Databases",
     skills: ["PostgreSQL", "MongoDB", "MySQL"],
-  },
-  {
-    category: "AI Integration",
-    skills: ["LLM integration"],
   },
   {
     category: "Testing, Integrations & Tools",
@@ -53,6 +53,7 @@ export const skills: SkillGroup[] = [
       "Postman",
       "Vercel",
       "Render",
+      "WordPress",
       "Agile",
     ],
   },
