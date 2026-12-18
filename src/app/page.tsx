@@ -17,8 +17,8 @@ import { skills } from "@/data/skills";
  * The page shell (docs/DESIGN.md, section 9). `<main id="main">` is the target
  * of the skip link and holds the sections in page order. The backgrounds
  * alternate between `background` and `surface`. Every section is built: the
- * Contact section shows the contact details, and its form (T27) comes later.
- * The navbar and footer belong to the root layout, outside `<main>`.
+ * Contact section shows the contact details, the résumé button and the contact
+ * form. The navbar and footer belong to the root layout, outside `<main>`.
  */
 export default function Home() {
   return (
@@ -41,6 +41,7 @@ export default function Home() {
         email={profile.email}
         location={profile.location}
         links={profile.links}
+        resumeUrl={profile.resumeUrl}
       />
     </main>
   );

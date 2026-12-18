@@ -28,4 +28,9 @@ export type Profile = {
   languages: Language[];
   links: SocialLinks;
   email: Pending<string>;
+  /**
+   * Address of the owner's résumé (a PDF), shown as a button in the Contact
+   * section. It is a full URL because the file is hosted elsewhere.
+   */
+  resumeUrl: Pending<string>;
 };

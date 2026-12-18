@@ -4,8 +4,10 @@ export const profile: Profile = {
   name: "Abdisa Waritu",
   role: "Full-Stack AI Developer",
   location: "Addis Ababa, Ethiopia",
+  // Hero summary, wording approved by the owner on 2026-12-18 (docs/DESIGN.md,
+  // O19). It uses the same description as the About text.
   summary:
-    "Computer Engineering student focused on building modern web applications and intelligent digital solutions through software engineering and AI integration.",
+    "Electrical and Computer Engineering student at Addis Ababa University focused on building modern web applications and intelligent digital solutions through software engineering and AI integration.",
   // About text and languages, written and approved by the owner on 2026-12-18.
   about: [
     "I am Abdisa Waritu, an Electrical and Computer Engineering student at Addis Ababa University, with a strong focus on Full-Stack Software Development and AI-Powered Application Development.",
@@ -27,4 +29,9 @@ export const profile: Profile = {
   // Public email address, approved by the owner on 2026-12-18 (the address of
   // the owner's Git commits). The contact form delivery is still open (O1).
   email: "abdisawaritu4@gmail.com",
+  // The owner's résumé PDF on the previous website, which the owner told us to
+  // use as the source on 2026-12-18. It is linked, not copied into this
+  // repository. It is an older version (docs/DESIGN.md, O25): replace this
+  // address when a current résumé is published.
+  resumeUrl: "https://abdisawaritu.com/documents/Abdisa_Waritu_CV.pdf",
 };
