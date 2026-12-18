@@ -144,18 +144,23 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Page container | Centered, 1152px content width, with 16px, 24px and 32px side padding outside it. Implemented in `src/components/layout/Container.tsx` (T10, `7583645`). | [A] |
 | Section wrapper | `id`, `aria-labelledby` pointing at the H2, a Geist Mono 14px label in `muted` above an H2, section spacing and a required `tone` (white `background` or light `surface`). Label-to-heading gap 8px, heading-to-content gap 32px. Implemented in `src/components/layout/Section.tsx` (T11, `d99eb70`). A section without a heading (the Hero) can pass its own `aria-labelledby`. | [A] |
 | Skip link | The first focus stop on every page, with the text "Skip to main content" that jumps to `<main id="main">`. It sits just above the top edge of the viewport, out of sight but reachable by keyboard and screen reader. On focus it moves 16px into view at the top left and looks like the primary Button: white text on `accent`, 8px radius, weight 500, 44px minimum height, plus the global focus ring. `z-50` keeps it above the sticky navbar. There is no animation. Implemented in `src/components/layout/SkipLink.tsx` and rendered first in the body by `src/app/layout.tsx` (T15, `38ff47d`). | [A] |
+| Navbar | The sticky site header with the brand and the section links. The details are in section 8. Implemented in `src/components/layout/Navbar.tsx` (T16, `3251064`) and rendered by `src/app/layout.tsx` right after the skip link. | [A] |
 | Focus ring | 2px solid `accent`, 2px offset on `:focus-visible` (already in `globals.css`). On the footer it uses `footer-focus`. | [A] |
 | Icons | Inline SVG only, no icon library | [P] |
 | Motion | Smooth scrolling only when `prefers-reduced-motion` allows it (already in `globals.css`) | [A] |
 
 ## 8. Navigation
 
-- **[A]** Sticky navbar, 64px high.
-- **[A]** Accessible mobile navigation using a disclosure button.
-- **[P]** The bar has an opaque `background` and a 1px `line` bottom border, with no transparency or blur.
-- **[P]** The brand sits on the left and links to the top of the page. Section links are About, Skills, Projects, Experience, Education and Contact, in that order.
+- **[A]** Sticky navbar, 64px high. Implemented in T16 (`3251064`) as a `<header>` with `position: sticky` at the top, 64px tall including its border, and `z-40` (the skip link, `z-50`, stays above it).
+- **[A]** Accessible mobile navigation using a disclosure button (T17, not started).
+- **[P]** The bar has an opaque `background` and a 1px `line` bottom border, with no transparency, blur or drop effects. Implemented.
+- **[A]** The brand sits on the left and links to the top of the page (`/#hero`). Its text is the profile name (`profile.name`), in Geist Sans at the body size, weight 600, `foreground`, with a 44px minimum height. It has no hover style, because none was specified.
+- **[A]** Section links are About, Skills, Projects, Experience, Education and Contact, in that order, read from `src/data/navigation.ts`. Each is body size, weight 500 and `foreground`, turns `accent` on hover (the same hover as the secondary Button, 150ms, none for visitors who prefer reduced motion), and has no underline. Each has 12px of side padding and a 44px minimum height for the touch target. A `-mr-3` on the list lines the last link's text up with the right edge of the page content.
+- **[A]** Responsive behavior: the six links appear from 768px (`md`), so tablets and desktops show them inline and they fit on one row at 768px. Below 768px the links are hidden and only the brand is shown, until the mobile menu is added in T17.
+- **[P]** Landmarks: the bar is a `<header>` and the links sit in a `<nav aria-label="Main">` list, so the footer can have its own labelled `nav`.
+- **[A]** The brand and the section links are plain `<a>` anchors, not `next/link`, with hrefs of the form `/#<sectionId>` built by one typed `sectionHref` helper. Reason: a router link to the URL the visitor is already on does nothing, so clicking "Projects", scrolling away and clicking "Projects" again did not scroll (found in browser testing at 768px and 1024px). A plain anchor always scrolls. The `/` prefix keeps the links working from other routes, such as the not-found page, which uses the same layout. The Next.js lint rule `@next/next/no-html-link-for-pages` rejects a literal `/#...` href, so the hrefs go through the helper, and the rule is not suppressed.
 - **[P]** Disclosure behavior: the button has an accessible name, `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the button. Selecting a link closes the menu. No third-party library is used.
-- **[P]** Anchor targets use `scroll-padding-top: 5rem` (already in `globals.css`) so headings are not hidden under the 64px bar.
+- **[P]** Anchor targets use `scroll-padding-top: 5rem` (already in `globals.css`) so headings are not hidden under the 64px bar. Checked in T16: every link puts its section at 80px from the top of the viewport, below the bar.
 - **[A]** Highlighting the active section is outside the current scope (O3, resolved). The navbar does not track scroll position.
 
 ## 9. Page sections
@@ -180,7 +185,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 
 Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used for acceptance.
 
-- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop. The skip link and the `main` landmark are done (T15). The other landmarks come with the navbar and footer.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop. The skip link and the `main` landmark are done (T15), and so are the `header` and the `nav` labelled "Main" (T16). The `footer` comes with the footer task.
 - One `h1` per page, with headings in order.
 - Every interactive element is reachable by keyboard and shows the focus ring.
 - Navigation does not track the active section (O3, resolved), so `aria-current` is not used for scroll position.
@@ -254,9 +259,10 @@ public/                     images, icons, documents
 | Layout, spacing and radius foundations | Done in T06 (`68c5c41`). Used so far by Container (`page-container`), Section (`section-spacing`), Button and SkipLink (`rounded-button`), Card (`card-padding`, `rounded-card`), Tag (`rounded-tag`) and the form fields (`rounded-field`). No component uses `grid-12` yet. The alternating section backgrounds are applied by the Section component through its `tone` prop (T11, `d99eb70`). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
-| Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). SkipLink done in T15 (`38ff47d`). Container and Section are rendered by the page shell, still without any content. |
+| Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). SkipLink done in T15 (`38ff47d`). Navbar done in T16 (`3251064`), see section 8. Container and Section are rendered by the page shell, still without any content. |
 | UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). No section uses them yet, so they cannot be checked visually until the sections are built. |
-| Other components, sections, navbar, footer | Not started |
+| Navbar checks (T16) | Checked in headless Chrome at 320, 767, 768, 1024 and 1440px, 89 checks: sticky 64px bar, the links switch at exactly 768px, real clicks on all six links, the brand click and a repeated click on the same link all land correctly (section 80px from the top, below the bar), Tab order is skip link, brand, then the six links with a 2px focus ring inside the bar, and the console has no warnings. |
+| Other components (mobile menu, footer), sections | Not started |
 | `src/app/page.tsx` | Page shell done in T15 (`38ff47d`), see section 9. The starter page and all of its `dark:` classes are gone. The page has no heading yet, so its single `h1` arrives with the Hero. Checked in headless Chrome at 320, 768, 1024 and 1440px: the skip link is the first Tab stop, nothing overflows horizontally and the console has no warnings. The starter SVGs in `public/` are no longer used. Removing them is a later task and needs the owner's approval. |
 
 ## 15. Out of scope
