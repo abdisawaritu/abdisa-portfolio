@@ -67,7 +67,7 @@ Contrast ratios were calculated with the WCAG relative-luminance formula.
 Rules:
 
 - **[A]** `footer-focus` is kept. `accent` on `footer` is only 2.66:1, which is below the 3:1 needed for focus indicators.
-- **[A]** The `card` token (`#FFFFFF`) is not part of the spec and is removed. Cards use `background`. It remains in `globals.css` until task T04.
+- **[A]** The `card` token (`#FFFFFF`) is not part of the spec and was removed from `globals.css` in task T04 (`1fb6fe5`). Cards use `background`.
 - **[P]** Never use `accent` for text or links on `footer`. Footer links use `footer-text`.
 - **[P]** `line` is decorative only. A boundary that identifies an interactive control must use a color with at least 3:1 contrast (for example `field`).
 - **[P]** `field` is used for form field borders and placeholder text. Typed text uses `foreground`.
@@ -86,9 +86,9 @@ Rules:
 - **[A]** Geist Sans for general text. Geist Mono for labels.
 - **[A]** The sizes in the table, the line heights and the font weights.
 - **[A]** The type size changes at the desktop breakpoint (1024px).
-- **[P]** Tablet uses the mobile sizes (see O4).
+- **[A]** Tablet uses the mobile sizes until the 1024px desktop breakpoint (O4, resolved).
 - **[P]** Labels are not forced to uppercase.
-- **[P]** Tailwind has no 56px, 28px or 17px step, so these sizes are defined as theme tokens or utilities in `globals.css` (task T05).
+- **[A]** Tailwind has no 56px, 28px or 17px step, so the scale is defined in `globals.css` as the utilities `text-h1`, `text-h2`, `text-h3` and `text-label`, plus the body size on `<body>`. Sizes are in `rem`, and the classes are used without breakpoint prefixes. Implemented in task T05 (`a2b4443`).
 - **[A]** The global body line height of 1.65 is already set in `globals.css`.
 
 ## 5. Breakpoints
@@ -224,9 +224,10 @@ public/                     images, icons, documents
 
 | Area | Status |
 |---|---|
-| Color tokens and base styles | Committed (`9b486a9`). The `card` token is still present and is removed in T04. |
+| Color tokens and base styles | Committed (`9b486a9`). The unused `card` token was removed in T04 (`1fb6fe5`). |
 | Site metadata, smooth-scroll attribute, body font | Committed (`b47a8cf`) |
-| Type scale, layout, spacing and radius tokens | Not started (T05, T06) |
+| Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
+| Layout, spacing and radius tokens | Not started (T06) |
 | Types, data, components, sections, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
@@ -240,7 +241,6 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 |---|---|---|
 | O1 | Hosting provider and contact form delivery (mailto, third-party endpoint, or a Server Action with an email provider). No external service, API key or Server Action is to be implemented until approved. | Contact form, site URL metadata, image handling, `next.config.ts` flags |
 | O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
-| O4 | Confirm that tablet uses the mobile type sizes. | T05 |
 | O5 | Confirm that side padding sits outside the 1152px content width, and confirm the grid gap (24px) and tag radius (6px). | T06 |
 | O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
 | O8 | Spacing inside sections (heading-to-content, between cards and list items). To be proposed in T11. | Section component |
@@ -254,5 +254,6 @@ Decision IDs are not renumbered, so earlier references stay valid.
 | ID | Decision (approved 2026-12-17) | Effect |
 |---|---|---|
 | O3 | Active-section navigation highlighting is outside the current scope. | The optional task T18 is dropped. The navbar has no scroll tracking (sections 8 and 10). |
+| O4 | Tablet uses the mobile typography sizes until the 1024px desktop breakpoint. | The type size changes once, at 1024px (section 4). Implemented in T05. |
 | O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). |
 | O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the Hero (section 11). Not yet applied to `layout.tsx`. |
