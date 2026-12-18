@@ -33,6 +33,49 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* Typography scale (docs/DESIGN.md, section 4).
+   Sizes are in rem so they follow the visitor's browser font size; the px
+   values in the comments apply at the default 16px. The size changes once,
+   at the desktop breakpoint (1024px), so mobile and tablet share one size.
+   Use these classes without breakpoint prefixes. */
+@utility text-h1 {
+  font-size: 2.25rem; /* 36px */
+  line-height: 1.1;
+  font-weight: 600;
+
+  @variant lg {
+    font-size: 3.5rem; /* 56px */
+  }
+}
+
+@utility text-h2 {
+  font-size: 1.75rem; /* 28px */
+  line-height: 1.2;
+  font-weight: 600;
+
+  @variant lg {
+    font-size: 2.25rem; /* 36px */
+  }
+}
+
+@utility text-h3 {
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.3;
+  font-weight: 600;
+
+  @variant lg {
+    font-size: 1.5rem; /* 24px */
+  }
+}
+
+/* Labels use Geist Mono at 14px at every width. */
+@utility text-label {
+  @apply font-mono;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+  font-weight: 500;
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -43,7 +86,13 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    /* Body text: 16px on mobile and tablet, 17px on desktop */
+    font-size: 1rem;
     line-height: 1.65;
+
+    @variant lg {
+      font-size: 1.0625rem;
+    }
   }
 
   /* Clear outline for keyboard users */
