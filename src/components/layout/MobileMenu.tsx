@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Container } from "./Container";
+
+type MobileMenuLink = {
+  label: string;
+  href: string;
+};
+
+type MobileMenuProps = {
+  links: MobileMenuLink[];
+};
+
+/*
+ * The menu button (docs/DESIGN.md, section 8): a hamburger icon that turns
+ * into an X while the menu is open, plus the visible word "Menu", which is
+ * also the button's accessible name. It uses the navbar link style (weight
+ * 500, `foreground`, `accent` on hover) with 12px of side padding and a 44px
+ * minimum height. The `-mr-3` cancels the right padding so the button lines up
+ * with the right edge of the page content, like the desktop links. The focus
+ * ring comes from the global `:focus-visible` rule.
+ */
+const buttonClasses =
+  "-mr-3 inline-flex min-h-11 items-center gap-2 px-3 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+
+/*
+ * The open panel is a full-width drop-down just below the 64px bar. It sits on
+ * top of the page instead of pushing it down. It has an opaque `background`
+ * and `line` borders at the top and bottom. The bar is the nearest positioned
+ * ancestor, so `top-full` places the panel under it. On a short screen the
+ * panel scrolls instead of running off the bottom, and `scroll-py-2` makes the
+ * browser leave 8px around a link it scrolls into view, so the 2px focus ring
+ * (plus its 2px offset) is not cut off at the edge.
+ */
+const panelClasses =
+  "absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] scroll-py-2 overflow-y-auto border-y border-line bg-background";
+
+/* A link in the panel: the navbar link style on its own 44px row. */
+const linkClasses =
+  "flex min-h-11 items-center font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      className="h-6 w-6 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {open ? (
+        <path d="M6 6l12 12M18 6L6 18" />
+      ) : (
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      )}
+    </svg>
+  );
+}
+
+/**
+ * The navigation for screens narrower than 768px: a disclosure button that
+ * shows and hides the list of section links (docs/DESIGN.md, section 8).
+ *
+ * - The button has the accessible name "Menu", `aria-expanded` and
+ *   `aria-controls` (the id of the panel).
+ * - While the menu is closed the panel is `hidden`, so its links cannot be
+ *   reached by keyboard or screen reader.
+ * - Escape closes the menu and returns focus to the button.
+ * - Selecting a link in the bar closes the menu. That includes the section
+ *   links and the brand. Focus is not moved, so the browser continues from the
+ *   section that was jumped to.
+ *
+ * It renders nothing visible from 768px up, where the navbar shows the links
+ * inline. No third-party library is used.
+ */
+export function MobileMenu({ links }: MobileMenuProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // While the menu is open: Escape closes it from anywhere on the page and puts
+  // focus back on the button, and selecting any link in the bar (a section
+  // link or the brand) closes it too.
+  useEffect(() => {
+    if (!open) return;
+
+    const header = buttonRef.current?.closest("header");
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+
+    function handleClick(event: MouseEvent) {
+      const link =
+        event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (link && header?.contains(link)) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleClick);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleClick);
+    };
+  }, [open]);
+
+  return (
+    <nav aria-label="Main" className="md:hidden">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((current) => !current)}
+        className={buttonClasses}
+      >
+        <MenuIcon open={open} />
+        Menu
+      </button>
+      <div id={panelId} hidden={!open} className={panelClasses}>
+        <Container>
+          <ul className="py-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={linkClasses}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
+    </nav>
+  );
+}

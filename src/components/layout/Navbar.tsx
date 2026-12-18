@@ -2,6 +2,7 @@ import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import type { SectionId } from "@/types";
 import { Container } from "./Container";
+import { MobileMenu } from "./MobileMenu";
 
 /*
  * The sticky site header (docs/DESIGN.md, section 8): 64px high including its
@@ -43,13 +44,19 @@ function sectionHref(sectionId: SectionId): string {
 /**
  * The site header: the brand on the left, linking to the top of the page, and
  * the section links in page order on the right. The links appear from the
- * 768px `md` breakpoint up. Below that only the brand is shown, until the
- * mobile menu is added. It does not track the active section (O3).
+ * 768px `md` breakpoint up. Below that, the `MobileMenu` button takes their
+ * place and opens the same links in a panel under the bar. It does not track
+ * the active section (O3).
  *
  * The `-mr-3` on the list cancels the last link's 12px side padding, so its
  * text lines up with the right edge of the page content.
  */
 export function Navbar() {
+  const links = navigation.map((item) => ({
+    label: item.label,
+    href: sectionHref(item.sectionId),
+  }));
+
   return (
     <header className={headerClasses}>
       <Container className="flex h-full items-center justify-between">
@@ -58,15 +65,16 @@ export function Navbar() {
         </a>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="-mr-3 flex items-center gap-1">
-            {navigation.map((item) => (
-              <li key={item.sectionId}>
-                <a href={sectionHref(item.sectionId)} className={linkClasses}>
-                  {item.label}
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={linkClasses}>
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <MobileMenu links={links} />
       </Container>
     </header>
   );
