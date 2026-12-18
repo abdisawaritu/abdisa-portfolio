@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
@@ -12,6 +13,20 @@ import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { getSiteUrl, openGraphBase } from "@/lib/site";
+
+/*
+ * The canonical link and the Open Graph address of the home page. They are
+ * added only when the site's address is known, because they must be absolute
+ * and it is never written in the code (docs/DESIGN.md, O27). `metadataBase`
+ * comes from the root layout.
+ */
+export const metadata: Metadata = getSiteUrl()
+  ? {
+      alternates: { canonical: "/" },
+      openGraph: { ...openGraphBase, url: "/" },
+    }
+  : {};
 
 /*
  * The page shell (docs/DESIGN.md, section 9). `<main id="main">` is the target
