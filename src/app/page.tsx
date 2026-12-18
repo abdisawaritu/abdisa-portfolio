@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { Hero } from "@/components/sections/Hero";
+import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
 
 /*
@@ -13,13 +14,14 @@ import { profile } from "@/data/profile";
 export default function Home() {
   return (
     <main id="main">
-      {/* TODO(content): Hero button labels and targets, once the owner has approved them. */}
       <Hero
         name={profile.name}
-        role={profile.role}
         summary={profile.summary}
-        primaryAction={null}
-        secondaryAction={null}
+        links={profile.links}
+        phrases={hero.phrases}
+        primaryAction={hero.primaryAction}
+        secondaryAction={hero.secondaryAction}
+        photo={hero.photo}
       />
       <Section id="about" tone="surface" />
       <Section id="skills" tone="background" />

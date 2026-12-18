@@ -7,10 +7,13 @@ export type Language = {
   level: string;
 };
 
-/** Profile links shown in the Contact section and footer. */
+/** Profile links shown in the Hero, the Contact section and the footer. */
 export type SocialLinks = {
   github: Pending<string>;
   linkedin: Pending<string>;
+  telegram: Pending<string>;
+  /** X (formerly Twitter). */
+  x: Pending<string>;
 };
 
 export type Profile = {

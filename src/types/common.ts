@@ -26,4 +26,10 @@ export type ImageAsset = {
   /** Path under `public/`, starting with a slash. */
   src: string;
   alt: string;
+  /**
+   * The file's real size in pixels. It gives the aspect ratio, so the image is
+   * never cropped or stretched and the page does not shift while it loads.
+   */
+  width: number;
+  height: number;
 };
