@@ -11,7 +11,7 @@ Every decision carries a status tag:
 - **[P] Proposed**: needed to implement, but derived or suggested and not yet explicitly approved. Implementation may follow it, and the owner can still change it.
 - **[O] Open**: unresolved. Do not implement until the owner decides. See section 16.
 
-Personal content (biography, projects, dates, links) is not stored here. This document covers design and structure only.
+Personal content (biography, project descriptions, dates, links) is not stored here. This document covers design and structure, plus the owner's decisions about how content is labeled (for example, certifications versus training).
 
 ## 1. Principles
 
@@ -148,7 +148,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 - **[P]** The brand sits on the left and links to the top of the page. Section links are About, Skills, Projects, Experience, Education and Contact, in that order.
 - **[P]** Disclosure behavior: the button has an accessible name, `aria-expanded` and `aria-controls`. Escape closes the menu and returns focus to the button. Selecting a link closes the menu. No third-party library is used.
 - **[P]** Anchor targets use `scroll-padding-top: 5rem` (already in `globals.css`) so headings are not hidden under the 64px bar.
-- **[O]** Highlighting the active section is not approved. See O3.
+- **[A]** Highlighting the active section is outside the current scope (O3, resolved). The navbar does not track scroll position.
 
 ## 9. Page sections
 
@@ -162,7 +162,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Skills | `skills` | `background` | Category cards containing tags. No levels or bars. | [A] section, [P] layout |
 | Projects | `projects` | `surface` | Cards: one column on mobile, two on desktop. | [A] section, [P] layout |
 | Experience | `experience` | `background` | List with a Geist Mono date label in columns 1 to 3 and details in columns 4 to 12. | [A] section, [P] layout |
-| Education | `education` | `surface` | Same pattern as Experience. | [A] section, [P] layout |
+| Education | `education` | `surface` | Same pattern as Experience, plus a certifications and training group (see section 11). | [A] section and certifications group, [P] layout |
 | Contact | `contact` | `background` | Intro in columns 1 to 5, form in columns 6 to 12. | [A] section, [P] layout, [O] form delivery |
 | Footer | none | `footer` | `footer-text` on `footer`, copyright and the same links as the navbar. | [A] section, [P] details |
 
@@ -173,7 +173,7 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 - Semantic landmarks (`header`, `nav`, `main`, `footer`) and a skip-to-content link as the first focus stop.
 - One `h1` per page, with headings in order.
 - Every interactive element is reachable by keyboard and shows the focus ring.
-- `aria-current` marks the current item in navigation, if the active-section highlight is approved (O3).
+- Navigation does not track the active section (O3, resolved), so `aria-current` is not used for scroll position.
 - Text contrast of at least 4.5:1 and interactive boundaries of at least 3:1.
 - Touch targets of at least 44px.
 - Meaningful images have alt text. Decorative images have an empty `alt`.
@@ -189,7 +189,9 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 - **[A]** The three spoken languages go inside the About section.
 - **[A]** Projects show: description, technologies, key features, GitHub repository link, live demo link and project image.
 - **[A]** Experience entries show: title, organization, employment type, dates, location and work mode.
-- **[P]** Certifications and training appear as a second group inside Education (see O6).
+- **[A]** The professional role is written exactly as "Full-Stack AI Developer" (hyphenated) wherever it appears, including the site title and the Hero (O9, resolved). The site title in `src/app/layout.tsx` is still unhyphenated and will be corrected in a separate code commit.
+- **[A]** The Education section includes a certifications and training group (O6, resolved). A completed program with a certificate (Evangadi Tech) is listed as a certification. Training without a certificate (ALX) is listed as training and is never described as a certification.
+- **[P]** Any other item is labeled a certification only if the owner confirms that a certificate exists. Otherwise it is labeled training.
 - **[P]** Placeholders are stored as `null` with a `TODO(content)` comment. The final QA task searches for them before release.
 
 ## 12. Data model (summary)
@@ -238,12 +240,19 @@ Dark mode, gradients, 3D effects, particles, skill bars, testimonials, a databas
 |---|---|---|
 | O1 | Hosting provider and contact form delivery (mailto, third-party endpoint, or a Server Action with an email provider). No external service, API key or Server Action is to be implemented until approved. | Contact form, site URL metadata, image handling, `next.config.ts` flags |
 | O2 | Source of the favicon and any social-sharing image. | Favicon, Open Graph metadata |
-| O3 | Whether to highlight the active section in the navbar (not in the approved spec). | Optional task T18 |
 | O4 | Confirm that tablet uses the mobile type sizes. | T05 |
 | O5 | Confirm that side padding sits outside the 1152px content width, and confirm the grid gap (24px) and tag radius (6px). | T06 |
-| O6 | Confirm showing certifications and training as a group inside Education. | Education section |
 | O7 | How the copyright year is produced under `cacheComponents` (`"use cache"` function, client component or static value). | Footer |
 | O8 | Spacing inside sections (heading-to-content, between cards and list items). To be proposed in T11. | Section component |
-| O9 | Wording of the role: "Full-Stack AI Developer" (hyphenated, as the owner writes it) or the current unhyphenated site title. | Metadata, Hero |
 | O10 | Display order and any featured project among the five projects. | Projects section |
 | O11 | Whether the Hero shows a profile photo (needs an image and alt text from the owner). | Hero layout |
+
+### Resolved decisions
+
+Decision IDs are not renumbered, so earlier references stay valid.
+
+| ID | Decision (approved 2026-12-17) | Effect |
+|---|---|---|
+| O3 | Active-section navigation highlighting is outside the current scope. | The optional task T18 is dropped. The navbar has no scroll tracking (sections 8 and 10). |
+| O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). |
+| O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the Hero (section 11). Not yet applied to `layout.tsx`. |
