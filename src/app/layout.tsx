@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abdisa Waritu | Full Stack AI Developer",
+  title: "Abdisa Waritu | Full-Stack AI Developer",
   description:
-    "Portfolio of Abdisa Waritu, a full stack developer based in Addis Ababa, Ethiopia.",
+    "Portfolio of Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
