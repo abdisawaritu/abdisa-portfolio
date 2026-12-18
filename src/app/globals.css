@@ -4,7 +4,6 @@
 @theme {
   --color-background: #ffffff;
   --color-surface: #f8fafc;
-  --color-card: #ffffff;
 
   --color-foreground: #0f172a;
   --color-muted: #475569;
@@ -22,6 +21,9 @@
 
   --color-footer: #0f172a;
   --color-footer-text: #cbd5e1;
+  /* Focus ring on the dark footer. The default blue (accent) is only 2.66:1
+     against the footer background, below the 3:1 minimum for focus
+     indicators; this lighter blue is 9.90:1. */
   --color-footer-focus: #93c5fd;
 }
 
