@@ -198,7 +198,7 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 
 ## 12. Data model (summary)
 
-**[A]** The types are implemented in `src/types` in task T07 (`665456d`): one file per area, plus `common.ts` and an `index.ts` so they can be imported from `@/types`. **[P]** The static data modules in `src/data` follow in tasks T08 and T09.
+**[A]** The types are implemented in `src/types` in task T07 (`665456d`): one file per area, plus `common.ts` and an `index.ts` so they can be imported from `@/types`. **[A]** The static data modules in `src/data` are implemented in task T08 (`cfd2d73`) and task T09 (`4595aff`).
 
 - `profile`: name, role, location, summary, about text, languages, links and email.
 - `navigation`: label and section id.
@@ -214,6 +214,13 @@ How the types express the rules above:
 - A project `image` is one object holding `src` and `alt`, so alt text is required whenever an image is present.
 - Dates use `DateRange` (`"2026"` or `"2026-10"`, with an end of `"present"` for ongoing). Experience, education and certifications use a `period`.
 - Skills have no level field. `EmploymentType` is currently only `"Internship"`, and `WorkMode` is `"Hybrid"`, `"On-site"` or `"Remote"`.
+
+Current state of the data modules (`src/data`):
+
+- `navigation.ts` is complete: About, Skills, Projects, Experience, Education and Contact, in that order. The Hero has no link, because the brand links to the top.
+- `profile.ts` holds only the name, the role (with the exact wording from O9) and the location. The summary, about text, languages, links and email are pending (`null` or empty).
+- `skills.ts`, `projects.ts`, `experience.ts`, `education.ts` and `certifications.ts` export empty typed arrays.
+- Every empty collection and every pending profile field carries a `TODO(content)` comment. The real content is added in later content tasks, after the owner approves it.
 
 ## 13. File structure
 
@@ -238,7 +245,8 @@ public/                     images, icons, documents
 | Type scale (`text-h1`, `text-h2`, `text-h3`, `text-label`, body size) | Done in T05 (`a2b4443`). The classes are not in the production CSS until a component uses them. |
 | Layout, spacing and radius foundations | Done in T06 (`68c5c41`). The classes are not in the production CSS until a component uses them. The alternating section backgrounds are applied by the Section component (T11). |
 | Types (`src/types`) | Done in T07 (`665456d`) |
-| Data, components, sections, footer | Not started |
+| Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). The content itself is still pending. |
+| Components, sections, footer | Not started |
 | `src/app/page.tsx` | Still the Next.js starter page (contains `dark:` classes; replaced in T15) |
 
 ## 15. Out of scope
