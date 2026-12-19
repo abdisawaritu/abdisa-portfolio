@@ -27,11 +27,12 @@ export const profile: Profile = {
     x: "https://x.com/abdisawaritu4",
   },
   // Public email address, approved by the owner on 2026-12-18 (the address of
-  // the owner's Git commits). The contact form delivery is still open (O1).
+  // the owner's Git commits).
   email: "abdisawaritu4@gmail.com",
-  // The owner's résumé PDF on the previous website, which the owner told us to
-  // use as the source on 2026-12-18. It is linked, not copied into this
-  // repository. It is an older version (docs/DESIGN.md, O25): replace this
-  // address when a current résumé is published.
-  resumeUrl: "https://abdisawaritu.com/documents/Abdisa_Waritu_CV.pdf",
+  // TODO(content): the address of a current résumé (a PDF). The "View résumé"
+  // button is shown only when there is one. The PDF on the previous website is
+  // out of date and disagrees with this site, so it is not linked
+  // (docs/DESIGN.md, O25). A new file can go in `public/documents/` and be
+  // linked as "/documents/<file name>.pdf".
+  resumeUrl: null,
 };

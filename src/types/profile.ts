@@ -29,8 +29,9 @@ export type Profile = {
   links: SocialLinks;
   email: Pending<string>;
   /**
-   * Address of the owner's résumé (a PDF), shown as a button in the Contact
-   * section. It is a full URL because the file is hosted elsewhere.
+   * Address of the owner's current résumé (a PDF), shown as a button in the
+   * Contact section: a path under `public/` (starting with a slash) or a full
+   * URL. `null` hides the button.
    */
   resumeUrl: Pending<string>;
 };
