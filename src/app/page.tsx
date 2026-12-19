@@ -12,7 +12,7 @@ import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { projects, projectsIntro } from "@/data/projects";
 import { alwaysLearning, skills } from "@/data/skills";
 import { getSiteUrl, openGraphBase, personJsonLd } from "@/lib/site";
 
@@ -62,7 +62,7 @@ export default function Home() {
         languages={profile.languages}
       />
       <Skills groups={skills} learning={alwaysLearning} />
-      <Projects projects={projects} />
+      <Projects intro={projectsIntro} projects={projects} />
       <Experience entries={experience} />
       <Education education={education} credentials={certifications} />
       <Contact

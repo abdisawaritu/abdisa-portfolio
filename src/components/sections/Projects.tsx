@@ -3,35 +3,52 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import type { Project } from "@/types";
 
 type ProjectsProps = {
+  /** The line below the heading. */
+  intro: string;
   projects: Project[];
 };
 
+/** The Section's `aria-labelledby` points at the H2 through this id. */
+const headingId = "projects-heading";
+
 /**
- * The Projects section (docs/DESIGN.md, section 9): one `ProjectCard` per
- * project, in the order of the data (the owner's decision, O10), all the same
- * size. There is no featured style.
+ * The Projects section (docs/DESIGN.md, section 9), after the owner's design
+ * reference of 2026-12-19: a centered heading with a line of text, then one
+ * card per project, in the order of the data. It has the blue style of the
+ * About and Skills sections.
  *
- * Layout: the cards are a grid with the approved 24px gap, one column below
- * 1024px and two columns from 1024px ("one column on mobile, two on
- * desktop"). The tablet width follows the mobile layout, as it does for the
- * type sizes (O4). That is the same geometry as spans of 6 of the 12-column
- * grid, and a last card alone in its row stays on the left. A plain grid is
- * used because its tracks (`minmax(0, 1fr)`) can shrink, so the section never
- * widens the page. The cards are the items of a list.
+ * Layout: the cards are in one or two columns with the approved 24px gap. It
+ * depends on the width of the content in rem, so enlarged text gets one column.
+ * At the default text size there are two columns from 736px.
  *
- * Nothing is shown below the heading while there are no projects.
+ * No cards are shown while there are no projects.
  */
-export function Projects({ projects }: ProjectsProps) {
+export function Projects({ intro, projects }: ProjectsProps) {
   return (
-    <Section id="projects" tone="surface" label="Projects" title="My projects">
+    <Section
+      id="projects"
+      tone="surface"
+      aria-labelledby={headingId}
+      className="electric-glow"
+    >
+      <div className="mx-auto max-w-2xl text-center">
+        <div
+          aria-hidden="true"
+          className="mx-auto h-1 w-20 rounded-full bg-linear-to-r from-electric/10 via-electric to-electric/10"
+        />
+        <h2 id={headingId} className="mt-4 wrap-anywhere text-h2">
+          Featured <span className="text-electric">Projects</span>
+        </h2>
+        <p className="mt-3 text-balance text-muted">{intro}</p>
+      </div>
       {projects.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <div className="@container mt-8">
+          <ul className="grid grid-cols-1 gap-6 @min-[44rem]:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} {...project} />
+            ))}
+          </ul>
+        </div>
       ) : null}
     </Section>
   );

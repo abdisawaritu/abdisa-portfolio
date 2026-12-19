@@ -132,3 +132,25 @@ Not checked: a real phone, Safari, Firefox and a screen reader.
 | axe (WCAG 2.2 AA and best practices), both themes | No violations |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Projects section redesign (2026-12-19)
+
+The five project cards, their pictures and the "Code" and "Live Demo" buttons, checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (20 tests), build | All pass. The changed tests fail as they should on a text over 70 characters, a wrong picture size, a missing picture and an `http` address |
+| Content, both themes | "Featured Projects" and the five projects in the owner's order, the Forum first. A card holds a picture, a title, one sentence, the technologies and its buttons, and nothing else. Complete without JavaScript |
+| Buttons | "Code" on every card, "Live Demo" only for the Forum and Dinkinesh. Every address answers and opens in a new tab with the keyboard, and each button's name says which project it belongs to |
+| Pictures | Dinkinesh shows the homepage of its live demo, the Apple picture is the previous portfolio's file, byte for byte, and both stock photos load from Unsplash. Pictures that load slowly or fail move nothing. The Apple picture is only 910px wide, so it is a little soft on high-density screens |
+| Layout at 21 widths from 320 to 1920px, and 12 combinations with 125%, 150% or 200% text | One or two columns as designed, the parts of the cards in a row line up, and nothing overflows or leaves its card. A text takes at most two lines from 359px, and three at 320px |
+| Hover on the cards, the buttons and a badge, both themes | A card rises 4px and its picture grows inside the frame, without flicker. With reduced motion only the colors change, at once. On a touch screen a tap leaves nothing raised |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px and with enlarged text | At least 5.46:1 in the light theme and 6.46:1 in the dark one, and 4.89:1 and 5.38:1 on a button under the pointer |
+| The Projects link in the navbar and the mobile menu, and "View Projects" | Land on the section, 80px from the top, at 1280, 768 and 375px |
+| The other sections, the navbar and the footer against the previous commit, both themes, 1280, 768 and 375px | 48 of 48 screenshots pixel-identical |
+| Skills, About, theme, navigation, typed roles, CV, social links | The earlier checks all pass again |
+| axe (WCAG 2.2 AA and best practices), both themes | No violations |
+
+A first version sent the stock photos through Next.js's image service, which sometimes gave up on a slow connection to Unsplash, so the browser now loads them directly.
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

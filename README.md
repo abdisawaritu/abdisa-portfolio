@@ -77,10 +77,18 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo (also used in About) |
 | `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
-| `projects.ts` | The projects, in display order |
+| `projects.ts` | The projects, in display order, and the line below the heading |
 | `experience.ts` | Experience entries |
 | `education.ts`, `certifications.ts` | Education entries, certifications and training |
 | `navigation.ts` | The section links shared by the navbar and the footer |
+
+Each project in `projects.ts` has these settings:
+
+- `repoUrl` is the address behind the "Code" button, and `liveUrl` the one behind "Live Demo". A button appears once its address is set, so to add a live demo, replace `null` with the address.
+- `description` is one sentence of at most 70 characters, so it fits on two lines on a phone.
+- `image` is the picture, shown at 16:9 and cropped from the top. To replace it, put a PNG or JPEG in `public/images/projects/` (1280 by 720 pixels or larger is best) and change `src`, `alt`, `width` and `height`. `src` can also be the `https` address of a picture on another site, which the visitor's browser then loads from there. The ChatGPT and Netflix clones do this with free [Unsplash](https://unsplash.com/license) photos until there are screenshots.
+
+`npm test` checks the length of the descriptions and the size of the pictures.
 
 A detail that is still unknown is stored as `null` with a `// TODO(content)` comment, and the page then shows nothing (or a labeled placeholder) instead of invented text. To list what is still missing:
 
@@ -138,7 +146,8 @@ The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip lin
 ## Current limitations
 
 - The contact form is hidden until `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is set, and no real message has been sent yet.
-- Only the Forum project has a screenshot, and its GitHub button opens an earlier public copy of its code.
+- The ChatGPT and Netflix clones have no live demo yet, and show stock photos instead of screenshots.
+- The Forum's "Code" button opens an earlier public copy of its code.
 - The favicon and share image are proposals that the owner has not approved yet.
 - Some details are not provided or approved yet, such as the ALTA internship city, certificate dates and two Weder Strategies details.
 - Every open decision is listed in `docs/DESIGN.md`, section 16.

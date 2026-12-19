@@ -12,14 +12,32 @@ import { skills } from "../src/data/skills.ts";
 const publicFile = (src) => new URL(`../public${src}`, import.meta.url);
 const isHttps = (url) => new URL(url).protocol === "https:";
 
+/** The width and height stored in a PNG or JPEG file. */
+function imageSize(file) {
+  const bytes = readFileSync(file);
+  if (bytes.toString("latin1", 1, 4) === "PNG") {
+    return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+  }
+  assert.equal(bytes.readUInt16BE(0), 0xffd8, `${file} is not a PNG or JPEG`);
+  // A JPEG is a list of parts: a marker, its length and its content. The size
+  // is in the first "start of frame" part (FFC0, FFC1 or FFC2).
+  let part = 2;
+  while (bytes[part + 1] < 0xc0 || bytes[part + 1] > 0xc2) {
+    part += 2 + bytes.readUInt16BE(part + 2);
+  }
+  return [bytes.readUInt16BE(part + 7), bytes.readUInt16BE(part + 5)];
+}
+
 test("project slugs are unique", () => {
   const slugs = projects.map((project) => project.slug);
   assert.equal(new Set(slugs).size, slugs.length);
 });
 
-test("every project has a description and no link is left as http", () => {
+test("every project has a short description and no link is left as http", () => {
   for (const { slug, description, repoUrl, liveUrl } of projects) {
     assert.ok(description, `${slug} has no description`);
+    // More than 70 characters need a third line on a phone.
+    assert.ok(description.length <= 70, `${slug}: the description is too long`);
     for (const url of [repoUrl, liveUrl].filter(Boolean)) {
       assert.ok(isHttps(url), `${slug}: ${url}`);
     }
@@ -55,20 +73,15 @@ test("every skill is listed once and has an icon in the icon file", () => {
   }
 });
 
-test("every image exists, has alt text and its real PNG size", () => {
+test("every image has alt text and is a file of that size or an https address", () => {
   const images = [hero.photo, ...projects.map((project) => project.image)];
-  for (const image of images.filter(Boolean)) {
-    assert.ok(image.alt.trim(), `${image.src} has no alt text`);
-    const file = publicFile(image.src);
-    assert.ok(existsSync(file), `${image.src} is missing`);
-    if (image.src.endsWith(".png")) {
-      // A PNG stores its width and height at bytes 16 to 23.
-      const header = readFileSync(file).subarray(16, 24);
-      assert.deepEqual(
-        [header.readUInt32BE(0), header.readUInt32BE(4)],
-        [image.width, image.height],
-        image.src,
-      );
+  for (const { src, alt, width, height } of images.filter(Boolean)) {
+    assert.ok(alt.trim(), `${src} has no alt text`);
+    if (src.startsWith("/")) {
+      assert.ok(existsSync(publicFile(src)), `${src} is missing`);
+      assert.deepEqual(imageSize(publicFile(src)), [width, height], src);
+    } else {
+      assert.ok(isHttps(src), src);
     }
   }
 });

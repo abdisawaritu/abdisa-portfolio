@@ -1,21 +1,16 @@
 import type { ImageAsset, Pending } from "./common";
 
+/** A project, shown as one card. */
 export type Project = {
   slug: string;
   title: string;
-  /**
-   * The owner's part in a team or workplace project, as one short line. Leave it
-   * out for a project of the owner's own.
-   */
-  contribution?: string;
-  description: Pending<string>;
-  technologies: Pending<string[]>;
-  /** Key features, one string per feature. */
-  features: Pending<string[]>;
-  /** GitHub repository link. Leave out if the project has none. */
-  repoUrl?: Pending<string>;
-  /** Live demo link. Leave out if the project has none. */
-  liveUrl?: Pending<string>;
-  /** Project image with alt text. Leave out if the project has none. */
-  image?: Pending<ImageAsset>;
+  /** One sentence of at most 70 characters, so it fits on two lines. */
+  description: string;
+  technologies: string[];
+  /** The code on GitHub. The card has a "Code" button only when it is set. */
+  repoUrl: Pending<string>;
+  /** The running project. The card has a "Live Demo" button only when it is set. */
+  liveUrl: Pending<string>;
+  /** Shown at 16:9, cut off at the bottom if it is taller. */
+  image: ImageAsset;
 };

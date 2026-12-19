@@ -23,12 +23,15 @@ export type DateRange = {
 
 /** An image with its alternative text (use an empty `alt` only if decorative). */
 export type ImageAsset = {
-  /** Path under `public/`, starting with a slash. */
+  /**
+   * A path under `public/`, starting with a slash. A project's picture can also
+   * be the https address of a picture on another site.
+   */
   src: string;
   alt: string;
   /**
    * The file's real size in pixels. It gives the aspect ratio, so the image is
-   * never cropped or stretched and the page does not shift while it loads.
+   * never stretched and the page does not shift while it loads.
    */
   width: number;
   height: number;

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /*
- * Pieces shared by the blue cards of the About and Skills sections, so they
- * look and react the same (docs/DESIGN.md, section 7).
+ * Pieces shared by the blue cards of the About, Skills and Projects sections,
+ * so they look and react the same (docs/DESIGN.md, section 7).
  */
 
 /*
@@ -14,6 +14,10 @@ import type { ReactNode } from "react";
  */
 export const electricCardClasses =
   "rounded-panel border border-electric/25 bg-background wrap-anywhere transition duration-200 group-hover:border-electric/70 group-hover:shadow-[0_0.5rem_2rem] group-hover:shadow-electric/20 motion-safe:group-hover:-translate-y-1 motion-reduce:transition-none";
+
+/* The small box around the name of a skill or a technology. */
+export const electricBadgeClasses =
+  "rounded-tag border border-electric/20 bg-electric/5 px-2.5 text-sm font-medium transition-colors duration-200 hover:border-electric/70 hover:bg-electric/15 motion-reduce:transition-none";
 
 /**
  * A round badge for a card's 24px icon. It fills with blue while the pointer is

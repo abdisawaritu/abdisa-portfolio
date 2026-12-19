@@ -1,4 +1,5 @@
 import type { SkillGroup } from "@/types";
+import { electricBadgeClasses } from "./ElectricParts";
 import { SkillIcon, SkillIconBadge, skillPanelClasses } from "./SkillParts";
 
 type SkillCardProps = SkillGroup & {
@@ -9,9 +10,6 @@ type SkillCardProps = SkillGroup & {
 /* A thin line above the badges that fades out to the right. */
 const dividerClasses =
   "relative pt-4 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-electric/60 before:to-transparent";
-
-const badgeClasses =
-  "flex items-center gap-2 rounded-tag border border-electric/20 bg-electric/5 px-2.5 py-1.5 text-sm font-medium transition-colors duration-200 hover:border-electric/70 hover:bg-electric/15 motion-reduce:transition-none";
 
 /**
  * A category of skills: its icon and name, a sentence about it and its skills
@@ -45,7 +43,10 @@ export function SkillCard({
           className={`flex flex-wrap content-start gap-2 ${dividerClasses}`}
         >
           {skills.map((skill) => (
-            <li key={skill.name} className={badgeClasses}>
+            <li
+              key={skill.name}
+              className={`flex items-center gap-2 py-1.5 ${electricBadgeClasses}`}
+            >
               <SkillIcon
                 icon={skill.icon}
                 className="size-5 shrink-0 text-electric"
