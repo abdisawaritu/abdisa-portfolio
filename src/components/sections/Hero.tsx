@@ -19,7 +19,7 @@ const buttonClasses = "max-sm:px-4 max-[22.5rem]:px-2";
 /**
  * The Hero section (docs/DESIGN.md, section 9): the page's only H1 (the
  * greeting and the name), the typed line of roles, up to two buttons side by
- * side, the social icons and the owner's photo.
+ * side, the social icons under their own heading and the owner's photo.
  *
  * Layout: from 768px the text sits in columns 1 to 8 of the 12-column grid and
  * the photo in columns 9 to 12, centered against the text. Below 768px
@@ -32,8 +32,9 @@ const buttonClasses = "max-sm:px-4 max-[22.5rem]:px-2";
  * button needs `resumeUrl`. It downloads the file under `cvDownload.fileName`,
  * which browsers honor for a file on this site. Spacing (docs/DESIGN.md, O14):
  * 8px from the H1 to the typed line, 32px to the buttons, 16px between the
- * buttons (8px below 360px), then 32px to the social icons. The buttons wrap
- * onto a second row only when they cannot fit, as with enlarged text.
+ * buttons (8px below 360px), then 32px to the social heading and 4px to the
+ * icons. The buttons wrap onto a second row only when they cannot fit, as with
+ * enlarged text.
  *
  * The photo keeps its aspect ratio (it is never cropped), and is at most 20rem
  * wide below 768px. It is above the fold, so it loads eagerly with high
@@ -51,6 +52,7 @@ export function Hero({
   primaryAction,
   cvDownload,
   resumeUrl,
+  socialHeading,
   links,
   photo,
 }: HeroProps) {
@@ -90,7 +92,12 @@ export function Hero({
               ) : null}
             </div>
           ) : null}
-          <SocialLinkList links={links} className="mt-8" />
+          {Object.values(links).some(Boolean) ? (
+            <div className="mt-8">
+              <h2 className="text-label text-muted">{socialHeading}</h2>
+              <SocialLinkList links={links} className="mt-1" />
+            </div>
+          ) : null}
         </div>
         {photo ? (
           <div className="mt-8 md:col-span-4 md:mt-0">

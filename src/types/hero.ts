@@ -27,6 +27,8 @@ export type HeroContent = {
   roles: string[];
   primaryAction: Pending<HeroAction>;
   cvDownload: CvDownload;
+  /** The heading over the social links. */
+  socialHeading: string;
   /** The owner's photo, shown in columns 9 to 12. */
   photo: Pending<ImageAsset>;
 };

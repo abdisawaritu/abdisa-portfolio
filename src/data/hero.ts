@@ -16,6 +16,7 @@ export const hero: HeroContent = {
   primaryAction: { label: "View Projects", href: "#projects" },
   // Shown once `profile.resumeUrl` points at a CV (docs/DESIGN.md, O25).
   cvDownload: { label: "Download My CV", fileName: "Abdisa-Waritu-CV.pdf" },
+  socialHeading: "Let's Talk",
   photo: {
     src: "/images/profile/abdisa-waritu.png",
     alt: "Portrait of Abdisa Waritu",

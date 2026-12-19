@@ -49,6 +49,7 @@ export default function Home() {
         roles={hero.roles}
         primaryAction={hero.primaryAction}
         cvDownload={hero.cvDownload}
+        socialHeading={hero.socialHeading}
         photo={hero.photo}
       />
       <About about={profile.about} languages={profile.languages} />

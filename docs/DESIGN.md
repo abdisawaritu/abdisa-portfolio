@@ -208,7 +208,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 1. The H1, "Hello, I am" and the profile name. It is the page's only H1.
 2. The typed line of roles.
 3. The primary Button "View Projects" (a link to `#projects`) and, beside it, the secondary Button "Download My CV" (the owner moved it from below on 2026-12-19).
-4. The social icons.
+4. A "Let's Talk" heading and the social icons.
 5. The owner's photo.
 
 The buttons and the photo are rendered only when they have content, so an unlabeled button can never appear. "Download My CV" appears once `profile.resumeUrl` has an address, and saves the file as "Abdisa-Waritu-CV.pdf" (a browser does that only for a file on this site). The CV is `public/documents/abdisa-waritu-cv.pdf`, published unchanged at the owner's request on 2026-12-19 (O25). The summary paragraph and the "Contact Me" button were removed at the owner's request on 2026-12-19.
@@ -217,7 +217,7 @@ The buttons and the photo are rendered only when they have content, so an unlabe
 
 - From 768px the text sits in columns 1 to 8 (`md:grid-12` with `md:col-span-8`) and the photo in columns 9 to 12 (`md:col-span-4`), centered vertically against the text. Below 768px everything is one full-width column and the photo sits under the text, so reading order and Tab order follow the visual order. The grid starts at 768px because its eleven 24px gaps (in `rem`) are wider than the 320px content area once the visitor enlarges the text size to 150%.
 - The gaps are 8px from the H1 to the typed line, 32px from the line to the buttons and 16px between the two buttons. So that they stay on one row down to 320px, their side padding is 16px below 640px and 8px below 360px, where the gap is 8px too. They wrap onto a second row only when they cannot fit, as with enlarged text. There was also a 24px gap above the summary. The owner called these four values "O12". O12 in section 16 is about spacing in non-grid lists such as Experience and Education, so these gaps are recorded as O14, and O12 was decided separately in the Experience task (T23).
-- **[P]** The social icons sit 32px below the buttons, and below 768px the photo sits 32px below the icons.
+- **[P]** The "Let's Talk" heading, which the owner asked for on 2026-12-19, is an H2 in the label style of the section headings (Geist Mono 14px `muted`). It sits 32px below the buttons with the social icons 4px under it, and below 768px the photo sits 32px below the icons.
 
 **[A] Typed introduction (the owner's request, 2026-12-19, O17).** It replaced the fading phrases of 2026-12-18 and works like the role line of the previous portfolio (abdisawaritu.com): "I'm a", then these roles in order, over and over: "Full Stack Developer", "Computer Engineer", "Software Engineer", "Web Application Developer" and "Problem Solver". Each role is typed one character at a time, stays about two seconds, is deleted and makes way for the next. The role is `accent` with a 2px line under it, followed by a "|" cursor that blinks while the whole role is shown. The line is in the same place and style as before: Heading 3 in `muted` (20px, 24px from 1024px, weight 600). There is no pause button, because the owner asked for it to be removed. For visitors who prefer reduced motion, and without JavaScript, nothing moves and one sentence lists all five roles. It is the one exception to the no-decorative-animation principle (section 1).
 
@@ -498,7 +498,7 @@ The records of the browser checks made for each task are in [`QA.md`](QA.md).
 | Not-found page (T37) | Done in `2c94339`, see section 9. |
 | README (T36) | Done in `936eec7`: the starter text was replaced with the project's own description, setup, scripts, environment variables, contact form setup, content files, structure, deployment, accessibility and limitations. The claims were checked against the project files. |
 | Review fixes (2026-12-19) | The issues found in an assessment of the first build were addressed (see QA.md, "Review fixes"). Still waiting for the owner: the items in section 16. |
-| Logo, themes and Hero (2026-12-19) | The logo and name, the "Home" link, the light and dark themes and the Hero changes the owner asked for (sections 3, 8 and 9, and QA.md). The CV was added the same day (O25), and the fading phrases became the previous portfolio's typed roles (O17). |
+| Logo, themes and Hero (2026-12-19) | The logo and name, the "Home" link, the light and dark themes and the Hero changes the owner asked for (sections 3, 8 and 9, and QA.md). The CV was added the same day (O25), the fading phrases became the previous portfolio's typed roles (O17), and the Hero's social icons got a "Let's Talk" heading. |
 | `src/app/page.tsx` | Page shell done in T15 (`38ff47d`), see section 9. The starter page and all of its `dark:` classes are gone. The Hero (T19) later added the page's single `h1`. Checked in headless Chrome at 320, 768, 1024 and 1440px: the skip link is the first Tab stop, nothing overflows horizontally and the console has no warnings. The starter SVGs in `public/` were unused and were removed in T35 (`166ca47`). |
 
 ## 15. Out of scope
