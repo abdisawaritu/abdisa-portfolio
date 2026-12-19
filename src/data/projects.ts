@@ -4,8 +4,8 @@ import type { Project } from "@/types";
  * The five projects, in display order (docs/DESIGN.md, O10). The text of the
  * first three is the owner's own wording from the Projects section of the
  * résumé, shortened where a verb was dropped and split into a description and
- * a list of key features (O21). Nothing is added to it. Links and images that
- * the owner has not provided are `null` and are not shown.
+ * a list of key features (O21). The last two are written from their code.
+ * Links and images that are not known are `null` and are not shown.
  */
 export const projects: Project[] = [
   {
@@ -63,27 +63,41 @@ export const projects: Project[] = [
     liveUrl: null,
     image: null,
   },
+  // The next two are described from their public code. The first was listed as
+  // "AI-Integrated Netflix Clone", but its code has no AI feature, so the title
+  // does not claim one (docs/DESIGN.md, O22).
   {
-    slug: "ai-integrated-netflix-clone",
-    title: "AI-Integrated Netflix Clone",
-    // TODO(content): description, technologies, key features, GitHub link, live
-    // demo link and project image, once the owner provides them.
-    description: null,
-    technologies: null,
-    features: null,
-    repoUrl: null,
+    slug: "netflix-clone",
+    title: "Netflix Clone",
+    description:
+      "A Netflix-inspired interface for browsing movies and shows, with data and images from The Movie Database (TMDB) API.",
+    technologies: ["React", "Vite", "JavaScript", "Axios", "TMDB API", "Swiper"],
+    features: [
+      "Featured banner with a randomly chosen Netflix original",
+      "Rows for trending, popular, action and top-rated titles",
+      "Carousels with next and previous arrows",
+      "Preview card on hover",
+    ],
+    repoUrl: "https://github.com/abdisawaritu/netflix",
+    // TODO(content): live demo link and project image, if the owner has them.
     liveUrl: null,
     image: null,
   },
   {
     slug: "chatgpt-clone",
     title: "ChatGPT Clone",
-    // TODO(content): description, technologies, key features, GitHub link, live
-    // demo link and project image, once the owner provides them.
-    description: null,
-    technologies: null,
-    features: null,
-    repoUrl: null,
+    description:
+      "A chat app for programming questions. A React interface sends each question to an Express server, which answers with Google Gemini and saves the conversation in MySQL.",
+    technologies: ["React", "Node.js", "Express", "MySQL", "Google Gemini API"],
+    features: [
+      "Assistant focused on programming questions",
+      "Recent messages sent as context for follow-up questions",
+      "Saved conversation loaded when the app opens",
+      "Markdown formatting in answers",
+    ],
+    repoUrl:
+      "https://github.com/abdisawaritu/Evangadi/tree/main/Phase-4(AI-Powered-Application-Development)/Week-2(Chatgpt-Clone)/chatgpt-clone",
+    // TODO(content): live demo link and project image, if the owner has them.
     liveUrl: null,
     image: null,
   },
