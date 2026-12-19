@@ -66,7 +66,8 @@ export async function Footer() {
     <footer className={footerClasses}>
       <Container className="py-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <nav aria-label="Footer">
+          {/* The id is where the mobile menu's no-JavaScript link leads. */}
+          <nav id="footer-nav" aria-label="Footer">
             <ul className="-ml-3 flex flex-wrap gap-x-1">
               {navigation.map((item) => (
                 <li key={item.sectionId}>

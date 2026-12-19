@@ -136,11 +136,19 @@ export function MobileMenu({ links }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className={buttonClasses}
+        className={`${buttonClasses} noscript:hidden`}
       >
         <MenuIcon open={open} />
         Menu
       </button>
+      {/* Without JavaScript the button cannot work, so this link leads to the
+          same section links in the footer instead. */}
+      <noscript>
+        <a href="#footer-nav" className={buttonClasses}>
+          <MenuIcon open={false} />
+          Menu
+        </a>
+      </noscript>
       <div id={panelId} hidden={!open} className={panelClasses}>
         <Container>
           <ul className="py-2">
