@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
 
 /*
@@ -46,6 +47,26 @@ export function getSiteUrl(): URL | null {
 
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   return vercelHost ? parseHttpUrl(`https://${vercelHost}`) : null;
+}
+
+/**
+ * Schema.org data about the owner for search engines, built from the same
+ * content as the page. The address of the site and the photo's full address are
+ * left out when the site's address is not known.
+ */
+export function personJsonLd(siteUrl: URL | null) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.role,
+    address: profile.location,
+    sameAs: Object.values(profile.links).filter((link) => link !== null),
+    ...(siteUrl ? { url: siteUrl.href } : {}),
+    ...(siteUrl && hero.photo
+      ? { image: new URL(hero.photo.src, siteUrl).href }
+      : {}),
+  };
 }
 
 function parseHttpUrl(value: string): URL | null {

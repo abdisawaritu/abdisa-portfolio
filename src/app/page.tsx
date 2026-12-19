@@ -13,7 +13,7 @@ import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
-import { getSiteUrl, openGraphBase } from "@/lib/site";
+import { getSiteUrl, openGraphBase, personJsonLd } from "@/lib/site";
 
 /*
  * The canonical link and the Open Graph address of the home page. They are
@@ -58,6 +58,17 @@ export default function Home() {
         location={profile.location}
         links={profile.links}
         resumeUrl={profile.resumeUrl}
+      />
+      {/* Structured data for search engines. `<` is escaped so no value can
+          close the script tag. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd(getSiteUrl())).replace(
+            /</g,
+            "\\u003c",
+          ),
+        }}
       />
     </main>
   );
