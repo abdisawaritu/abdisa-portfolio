@@ -1,6 +1,6 @@
 # Abdisa Waritu: developer portfolio
 
-A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Experience, Education and Contact section, a navbar and a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
+A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Experience, Education and Contact section, a navbar with the logo and a light or dark theme button, a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
 
 The design, the content rules and the status of every decision are in [`docs/DESIGN.md`](docs/DESIGN.md), and the records of the checks in [`docs/QA.md`](docs/QA.md). It is the specification for this project, so read it before changing the design.
 
@@ -38,7 +38,7 @@ The fonts are downloaded from Google Fonts the first time you run the developmen
 | `npm run start` | Serves the production build. Run `npm run build` first |
 | `npm run lint` | Runs ESLint |
 | `npm run typecheck` | Generates the route types and type-checks the project |
-| `npm test` | Checks the form validation, the date text, and the content's links and images |
+| `npm test` | Checks the form validation, the date text, the theme script, and the content's links and images |
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` runs lint, the type check, the tests and the build on every push to `main` and every pull request. Before a release, also look at the site at phone, tablet and desktop widths, with the keyboard, and with the contact form.
 
@@ -69,12 +69,12 @@ The form checks the name, the email and the message in the browser, shows a mess
 
 ## Editing the content
 
-All the text on the site lives in `src/data`, and the sections only display it. To show the résumé button again, put a current PDF in `public/documents/` and set `resumeUrl` in `profile.ts` to `/documents/<file name>.pdf`.
+All the text on the site lives in `src/data`, and the sections only display it. To show the CV buttons ("Download My CV" in the Hero and "View résumé" in Contact), put a current PDF in `public/documents/` and set `resumeUrl` in `profile.ts` to `/documents/<file name>.pdf`. The Hero button saves it as the `cvDownload.fileName` in `hero.ts`.
 
 | File | Content |
 | --- | --- |
-| `profile.ts` | Name, role, location, Hero summary, About text, languages, profile links, email and résumé link |
-| `hero.ts` | The rotating introduction phrases, the two Hero buttons and the photo |
+| `profile.ts` | Name, role, location, About text, languages, profile links, email and CV link |
+| `hero.ts` | The rotating introduction phrases, the Hero buttons and the photo |
 | `skills.ts` | Skill categories and skill names (names only, no levels) |
 | `projects.ts` | The projects, in display order |
 | `experience.ts` | Experience entries |
@@ -87,7 +87,7 @@ A detail that is still unknown is stored as `null` with a `// TODO(content)` com
 grep -rn "TODO(content)" src
 ```
 
-Images go in `public/images/` (the profile photo is in `public/images/profile/` and project screenshots in `public/images/projects/`). The favicon, Apple icon and share image are in `src/app/`.
+Images go in `public/images/` (the profile photo is in `public/images/profile/`, the logo in `public/images/logo/` and project screenshots in `public/images/projects/`). The colors of the light and dark themes are in `src/app/globals.css`. The favicon, Apple icon and share image are in `src/app/`.
 
 ## Project structure
 
@@ -96,14 +96,15 @@ docs/DESIGN.md              the design specification and the list of open decisi
 docs/QA.md                  the records of the checks
 src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, globals.css
                             (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
-src/components/layout/      Container, Section, Navbar, MobileMenu, Footer, SkipLink
+src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText,
                             TextField, TextArea, FieldParts, RotatingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
-src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata)
+src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
+                            theme.ts (the saved theme)
 src/types/                  shared TypeScript types
-public/                     images (profile photo, project screenshots) and an empty documents folder
+public/                     images (profile photo, logo, project screenshots) and an empty documents folder
 test/                       node:test checks
 .github/workflows/          ci.yml
 ```
@@ -130,12 +131,12 @@ The domain serves the previous website today, from the same server as `forum.abd
 
 ## Accessibility
 
-The target is WCAG 2.2 Level AA: a skip link, landmarks, one `h1` and headings in order, visible labels and error messages on the form, a visible focus ring, touch targets of at least 44px, and reduced motion respected (the rotating Hero text is shown as stacked lines without animation, the color transitions are off, and smooth scrolling is used only when motion is allowed). The details and the checks that were made are in `docs/DESIGN.md`, sections 10 and 14.
+The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip link, landmarks, one `h1` and headings in order, visible labels and error messages on the form, a visible focus ring, touch targets of at least 44px, and reduced motion respected (the rotating Hero text is shown as stacked lines without animation, the color transitions are off, and smooth scrolling is used only when motion is allowed). The details and the checks that were made are in `docs/DESIGN.md`, sections 10 and 14.
 
 ## Current limitations
 
 - The contact form is hidden until `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is set, and no real message has been sent yet.
-- The résumé button is hidden until there is a current PDF.
+- The "Download My CV" and résumé buttons are hidden until there is a current CV.
 - Only the Forum project has a screenshot, and its GitHub button opens an earlier public copy of its code.
 - The favicon and share image are proposals that the owner has not approved yet.
 - Some details are not provided or approved yet, such as the ALTA internship city, certificate dates and two Weder Strategies details.

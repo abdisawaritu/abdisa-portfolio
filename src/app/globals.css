@@ -1,28 +1,34 @@
 @import "tailwindcss";
 
-/* Design tokens: the approved colors */
+/* Design tokens: the approved colors (docs/DESIGN.md, section 3). A color that
+   differs between the themes is `light-dark(light theme, dark theme)`, and
+   `color-scheme` on <html> (below) picks which of the two applies. */
 @theme {
-  --color-background: #ffffff;
-  --color-surface: #f8fafc;
+  --color-background: light-dark(#ffffff, #0f172a);
+  --color-surface: light-dark(#f8fafc, #0b1120);
 
-  --color-foreground: #0f172a;
-  --color-muted: #475569;
+  --color-foreground: light-dark(#0f172a, #e2e8f0);
+  --color-muted: light-dark(#475569, #94a3b8);
 
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-accent-pressed: #1e3a8a;
-  --color-accent-soft: #eff6ff;
+  --color-accent: light-dark(#1d4ed8, #60a5fa);
+  --color-accent-hover: light-dark(#1e40af, #93c5fd);
+  --color-accent-pressed: light-dark(#1e3a8a, #bfdbfe);
+  --color-accent-soft: light-dark(#eff6ff, #172554);
+  /* Text on an `accent` fill: white on the dark blue of the light theme, dark
+     navy on the light blue of the dark theme. */
+  --color-on-accent: light-dark(#ffffff, #0b1120);
 
-  --color-line: #e2e8f0;
-  --color-field: #64748b;
+  --color-line: light-dark(#e2e8f0, #1e293b);
+  --color-field: light-dark(#64748b, #7c8aa0);
 
-  --color-error: #b91c1c;
-  --color-success: #15803d;
+  --color-error: light-dark(#b91c1c, #f87171);
+  --color-success: light-dark(#15803d, #4ade80);
 
-  --color-footer: #0f172a;
+  /* The footer is dark in both themes. */
+  --color-footer: light-dark(#0f172a, #060a14);
   --color-footer-text: #cbd5e1;
-  /* Focus ring on the dark footer. The default blue (accent) is only 2.66:1
-     against the footer background, below the 3:1 minimum for focus
+  /* Focus ring on the dark footer. The light theme's blue (accent) is only
+     2.66:1 against the footer background, below the 3:1 minimum for focus
      indicators; this lighter blue is 9.90:1. */
   --color-footer-focus: #93c5fd;
 }
@@ -90,6 +96,40 @@
    or `aria-disabled="true"`. Used as `inactive:` and `not-inactive:`. */
 @custom-variant inactive (&:is(:disabled, [aria-disabled="true"]));
 
+/* `dark:` follows the theme in use: the visitor's saved choice (`data-theme`
+   on <html>, see src/lib/theme.ts), or else the system's preference. Colors do
+   not need it, because the tokens above already switch. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+/* `nav-fits:` matches when the header has room for the inline section links
+   (docs/DESIGN.md, section 8). It looks at the header's width in rem, so an
+   enlarged text size moves the point up: from 768px the header must be at
+   least 50rem wide, and from 1024px, where the links are larger and further
+   apart, at least 59rem. At the default text size that means from 800px. */
+@custom-variant nav-fits {
+  @media (width >= 48rem) and (width < 64rem) {
+    @container (width >= 50rem) {
+      @slot;
+    }
+  }
+
+  @media (width >= 64rem) {
+    @container (width >= 59rem) {
+      @slot;
+    }
+  }
+}
+
 /* Layout foundations (docs/DESIGN.md, section 6).
    Values are in rem, so the px values in the comments apply at the default
    16px. Breakpoints: mobile below 768px, tablet 768px to 1023px, desktop
@@ -142,9 +182,19 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    /* The system's theme, until the visitor chooses one (below). Native
+       controls and scrollbars follow it too. */
+    color-scheme: light dark;
     /* Keeps headings visible below the 64px sticky menu */
     scroll-padding-top: 5rem;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {

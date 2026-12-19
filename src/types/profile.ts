@@ -21,17 +21,17 @@ export type Profile = {
   /** Written exactly as "Full-Stack AI Developer" (docs/DESIGN.md, O9). */
   role: string;
   location: string;
-  /** Short introduction shown in the Hero. */
-  summary: Pending<string>;
   /** Text of the About section, one string per paragraph. */
   about: Pending<string[]>;
   languages: Language[];
   links: SocialLinks;
   email: Pending<string>;
   /**
-   * Address of the owner's current résumé (a PDF), shown as a button in the
-   * Contact section: a path under `public/` (starting with a slash) or a full
-   * URL. `null` hides the button.
+   * Address of the owner's current résumé or CV (a PDF): a path under `public/`
+   * (starting with a slash) or a full URL. It is behind the Hero's "Download My
+   * CV" button and the Contact section's "View résumé" button, and `null` hides
+   * both. A browser saves a download under the Hero's file name only for a file
+   * on this site, so prefer `public/`.
    */
   resumeUrl: Pending<string>;
 };

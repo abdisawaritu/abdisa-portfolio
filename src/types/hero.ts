@@ -7,9 +7,16 @@ export type HeroAction = {
   href: string;
 };
 
+/** The Hero's CV download button. The file itself is `profile.resumeUrl`. */
+export type CvDownload = {
+  label: string;
+  /** The name the browser saves the file under. */
+  fileName: string;
+};
+
 /**
- * Content that belongs to the Hero only (docs/DESIGN.md, section 9). The name
- * and the summary come from the profile.
+ * Content that belongs to the Hero only (docs/DESIGN.md, section 9). The name,
+ * the profile links and the CV's address come from the profile.
  */
 export type HeroContent = {
   /**
@@ -18,7 +25,7 @@ export type HeroContent = {
    */
   phrases: string[];
   primaryAction: Pending<HeroAction>;
-  secondaryAction: Pending<HeroAction>;
+  cvDownload: CvDownload;
   /** The owner's photo, shown in columns 9 to 12. */
   photo: Pending<ImageAsset>;
 };

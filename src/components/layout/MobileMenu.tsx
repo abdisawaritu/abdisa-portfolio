@@ -65,8 +65,10 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 /**
- * The navigation for screens narrower than 768px: a disclosure button that
- * shows and hides the list of section links (docs/DESIGN.md, section 8).
+ * The navigation for when the section links do not fit in the bar (below 800px
+ * at the default text size, see `nav-fits:` in globals.css): a disclosure
+ * button that shows and hides the list of section links (docs/DESIGN.md,
+ * section 8).
  *
  * - The button has the accessible name "Menu", `aria-expanded` and
  *   `aria-controls` (the id of the panel).
@@ -80,8 +82,8 @@ function MenuIcon({ open }: { open: boolean }) {
  *   with Tab after the last link), closes the menu, so it never covers the part
  *   of the page the visitor is using. Focus stays where it went.
  *
- * It renders nothing visible from 768px up, where the navbar shows the links
- * inline. No third-party library is used.
+ * It renders nothing visible when the navbar shows the links inline. No
+ * third-party library is used.
  */
 export function MobileMenu({ links }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -131,7 +133,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
   }, [open]);
 
   return (
-    <nav aria-label="Main" className="md:@min-[44rem]:hidden">
+    <nav aria-label="Main" className="nav-fits:hidden">
       <button
         ref={buttonRef}
         type="button"

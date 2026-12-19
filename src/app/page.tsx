@@ -33,19 +33,20 @@ export const metadata: Metadata = getSiteUrl()
  * of the skip link and holds the sections in page order. The backgrounds
  * alternate between `background` and `surface`. Every section is built: the
  * Contact section shows the contact details and, when they are configured, the
- * résumé button and the contact form. The navbar and footer belong to the root
- * layout, outside `<main>`.
+ * résumé button and the contact form. The Hero's CV download button uses the
+ * same résumé address. The navbar and footer belong to the root layout,
+ * outside `<main>`.
  */
 export default function Home() {
   return (
     <main id="main">
       <Hero
         name={profile.name}
-        summary={profile.summary}
         links={profile.links}
+        resumeUrl={profile.resumeUrl}
         phrases={hero.phrases}
         primaryAction={hero.primaryAction}
-        secondaryAction={hero.secondaryAction}
+        cvDownload={hero.cvDownload}
         photo={hero.photo}
       />
       <About about={profile.about} languages={profile.languages} />

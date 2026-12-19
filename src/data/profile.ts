@@ -4,10 +4,6 @@ export const profile: Profile = {
   name: "Abdisa Waritu",
   role: "Full-Stack AI Developer",
   location: "Addis Ababa, Ethiopia",
-  // Hero summary, wording approved by the owner on 2026-12-18 (docs/DESIGN.md,
-  // O19). It uses the same description as the About text.
-  summary:
-    "Electrical and Computer Engineering student at Addis Ababa University focused on building modern web applications and intelligent digital solutions through software engineering and AI integration.",
   // About text and languages, written and approved by the owner on 2026-12-18.
   about: [
     "I am Abdisa Waritu, an Electrical and Computer Engineering student at Addis Ababa University, with a strong focus on Full-Stack Software Development and AI-Powered Application Development.",
@@ -29,10 +25,11 @@ export const profile: Profile = {
   // Public email address, approved by the owner on 2026-12-18 (the address of
   // the owner's Git commits).
   email: "abdisawaritu4@gmail.com",
-  // TODO(content): the address of a current résumé (a PDF). The "View résumé"
-  // button is shown only when there is one. The PDF on the previous website is
-  // out of date and disagrees with this site, so it is not linked
-  // (docs/DESIGN.md, O25). A new file can go in `public/documents/` and be
-  // linked as "/documents/<file name>.pdf".
+  // TODO(content): the address of a current CV (a PDF). The Hero's "Download My
+  // CV" button and the Contact section's "View résumé" button are shown only
+  // when there is one. The PDF on the previous website is out of date and
+  // disagrees with this site, so it is not linked (docs/DESIGN.md, O25). A new
+  // file can go in `public/documents/` and be linked as
+  // "/documents/<file name>.pdf".
   resumeUrl: null,
 };

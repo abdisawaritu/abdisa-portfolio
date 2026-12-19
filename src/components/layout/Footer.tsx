@@ -42,8 +42,8 @@ const footerClasses =
  * layout after the page. `footer-text` on `footer`, 48px of padding above and
  * below.
  *
- * - A `<nav aria-label="Footer">` with the same six section links as the
- *   navbar, in the same order, read from `src/data/navigation.ts`.
+ * - A `<nav aria-label="Footer">` with the same section links as the navbar,
+ *   in the same order, read from `src/data/navigation.ts`.
  * - The social profile icons, which reuse `SocialLinkList` in its footer tone
  *   (shown only for the profiles that have a URL).
  * - The copyright line: the year and the owner's name, nothing more.
@@ -52,11 +52,11 @@ const footerClasses =
  * 16px between the links and the icons. From 1024px the links are on the left
  * and the icons on the right of one row, and the copyright is on its own row
  * below, with 32px between the rows. The row starts at 1024px and not at
- * 768px because the six links and four icons do not fit side by side in the
- * 720px content width of a tablet (the last icon wrapped onto a second row,
- * found in browser testing). `lg:shrink-0` keeps the icons on one line, so the
- * links are the part that wraps. The `-ml-3` and `lg:-mr-2.5` offsets line the
- * first link's text and the last icon's glyph up with the page content's
+ * 768px because the section links and four icons do not fit side by side in
+ * the 720px content width of a tablet (the last icon wrapped onto a second
+ * row, found in browser testing). `lg:shrink-0` keeps the icons on one line, so
+ * the links are the part that wraps. The `-ml-3` and `lg:-mr-2.5` offsets line
+ * the first link's text and the last icon's glyph up with the page content's
  * edges, like the navbar and Hero.
  */
 export async function Footer() {

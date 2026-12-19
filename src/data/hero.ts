@@ -8,7 +8,8 @@ export const hero: HeroContent = {
     "I am a Full-Stack AI Developer",
   ],
   primaryAction: { label: "View Projects", href: "#projects" },
-  secondaryAction: { label: "Contact Me", href: "#contact" },
+  // Shown once `profile.resumeUrl` points at a CV (docs/DESIGN.md, O25).
+  cvDownload: { label: "Download My CV", fileName: "Abdisa-Waritu-CV.pdf" },
   photo: {
     src: "/images/profile/abdisa-waritu.png",
     alt: "Portrait of Abdisa Waritu",

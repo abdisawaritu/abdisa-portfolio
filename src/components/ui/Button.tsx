@@ -32,12 +32,14 @@ const baseClasses =
   "inline-flex min-h-11 items-center justify-center rounded-button border px-6 py-2 text-center font-medium transition-colors duration-150 motion-reduce:transition-none inactive:cursor-not-allowed";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  // White text on accent; hover and pressed use the darker blues. Disabled:
-  // white text on `field` (4.76:1), so it still reads clearly.
+  // `on-accent` text on accent; hover and pressed use the other accent shades.
+  // Disabled: the same text on `field` (4.76:1 or better), so it still reads
+  // clearly.
   primary:
-    "border-transparent bg-accent text-white not-inactive:hover:bg-accent-hover not-inactive:active:bg-accent-pressed inactive:bg-field",
-  // Dark text with a 4.5:1 `field` border; hover and pressed turn the text and
-  // border blue. Disabled: `field` text (4.76:1) and a `line` border.
+    "border-transparent bg-accent text-on-accent not-inactive:hover:bg-accent-hover not-inactive:active:bg-accent-pressed inactive:bg-field",
+  // `foreground` text with a 4.5:1 `field` border; hover and pressed turn the
+  // text and border blue. Disabled: `field` text (4.76:1 or better) and a
+  // `line` border.
   secondary:
     "border-field text-foreground not-inactive:hover:border-accent not-inactive:hover:text-accent not-inactive:active:border-accent-pressed not-inactive:active:text-accent-pressed inactive:border-line inactive:text-field",
 };

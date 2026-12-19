@@ -1,35 +1,46 @@
+import Image from "next/image";
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import type { SectionId } from "@/types";
 import { Container } from "./Container";
 import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ThemeToggle";
 
 /*
  * The sticky site header (docs/DESIGN.md, section 8): 64px high including its
  * 1px `line` bottom border, with an opaque `background` (no transparency or
  * blur). `z-40` keeps it above the page, and the skip link (`z-50`) above it.
  * Anchor targets are not hidden under it because `globals.css` sets
- * `scroll-padding-top: 5rem`. It is a size container, so the inline links can
- * give way to the menu button when the text is enlarged and they would not fit.
+ * `scroll-padding-top: 5rem`. It is a size container, so it can adapt when the
+ * text is enlarged and its contents would not fit.
  */
 const headerClasses =
   "@container sticky top-0 z-40 h-16 border-b border-line bg-background";
 
 /*
- * The brand: the owner's name in the body size, weight 600, `foreground`. The
- * minimum height gives a 44px touch target.
+ * The brand: the logo mark and the owner's name in the body size, weight 600,
+ * `foreground`, as one link. The minimum sizes give a 44px touch target, also
+ * when only the mark is shown.
  */
 const brandClasses =
-  "inline-flex min-h-11 items-center font-semibold text-foreground";
+  "inline-flex min-h-11 min-w-[44px] items-center gap-[8px] font-semibold text-foreground";
+
+/*
+ * The logo mark from the owner's brand sheet, in two files: navy and blue for
+ * the light theme, bright blue and white for the dark one. Both are 144 x 96px
+ * (three times the largest size shown) and are served as they are. The size is
+ * in px, so the mark does not grow with the text.
+ */
+const logoClasses = "h-[28px] w-[42px] shrink-0 md:h-[32px] md:w-[48px]";
 
 /*
  * A section link: body size, weight 500, `foreground`, turning `accent` on
- * hover (the same hover as the secondary Button, 4.5:1 or better on white).
- * The 12px side padding and 44px minimum height give a 44px touch target. The
- * focus ring comes from the global `:focus-visible` rule.
+ * hover (the same hover as the secondary Button, 4.5:1 or better). The side
+ * padding (8px, 12px from 1024px) and 44px minimum height give a 44px touch
+ * target. The focus ring comes from the global `:focus-visible` rule.
  */
 const linkClasses =
-  "inline-flex min-h-11 items-center px-3 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+  "inline-flex min-h-11 items-center px-2 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none lg:px-3";
 
 /*
  * The links are plain anchors, not `next/link`. A router link to the URL the
@@ -43,15 +54,16 @@ function sectionHref(sectionId: SectionId): string {
 }
 
 /**
- * The site header: the brand on the left, linking to the top of the page, and
- * the section links in page order on the right. The links appear from the
- * 768px `md` breakpoint up, when the bar is also at least 44rem wide (704px at
- * the default text size, so only an enlarged text size changes anything).
- * Otherwise the `MobileMenu` button takes their place and opens the same links
- * in a panel under the bar. It does not track the active section (O3).
+ * The site header: the brand on the left, linking to the Hero, and on the
+ * right the section links in page order and the theme button. The links appear
+ * when they fit (the `nav-fits:` variant in globals.css: from 800px at the
+ * default text size). Otherwise the `MobileMenu` button takes their place and
+ * opens the same links in a panel under the bar. It does not track the active
+ * section (O3).
  *
- * The `-mr-3` on the list cancels the last link's 12px side padding, so its
- * text lines up with the right edge of the page content.
+ * When the bar is narrower than 20rem (only with enlarged text on a phone, or
+ * a screen under 320px) the name is shown to screen readers only, and the logo
+ * stands for it.
  */
 export function Navbar() {
   const links = navigation.map((item) => ({
@@ -61,22 +73,45 @@ export function Navbar() {
 
   return (
     <header className={headerClasses}>
-      <Container className="flex h-full items-center justify-between">
+      <Container className="flex h-full items-center justify-between md:gap-2">
         <a href={sectionHref("hero")} className={brandClasses}>
-          {profile.name}
+          <Image
+            src="/images/logo/mark-on-light.png"
+            alt=""
+            width={48}
+            height={32}
+            unoptimized
+            loading="eager"
+            className={`${logoClasses} dark:hidden`}
+          />
+          <Image
+            src="/images/logo/mark-on-dark.png"
+            alt=""
+            width={48}
+            height={32}
+            unoptimized
+            loading="eager"
+            className={`${logoClasses} hidden dark:block`}
+          />
+          <span className="whitespace-nowrap @max-[20rem]:sr-only">
+            {profile.name}
+          </span>
         </a>
-        <nav aria-label="Main" className="hidden md:@min-[44rem]:block">
-          <ul className="-mr-3 flex items-center gap-1">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className={linkClasses}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <MobileMenu links={links} />
+        <div className="flex items-center lg:gap-2">
+          <nav aria-label="Main" className="hidden nav-fits:block">
+            <ul className="flex items-center lg:gap-1">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className={linkClasses}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+          <MobileMenu links={links} />
+        </div>
       </Container>
     </header>
   );

@@ -5,15 +5,15 @@ import { RotatingText } from "@/components/ui/RotatingText";
 import { SocialLinkList } from "@/components/ui/SocialLinkList";
 import type { HeroContent, Profile } from "@/types";
 
-type HeroProps = Pick<Profile, "name" | "summary" | "links"> & HeroContent;
+type HeroProps = Pick<Profile, "name" | "links" | "resumeUrl"> & HeroContent;
 
 /** The Section's `aria-labelledby` points at the H1 through this id. */
 const headingId = "hero-heading";
 
 /**
  * The Hero section (docs/DESIGN.md, section 9): the page's only H1 (the
- * name), the rotating introduction, a short summary, up to two buttons, the
- * social icons and the owner's photo.
+ * name), the rotating introduction, up to two stacked buttons, the social icons
+ * and the owner's photo.
  *
  * Layout: from 768px the text sits in columns 1 to 8 of the 12-column grid and
  * the photo in columns 9 to 12, centered against the text. Below 768px
@@ -22,10 +22,12 @@ const headingId = "hero-heading";
  * 768px (`md:grid-12`) because its 11 fixed gaps (24px, in rem) would be wider
  * than the content area at 320px once the visitor enlarges the text size.
  *
- * The summary, each button and the photo are shown only when they have
- * content. Spacing (approved, docs/DESIGN.md, O14): 8px from the H1 to the
- * rotating line, 24px to the summary, 32px to the buttons, 16px between the
- * buttons, then 32px to the social icons.
+ * Each button and the photo are shown only when they have content: the CV
+ * button needs `resumeUrl`. It downloads the file under `cvDownload.fileName`,
+ * which browsers honor for a file on this site. Spacing (docs/DESIGN.md, O14):
+ * 8px from the H1 to the rotating line, 32px to the buttons, 16px between the
+ * buttons, then 32px to the social icons. The buttons are one above the other,
+ * both as wide as the wider one.
  *
  * The photo keeps its aspect ratio (it is never cropped), and is at most 20rem
  * wide below 768px. It is above the fold, so it loads eagerly with high
@@ -38,9 +40,9 @@ const headingId = "hero-heading";
 export function Hero({
   name,
   phrases,
-  summary,
   primaryAction,
-  secondaryAction,
+  cvDownload,
+  resumeUrl,
   links,
   photo,
 }: HeroProps) {
@@ -54,15 +56,18 @@ export function Hero({
           <div className="mt-2">
             <RotatingText phrases={phrases} className="text-h3 text-muted" />
           </div>
-          {summary ? <p className="mt-6">{summary}</p> : null}
-          {primaryAction || secondaryAction ? (
-            <div className="mt-8 flex flex-wrap gap-4">
+          {primaryAction || resumeUrl ? (
+            <div className="mt-8 flex w-fit flex-col gap-4">
               {primaryAction ? (
                 <Button href={primaryAction.href}>{primaryAction.label}</Button>
               ) : null}
-              {secondaryAction ? (
-                <Button variant="secondary" href={secondaryAction.href}>
-                  {secondaryAction.label}
+              {resumeUrl ? (
+                <Button
+                  variant="secondary"
+                  href={resumeUrl}
+                  download={cvDownload.fileName}
+                >
+                  {cvDownload.label}
                 </Button>
               ) : null}
             </div>

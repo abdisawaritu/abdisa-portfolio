@@ -45,3 +45,21 @@ Fixes for the issues found in an assessment of the first build, checked on Linux
 | Secrets | None found in the tracked files, the Git history or the built JavaScript |
 
 Not checked: a real phone, Safari, Firefox, a screen reader, the Vercel deployment, real Formspree delivery, social link previews and the CI workflow on GitHub (it runs after a push).
+
+## Logo, themes and Hero (2026-12-19)
+
+The navbar, theme and Hero changes, checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (17 tests), build | All pass |
+| Header at 13 widths from 300 to 1440px, at the default text size and at 125%, 150% and 200% (browser setting and root font size) | No overflow or overlap, every target at least 44px; the links are inline from 800px at the default size |
+| Theme | Follows the system, live changes included, until chosen; the choice survives a reload; an unknown or blocked stored value is harmless; without JavaScript the system theme applies and the button is hidden |
+| Flash | With the JavaScript delayed by 1.5s, no painted frame showed the other theme, in both directions. With the head script removed, the same check saw a light frame |
+| Navigation | "Home" and the brand return to the top, section links land below the bar, and the menu lists "Home" first and closes on a link or Escape |
+| axe (WCAG 2.2 AA and best practices), both themes: home, open menu, not-found page, and the form's errors, success and failure | No violations |
+| Light theme against the previous commit, sections below the Hero at 1280 and 375px | Pixel-identical |
+| CV download, with a test PDF in a throwaway copy | Saved as "Abdisa-Waritu-CV.pdf" by mouse and keyboard at 320, 375 and 1280px; the button sits under "View Projects", 16px below it and as wide |
+| Console | No errors or hydration warnings in the production build or the development server |
+
+Not checked: a real phone, Safari, Firefox, a screen reader, a real CV file and the Vercel deployment.
