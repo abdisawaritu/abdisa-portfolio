@@ -1,8 +1,8 @@
 # Abdisa Waritu: developer portfolio
 
-A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Experience, Education and Contact section, a navbar and a footer, and a contact form that sends messages through [Formspree](https://formspree.io).
+A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Experience, Education and Contact section, a navbar and a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
 
-The design, the content rules and the status of every decision are in [`docs/DESIGN.md`](docs/DESIGN.md). It is the specification for this project, so read it before changing the design.
+The design, the content rules and the status of every decision are in [`docs/DESIGN.md`](docs/DESIGN.md), and the records of the checks in [`docs/QA.md`](docs/QA.md). It is the specification for this project, so read it before changing the design.
 
 ## Technology
 
@@ -18,7 +18,7 @@ There are no other runtime dependencies (`next`, `react` and `react-dom` only), 
 
 ## Getting started
 
-You need Node.js 20.9 or newer (the minimum Next.js 16 supports) and npm.
+You need Node.js 20.9 or newer (the minimum Next.js 16 supports) and npm. The tests need Node.js 22.18 or newer.
 
 ```bash
 npm install
@@ -37,9 +37,10 @@ The fonts are downloaded from Google Fonts the first time you run the developmen
 | `npm run build` | Makes the production build (the type check runs as part of it) |
 | `npm run start` | Serves the production build. Run `npm run build` first |
 | `npm run lint` | Runs ESLint |
-| `npx tsc --noEmit` | Type-checks the project without building it (there is no npm script for it) |
+| `npm run typecheck` | Generates the route types and type-checks the project |
+| `npm test` | Checks the form validation, the date text, and the content's links and images |
 
-The project has no automated test suite. Before a release, run lint, the type check and a production build, then look at the site at phone, tablet and desktop widths, with the keyboard, and with the contact form.
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs lint, the type check, the tests and the build on every push to `main` and every pull request. Before a release, also look at the site at phone, tablet and desktop widths, with the keyboard, and with the contact form.
 
 ## Environment variables
 
@@ -47,7 +48,7 @@ Put local values in `.env.local`. Git ignores every `.env*` file, so it is never
 
 | Variable | Needed for | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | The contact form | The endpoint address of your Formspree form. It is public by design, because the browser calls it, and Next.js writes it into the JavaScript at build time, so set it before `npm run build` and rebuild after changing it. Without it, the form shows its failure message when someone sends. |
+| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | The contact form | The endpoint address of your Formspree form. It is public by design, because the browser calls it, and Next.js writes it into the JavaScript at build time, so set it before `npm run build` and rebuild after changing it. Without it, the page leaves the form out and keeps the email link. |
 | `SITE_URL` | The canonical link and the Open Graph address | Optional. A full address such as `https://example.com`, for a custom domain. If it is missing, Vercel's production address (`VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets during its builds) is used. If neither is known, the canonical link and the absolute Open Graph address are left out. The site address is never written in the code. |
 
 Example `.env.local` (use your own values):
@@ -68,7 +69,7 @@ The form checks the name, the email and the message in the browser, shows a mess
 
 ## Editing the content
 
-All the text on the site lives in `src/data`, and the sections only display it.
+All the text on the site lives in `src/data`, and the sections only display it. To show the résumé button again, put a current PDF in `public/documents/` and set `resumeUrl` in `profile.ts` to `/documents/<file name>.pdf`.
 
 | File | Content |
 | --- | --- |
@@ -86,13 +87,15 @@ A detail that is still unknown is stored as `null` with a `// TODO(content)` com
 grep -rn "TODO(content)" src
 ```
 
-Images go in `public/images/` (the profile photo is in `public/images/profile/`).
+Images go in `public/images/` (the profile photo is in `public/images/profile/` and project screenshots in `public/images/projects/`). The favicon, Apple icon and share image are in `src/app/`.
 
 ## Project structure
 
 ```
 docs/DESIGN.md              the design specification and the list of open decisions
-src/app/                    layout.tsx, page.tsx, not-found.tsx, globals.css (design tokens), favicon.ico
+docs/QA.md                  the records of the checks
+src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, globals.css
+                            (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
 src/components/layout/      Container, Section, Navbar, MobileMenu, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText,
@@ -100,12 +103,30 @@ src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, Perio
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata)
 src/types/                  shared TypeScript types
-public/                     images (profile photo), plus empty documents, icons and project image folders
+public/                     images (profile photo, project screenshots) and an empty documents folder
+test/                       node:test checks
+.github/workflows/          ci.yml
 ```
 
 ## Deployment
 
-The site is meant to be hosted on Vercel. Import the repository in Vercel, add the environment variables above, and deploy. A static export (`output: 'export'`) is not supported, because the project uses `cacheComponents`.
+The site is meant to be hosted on Vercel.
+
+1. Import the repository in Vercel.
+2. Add the environment variables above before the first build.
+3. Deploy, then check the canonical link in the page source, open `/sitemap.xml`, and send one real message through the form.
+
+A static export (`output: 'export'`) is not supported, because the project uses `cacheComponents`. The security headers are set in `next.config.ts`.
+
+### Moving abdisawaritu.com to this site
+
+The domain serves the previous website today, from the same server as `forum.abdisawaritu.com` and the domain's email.
+
+- Add the domain in the Vercel project and change only the records Vercel asks for (the domain itself and `www`).
+- Keep the `forum` record, so the live demo stays up.
+- The MX record points at `abdisawaritu.com` itself. Before changing that address, point the MX record at a separate name (for example `mail`) that keeps the current server's address, or email to the domain stops arriving.
+- Set `SITE_URL` to `https://abdisawaritu.com`.
+- The previous website and its files go offline when the records change.
 
 ## Accessibility
 
@@ -113,9 +134,9 @@ The target is WCAG 2.2 Level AA: a skip link, landmarks, one `h1` and headings i
 
 ## Current limitations
 
-- The favicon is still the default Next.js one, and shared links have no preview image.
-- Some project details, images and links, the ALTA internship city and a few dates are not provided yet. They show as placeholders or are left out.
-- The résumé button opens an older résumé PDF hosted on the owner's previous website.
-- The Forum project's GitHub button leads to a "not found" page until that repository is made public or the address is corrected.
-- With the text size at 200% on a 320px screen, the Menu button and the Hero's pause button reach past the edge. Enlarging only the text on wider screens can do the same to the navbar links. Page zoom at 200% fits.
+- The contact form is hidden until `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is set, and no real message has been sent yet.
+- The résumé button is hidden until there is a current PDF.
+- Only the Forum project has a screenshot, and its GitHub button opens an earlier public copy of its code.
+- The favicon and share image are proposals that the owner has not approved yet.
+- Some details are not provided or approved yet, such as the ALTA internship city, certificate dates and two Weder Strategies details.
 - Every open decision is listed in `docs/DESIGN.md`, section 16.
