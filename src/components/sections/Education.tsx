@@ -16,6 +16,13 @@ type EducationProps = {
   credentials: Credential[];
 };
 
+/*
+ * The link that verifies a certificate, in the Link style (docs/DESIGN.md,
+ * section 7) with a 44px touch target, pulled in by 8px above and below.
+ */
+const verifyLinkClasses =
+  "-my-2 inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline focus-visible:underline";
+
 /** What the owner holds: a certificate, or training with no certificate. */
 const kindLabels: Record<CredentialKind, string> = {
   certificate: "Certificate",
@@ -86,7 +93,8 @@ function entryDetails(entry: EducationEntry): string[] {
  * the same pattern as the Languages in About) is a grid of flat Cards with the
  * approved 24px gap: one column below 768px and two from 768px. A card shows
  * the title, the issuer and the kind ("Certificate" or "Training"), and the
- * period only when there is one. Training is never called a certification.
+ * period and, for a certificate, the verification link only when there are
+ * some. Training is never called a certification.
  * `wrap-anywhere` keeps a long word inside a card at a very large text size.
  *
  * Nothing is shown below the heading while there is no content.
@@ -162,6 +170,20 @@ export function Education({ education, credentials }: EducationProps) {
                   {credential.period ? (
                     <p className="mt-1 text-label text-muted">
                       <PeriodText period={credential.period} />
+                    </p>
+                  ) : null}
+                  {credential.kind === "certificate" &&
+                  credential.verificationUrl ? (
+                    <p className="mt-2">
+                      <a
+                        href={credential.verificationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Verify certificate for ${credential.title ?? credential.issuer} (opens in a new tab)`}
+                        className={verifyLinkClasses}
+                      >
+                        Verify certificate
+                      </a>
                     </p>
                   ) : null}
                 </Card>
