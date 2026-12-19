@@ -19,7 +19,8 @@ export const experience: Experience[] = [
     location: "Bole, Addis Ababa, Ethiopia",
     workMode: "Hybrid",
     highlights: [
-      "Contributed to the development of a multi-tenant Agentic Event Management System (A-EMS) using React, TypeScript, NestJS, Prisma, and MySQL. Implemented and tested key features including event publishing, public and admin registration workflows, registration form management, discount codes, ticket code persistence, standardized API error handling, sponsor contact management, and organization-level data isolation.",
+      "Contributed to the development of a multi-tenant Agentic Event Management System (A-EMS) using React, TypeScript, NestJS, Prisma, and MySQL.",
+      "Implemented and tested key features including event publishing, public and admin registration workflows, registration form management, discount codes, ticket code persistence, standardized API error handling, sponsor contact management, and organization-level data isolation.",
       "Validated the deployed A-EMS as an Event Manager across 26 test cases and reported 21 findings on what works and what does not.",
       "Researched fashion logistics supply chain tracking, covering how products are tracked from manufacturer dispatch through transport and warehouse operations, and how a system can maintain an auditable chain of custody and identify missing, duplicated, damaged, or incorrectly routed goods.",
       "Built the services sections of two client websites in a three-person team, using custom WordPress themes with responsive sections.",
