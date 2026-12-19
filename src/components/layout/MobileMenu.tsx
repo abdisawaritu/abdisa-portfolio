@@ -74,6 +74,9 @@ function MenuIcon({ open }: { open: boolean }) {
  * - Selecting a link in the bar closes the menu. That includes the section
  *   links and the brand. Focus is not moved, so the browser continues from the
  *   section that was jumped to.
+ * - Pressing outside the header, or moving the focus outside it (for example
+ *   with Tab after the last link), closes the menu, so it never covers the part
+ *   of the page the visitor is using. Focus stays where it went.
  *
  * It renders nothing visible from 768px up, where the navbar shows the links
  * inline. No third-party library is used.
@@ -84,8 +87,9 @@ export function MobileMenu({ links }: MobileMenuProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // While the menu is open: Escape closes it from anywhere on the page and puts
-  // focus back on the button, and selecting any link in the bar (a section
-  // link or the brand) closes it too.
+  // focus back on the button, selecting any link in the bar (a section link or
+  // the brand) closes it, and so does pressing or focusing anything outside the
+  // header.
   useEffect(() => {
     if (!open) return;
 
@@ -106,11 +110,21 @@ export function MobileMenu({ links }: MobileMenuProps) {
       }
     }
 
+    function closeIfOutside(event: Event) {
+      if (event.target instanceof Node && !header?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("click", handleClick);
+    document.addEventListener("pointerdown", closeIfOutside);
+    document.addEventListener("focusin", closeIfOutside);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("click", handleClick);
+      document.removeEventListener("pointerdown", closeIfOutside);
+      document.removeEventListener("focusin", closeIfOutside);
     };
   }, [open]);
 
