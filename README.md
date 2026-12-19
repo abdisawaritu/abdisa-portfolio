@@ -76,7 +76,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `profile.ts` | Name, role, location, About text, languages, profile links, email and CV link |
 | `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo (also used in About) |
 | `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
-| `skills.ts` | Skill categories and skill names (names only, no levels) |
+| `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order |
 | `experience.ts` | Experience entries |
 | `education.ts`, `certifications.ts` | Education entries, certifications and training |
@@ -88,7 +88,7 @@ A detail that is still unknown is stored as `null` with a `// TODO(content)` com
 grep -rn "TODO(content)" src
 ```
 
-Images go in `public/images/` (the profile photo is in `public/images/profile/`, the logo in `public/images/logo/` and project screenshots in `public/images/projects/`). The colors of the light and dark themes are in `src/app/globals.css`. The favicon, Apple icon and share image are in `src/app/`.
+Images go in `public/images/` (the profile photo is in `public/images/profile/`, the logo in `public/images/logo/`, project screenshots in `public/images/projects/` and the skill icons in `public/images/skills/icons.svg`). Each skill in `skills.ts` names the `id` of its icon in that file, and `npm test` reports a name that is not there. The colors of the light and dark themes are in `src/app/globals.css`. The favicon, Apple icon and share image are in `src/app/`.
 
 ## Project structure
 
@@ -99,13 +99,14 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
                             (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
 src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
-src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, TimelineEntry, PeriodText,
-                            TextField, TextArea, FieldParts, TypingText, SocialLinkList, SocialIcons
+src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
+                            TimelineEntry, PeriodText, TextField, TextArea, FieldParts, TypingText,
+                            SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
                             theme.ts (the saved theme), typing.ts (the typed roles)
 src/types/                  shared TypeScript types
-public/                     images (profile photo, logo, project screenshots) and the CV (documents/)
+public/                     images (profile photo, logo, project screenshots, skill icons) and the CV (documents/)
 test/                       node:test checks
 .github/workflows/          ci.yml
 ```

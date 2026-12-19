@@ -7,4 +7,4 @@ export type { CvDownload, HeroAction, HeroContent } from "./hero";
 export type { NavItem, SectionId } from "./navigation";
 export type { Language, Profile, SocialLinks } from "./profile";
 export type { Project } from "./projects";
-export type { SkillGroup } from "./skills";
+export type { Skill, SkillGroup } from "./skills";

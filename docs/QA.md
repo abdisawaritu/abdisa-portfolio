@@ -98,3 +98,22 @@ The profile card, the shortened text and "My Journey in Numbers", checked the sa
 | axe (WCAG 2.2 AA and best practices), both themes | No violations |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Skills section redesign (2026-12-19)
+
+The six category cards, the skill icons and the "Always Learning" panel, checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (20 tests), build | All pass. The new test fails as it should on a wrong icon name and on a repeated skill |
+| Content, both themes | "Technical Skills", the six categories in order, each list named after its category, the owner's 42 skills once each and nothing else, one sentence per card; no levels or bars; no Tab stop added; complete without JavaScript |
+| Icons, both themes | All 49 are drawn (compared pixel by pixel with the section without them) and no two are the same; the file (20 KB compressed) is loaded once. If it is slow nothing moves, and if it fails every name still shows |
+| Layout at 16 widths from 320 to 1920px, and 12 combinations with 125%, 150% or 200% text | One, two or three columns as designed, the parts of the cards in a row line up, nothing overflows or leaves its card, and a category takes at most two lines from 360px. In a first version a category beside its icon took up to 26 lines at 320px with 200% text, so it now moves below the icon |
+| Hover on three cards, the panel and a badge, both themes | Rises 4px and stays up without flicker with the pointer on the bottom edge. With reduced motion only the colors change, at once. On a touch screen a tap leaves nothing raised |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px and with enlarged text | Text at least 5.02:1 in the light theme and 5.49:1 in the dark one, icons at least 4.27:1 |
+| The Skills link in the navbar and the mobile menu | Lands on the section, 80px from the top, at 1280, 768 and 375px |
+| The other sections, the navbar and the footer against the previous commit, both themes, 1280, 768 and 375px | 48 of 48 screenshots pixel-identical |
+| About, theme, navigation, typed roles, CV, social links | The earlier checks all pass again |
+| axe (WCAG 2.2 AA and best practices), both themes | No violations |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

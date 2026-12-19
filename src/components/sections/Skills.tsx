@@ -1,70 +1,78 @@
 import { Section } from "@/components/layout/Section";
-import { Card } from "@/components/ui/Card";
-import { Tag } from "@/components/ui/Tag";
+import { SkillCard } from "@/components/ui/SkillCard";
+import { SkillIconBadge, skillPanelClasses } from "@/components/ui/SkillParts";
 import type { SkillGroup } from "@/types";
 
 type SkillsProps = {
   groups: SkillGroup[];
+  /** The text of the "Always Learning" panel. */
+  learning: string;
 };
 
+/** The Section's `aria-labelledby` points at the H2 through this id. */
+const headingId = "skills-heading";
+
 /**
- * The Skills section (docs/DESIGN.md, section 9): one card per category, each
- * with its skills as tags. Skills are names only, with no levels, ratings or
- * bars (section 11).
+ * The Skills section (docs/DESIGN.md, section 9), in the style of the About
+ * section: one card per category, then the "Always Learning" panel. Skills are
+ * names with an icon, with no levels, ratings or bars (section 11).
  *
- * Layout: the cards are a grid with the approved 24px gap, one column below
- * 768px, two columns from 768px and three from 1024px. That is the same
- * geometry as spans of 6 and 4 of the 12-column grid, and the cards are
- * left-aligned, so a last row with fewer cards leaves the right side empty. A
- * plain grid is used because its tracks (`minmax(0, 1fr)`) can shrink, so the
- * section never widens the page.
+ * Layout: the cards are in one, two or three columns with the approved 24px
+ * gap. It depends on the width of the content in rem, so enlarged text gets
+ * fewer columns. At the default text size there are two columns from 736px and
+ * three from 1208px: in a narrower card the longest category would need three
+ * lines.
  *
- * Inside a card: the category as an H3 (the section's H2 comes from the
- * Section), 16px below it a wrapping row of tags with 8px between them. The
- * list of tags is named by its H3 (`aria-labelledby`), so a screen reader says
- * "Frontend, list, 8 items". `wrap-anywhere` lets a tag break inside a long
- * word when the text size is very large (a word cannot shrink below its own
- * width otherwise, and `break-words` does not lower that minimum), so the tags
- * stay inside their card instead of widening the page. At the default size no
- * tag is ever broken.
+ * A screen reader reads each category as a heading, then its sentence, then a
+ * list named after it ("Frontend Development, list, 8 items").
  *
- * Nothing is shown below the heading while there are no groups.
+ * No cards are shown while there are no groups.
  */
-export function Skills({ groups }: SkillsProps) {
+export function Skills({ groups, learning }: SkillsProps) {
   return (
     <Section
       id="skills"
       tone="background"
-      label="Skills"
-      title="Technical skills"
+      aria-labelledby={headingId}
+      className="electric-glow"
     >
-      {groups.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group, index) => {
-            const headingId = `skills-group-${index}`;
-
-            return (
-              <li key={group.category}>
-                <Card className="h-full wrap-anywhere">
-                  <h3 id={headingId} className="text-h3">
-                    {group.category}
-                  </h3>
-                  <ul
-                    aria-labelledby={headingId}
-                    className="mt-4 flex flex-wrap gap-2"
-                  >
-                    {group.skills.map((skill) => (
-                      <li key={skill}>
-                        <Tag>{skill}</Tag>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+      <div
+        aria-hidden="true"
+        className="h-1 w-20 rounded-full bg-linear-to-r from-electric to-electric/10"
+      />
+      <h2 id={headingId} className="mt-4 wrap-anywhere text-h2">
+        Technical <span className="text-electric">Skills</span>
+      </h2>
+      <div className="@container mt-8 space-y-6">
+        {groups.length > 0 ? (
+          <ul className="grid grid-cols-1 gap-6 @min-[44rem]:grid-cols-2 @min-[71.5rem]:grid-cols-3">
+            {groups.map((group, index) => (
+              <SkillCard
+                key={group.category}
+                headingId={`skills-group-${index}`}
+                {...group}
+              />
+            ))}
+          </ul>
+        ) : null}
+        <div className="group">
+          <div
+            className={`flex flex-wrap items-center gap-4 ${skillPanelClasses}`}
+          >
+            <SkillIconBadge icon="book" />
+            {/* In one column the panel is laid out like a card: the heading
+                beside the icon and the text below both. */}
+            <div className="contents @min-[44rem]:block @min-[44rem]:flex-1">
+              <h3 className="flex-1 basis-40 text-h3">
+                Always <span className="text-electric">Learning</span>
+              </h3>
+              <p className="basis-full text-balance text-muted @min-[44rem]:mt-1">
+                {learning}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }

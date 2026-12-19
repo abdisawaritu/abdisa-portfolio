@@ -7,6 +7,7 @@ import { certifications } from "../src/data/certifications.ts";
 import { hero } from "../src/data/hero.ts";
 import { profile } from "../src/data/profile.ts";
 import { projects } from "../src/data/projects.ts";
+import { skills } from "../src/data/skills.ts";
 
 const publicFile = (src) => new URL(`../public${src}`, import.meta.url);
 const isHttps = (url) => new URL(url).protocol === "https:";
@@ -38,6 +39,19 @@ test("profile and certificate links are https", () => {
 test("a local résumé path points at a file in public/", () => {
   if (profile.resumeUrl?.startsWith("/")) {
     assert.ok(existsSync(publicFile(profile.resumeUrl)), profile.resumeUrl);
+  }
+});
+
+test("every skill is listed once and has an icon in the icon file", () => {
+  const file = readFileSync(publicFile("/images/skills/icons.svg"), "utf8");
+  const icons = [...file.matchAll(/<symbol id="([^"]+)"/g)].map(([, id]) => id);
+  const names = skills.flatMap((group) => group.skills.map(({ name }) => name));
+  assert.equal(new Set(names).size, names.length);
+  for (const group of skills) {
+    assert.ok(group.description, `${group.category} has no description`);
+    for (const icon of [group.icon, ...group.skills.map(({ icon }) => icon)]) {
+      assert.ok(icons.includes(icon), `${group.category}: no icon "${icon}"`);
+    }
   }
 });
 
