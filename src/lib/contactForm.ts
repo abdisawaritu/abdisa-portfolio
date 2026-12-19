@@ -16,6 +16,19 @@ export type ContactFormField = keyof ContactFormValues;
 /** An error message for each field that has one. A valid field has no entry. */
 export type ContactFormErrors = Partial<Record<ContactFormField, string>>;
 
+/*
+ * Where the form is sent (docs/DESIGN.md, O1): the owner's Formspree form
+ * endpoint, from NEXT_PUBLIC_FORMSPREE_ENDPOINT. An endpoint URL is public by
+ * design (the browser has to call it), so the NEXT_PUBLIC_ prefix is correct,
+ * but it is kept out of the code and out of Git: it lives in the ignored
+ * `.env.local` file and in the Vercel project settings. Next.js writes the
+ * value into the server and browser code at build time, so it must be set
+ * before `next build`. `null` means it is not set, and then the Contact section
+ * leaves the form out, because a form that cannot send only loses messages.
+ */
+export const contactEndpoint =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || null;
+
 /** The order of the fields on the page, used to find the first one to fix. */
 export const contactFormFields: readonly ContactFormField[] = [
   "name",

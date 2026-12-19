@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { TextArea } from "@/components/ui/TextArea";
 import { TextField } from "@/components/ui/TextField";
 import {
+  contactEndpoint,
   contactFormFields,
   validateContactField,
   validateContactForm,
@@ -14,18 +15,6 @@ import {
   type ContactFormValues,
 } from "@/lib/contactForm";
 import type { Pending } from "@/types";
-
-/*
- * Where the form is sent (docs/DESIGN.md, O1): the Formspree form endpoint,
- * read from NEXT_PUBLIC_FORMSPREE_ENDPOINT. An endpoint URL is public by
- * design (the browser has to call it), so the NEXT_PUBLIC_ prefix is correct,
- * but it is kept out of the code and out of Git: it lives in the ignored
- * `.env.local` file and in the Vercel project settings. Next.js writes the
- * value into the JavaScript at build time, so it must be set before
- * `next build`. When it is missing, sending fails with the normal failure
- * message instead of calling a wrong address.
- */
-const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || null;
 
 /*
  * Formspree's own name for a spam-trap field: a hidden input a person never
@@ -43,7 +32,7 @@ type Status = "idle" | "sending" | "success" | "error";
 
 /** Sends the message. It resolves to `true` only when the service accepted it. */
 async function sendMessage(values: ContactFormValues): Promise<boolean> {
-  if (!endpoint) {
+  if (!contactEndpoint) {
     return false;
   }
 
@@ -53,7 +42,7 @@ async function sendMessage(values: ContactFormValues): Promise<boolean> {
   }
 
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(contactEndpoint, {
       method: "POST",
       // Without this header Formspree answers with a redirect to its own page.
       headers: { Accept: "application/json" },
@@ -173,7 +162,7 @@ export function ContactForm({ email }: ContactFormProps) {
       aria-label="Send me a message"
       aria-busy={isSending}
       method="post"
-      action={endpoint ?? undefined}
+      action={contactEndpoint ?? undefined}
       noValidate
       onSubmit={handleSubmit}
     >

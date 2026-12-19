@@ -2,6 +2,7 @@ import { Section } from "@/components/layout/Section";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Button } from "@/components/ui/Button";
 import { SocialLinkList } from "@/components/ui/SocialLinkList";
+import { contactEndpoint } from "@/lib/contactForm";
 import type { Profile } from "@/types";
 
 type ContactProps = Pick<Profile, "email" | "location" | "links" | "resumeUrl">;
@@ -59,11 +60,19 @@ function introText(hasEmail: boolean, hasProfiles: boolean): string | null {
  * profiles reuse `SocialLinkList`, which opens each one in a new tab, and the
  * résumé (T28) is a secondary `Button` that opens the PDF in a new tab. Its
  * accessible name starts with the visible text and adds that it is a PDF and
- * opens in a new tab.
+ * opens in a new tab. The form is shown only when its Formspree endpoint is
+ * configured (`contactEndpoint`); until then the email link is the way to
+ * write, and the build log says why.
  */
 export function Contact({ email, location, links, resumeUrl }: ContactProps) {
   const hasProfiles = Object.values(links).some(Boolean);
   const intro = introText(email !== null, hasProfiles);
+
+  if (!contactEndpoint) {
+    console.warn(
+      "NEXT_PUBLIC_FORMSPREE_ENDPOINT is not set, so the contact form is not shown.",
+    );
+  }
 
   return (
     <Section
@@ -113,9 +122,11 @@ export function Contact({ email, location, links, resumeUrl }: ContactProps) {
             </div>
           ) : null}
         </div>
-        <div className="mt-12 md:col-span-7 md:mt-0">
-          <ContactForm email={email} />
-        </div>
+        {contactEndpoint ? (
+          <div className="mt-12 md:col-span-7 md:mt-0">
+            <ContactForm email={email} />
+          </div>
+        ) : null}
       </div>
     </Section>
   );
