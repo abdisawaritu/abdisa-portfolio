@@ -23,12 +23,12 @@ export const projects: Project[] = [
       "Content moderation",
       "Document management",
     ],
-    // The owner gave this address with a ".git" ending, which is dropped here
-    // so the link opens the repository page. On 2026-12-18 it returned 404 to
-    // anonymous visitors (private, renamed or mistyped). The owner keeps it and
-    // will make the repository public or correct the address (docs/DESIGN.md,
-    // O22).
-    repoUrl: "https://github.com/abdisawaritu/ai-powered-evangadi-forum",
+    // The public copy of the code, in the owner's learning repository. The
+    // address the owner first gave (.../ai-powered-evangadi-forum) returned 404
+    // to visitors. This copy is an earlier version: it has no administration or
+    // moderation pages, which the live demo has (docs/DESIGN.md, O22).
+    repoUrl:
+      "https://github.com/abdisawaritu/Evangadi/tree/main/Phase-4(AI-Powered-Application-Development)/Week-3(Evangadi%20Forum)/AI-powered-Evangadi-Forum-I",
     liveUrl: "https://forum.abdisawaritu.com/",
     // TODO(content): project image and its alt text, once the owner provides them.
     image: null,
