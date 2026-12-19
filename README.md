@@ -100,8 +100,8 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
 src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
-                            TimelineEntry, PeriodText, TextField, TextArea, FieldParts, TypingText,
-                            SocialLinkList, SocialIcons
+                            ElectricParts, TimelineEntry, PeriodText, TextField, TextArea, FieldParts,
+                            TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
                             theme.ts (the saved theme), typing.ts (the typed roles)

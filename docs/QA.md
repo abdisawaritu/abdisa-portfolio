@@ -117,3 +117,18 @@ The six category cards, the skill icons and the "Always Learning" panel, checked
 | axe (WCAG 2.2 AA and best practices), both themes | No violations |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Number cards: 30+ and the hover effect (2026-12-19)
+
+"30+ Technologies Learned", and the hover effect of the Skills cards on the four cards of "My Journey in Numbers", checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (20 tests), build | All pass |
+| The number | It is the only change in the page's HTML. 34 of the 42 skills are technologies, the other eight are practices such as Agile |
+| Hover on each of the four cards, both themes | Rises 4px without flicker with the pointer on the bottom edge (every frame recorded), like the Skills cards, which were checked again. With reduced motion only the colors change, at once. On a touch screen a tap leaves nothing raised |
+| Every section, the navbar and the footer without the pointer, against the previous commit, both themes, 1280, 768 and 375px | 54 of 54 screenshots pixel-identical |
+| Skills, About, theme, navigation, typed roles, CV, social links | The earlier checks all pass again |
+| axe (WCAG 2.2 AA and best practices), both themes | No violations |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

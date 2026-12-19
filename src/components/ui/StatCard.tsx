@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Stat, StatIcon } from "@/types";
+import { electricCardClasses, IconBadge } from "./ElectricParts";
 import { GitHubIcon } from "./SocialIcons";
 
 /** A 24px glyph in the text color, the size of `GitHubIcon`. */
@@ -48,16 +49,19 @@ const icons: Record<StatIcon, ReactNode> = {
 /**
  * A number with its icon and label, for example "5+ Projects Completed"
  * (docs/DESIGN.md, section 7). It is a list item, so it belongs in a list. The
- * icon is decorative: the label says the same.
+ * icon is decorative: the label says the same. The card reacts to the pointer
+ * like the cards of the Skills section.
  */
 export function StatCard({ value, label, icon }: Stat) {
   return (
-    <li className="flex flex-col items-center rounded-panel border border-electric/25 bg-background px-2 py-5 text-center wrap-anywhere">
-      <span className="flex size-12 items-center justify-center rounded-full bg-electric/10 text-electric">
-        {icons[icon]}
-      </span>
-      <span className="mt-3 text-h2">{value}</span>{" "}
-      <span className="mt-1 text-sm text-muted">{label}</span>
+    <li className="group">
+      <div
+        className={`flex h-full flex-col items-center px-2 py-5 text-center ${electricCardClasses}`}
+      >
+        <IconBadge>{icons[icon]}</IconBadge>
+        <span className="mt-3 text-h2">{value}</span>{" "}
+        <span className="mt-1 text-sm text-muted">{label}</span>
+      </div>
     </li>
   );
 }
