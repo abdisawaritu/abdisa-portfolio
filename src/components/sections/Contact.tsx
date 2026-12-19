@@ -43,9 +43,9 @@ function introText(hasEmail: boolean, hasProfiles: boolean): string | null {
  *
  * Layout: from 768px the details sit in columns 1 to 5 of the 12-column grid
  * and the form in columns 6 to 12 (`md:grid-12` with `md:col-span-5` and
- * `md:col-span-7` children, the same pattern as About and the Hero, which
- * start the grid at 768px so its fixed gaps never overflow a narrow screen at
- * a large text size). Below 768px it is one full-width column, with the form
+ * `md:col-span-7` children, the same pattern as the Hero, which starts the
+ * grid at 768px so its fixed gaps never overflow a narrow screen at a large
+ * text size). Below 768px it is one full-width column, with the form
  * 48px under the details. `wrap-anywhere` lets the email address break at a
  * very large text size instead of running past the edge of the page.
  *

@@ -4,12 +4,15 @@ export const profile: Profile = {
   name: "Abdisa Waritu",
   role: "Full-Stack AI Developer",
   location: "Addis Ababa, Ethiopia",
-  // About text and languages, written and approved by the owner on 2026-12-18.
+  // About text: shortened on 2026-12-19 for the new About section, in the
+  // owner's own words (the text they approved on 2026-12-18 and the text in
+  // their design reference).
   about: [
-    "I am Abdisa Waritu, an Electrical and Computer Engineering student at Addis Ababa University, with a strong focus on Full-Stack Software Development and AI-Powered Application Development.",
-    "I enjoy designing and building modern, responsive web applications that transform ideas into practical digital solutions. My learning journey has strengthened my foundation in frontend and backend development, programming, databases, and software engineering principles. I have also developed an interest in integrating AI capabilities into full-stack applications to create more intelligent and useful digital experiences.",
-    "I value clean, maintainable code, thoughtful problem-solving, and continuous learning. My goal is to grow as a Full-Stack AI Developer and Software Engineer, building scalable, reliable, and user-centered applications that address real-world problems.",
+    "I'm Abdisa Waritu, an Electrical and Computer Engineering student at Addis Ababa University and a Full Stack AI Developer. I enjoy designing responsive websites, developing modern web applications, and transforming ideas into practical digital solutions for real-world problems.",
+    "My academic journey and personal projects have built a solid foundation in frontend and backend development, databases, and software engineering principles. I also integrate AI capabilities into full-stack applications to create more intelligent and useful digital experiences.",
+    "I value clean, maintainable code and continuous learning. My goal is to grow as a Full Stack AI Developer and Software Engineer who builds scalable, reliable, and user-centered applications.",
   ],
+  // Languages, written and approved by the owner on 2026-12-18.
   languages: [
     { name: "English", level: "Professional Working Proficiency" },
     { name: "Amharic", level: "Native" },

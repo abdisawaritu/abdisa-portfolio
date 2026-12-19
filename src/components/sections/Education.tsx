@@ -89,12 +89,12 @@ function entryDetails(entry: EducationEntry): string[] {
  * coursework as tags. A part with no content is left out, and an entry with
  * pending dates shows no period label.
  *
- * The group "Certifications and training" (an H3, 48px under the last entry,
- * the same pattern as the Languages in About) is a grid of flat Cards with the
- * approved 24px gap: one column below 768px and two from 768px. A card shows
- * the title, the issuer and the kind ("Certificate" or "Training"), and the
- * period and, for a certificate, the verification link only when there are
- * some. Training is never called a certification.
+ * The group "Certifications and training" (an H3, 48px under the last entry)
+ * is a grid of flat Cards with the approved 24px gap: one column below 768px
+ * and two from 768px. A card shows the title, the issuer and the kind
+ * ("Certificate" or "Training"), and the period and, for a certificate, the
+ * verification link only when there are some. Training is never called a
+ * certification.
  * `wrap-anywhere` keeps a long word inside a card at a very large text size.
  *
  * Nothing is shown below the heading while there is no content.

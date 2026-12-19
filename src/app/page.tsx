@@ -6,6 +6,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { about } from "@/data/about";
 import { certifications } from "@/data/certifications";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
@@ -52,7 +53,14 @@ export default function Home() {
         socialHeading={hero.socialHeading}
         photo={hero.photo}
       />
-      <About about={profile.about} languages={profile.languages} />
+      <About
+        name={profile.name}
+        role={about.role}
+        photo={hero.photo}
+        about={profile.about}
+        stats={about.stats}
+        languages={profile.languages}
+      />
       <Skills groups={skills} />
       <Projects projects={projects} />
       <Experience entries={experience} />

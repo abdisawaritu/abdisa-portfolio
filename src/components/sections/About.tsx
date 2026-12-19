@@ -1,56 +1,92 @@
 import { Section } from "@/components/layout/Section";
-import { Card } from "@/components/ui/Card";
-import type { Profile } from "@/types";
+import { ProfileCard } from "@/components/ui/ProfileCard";
+import { StatCard } from "@/components/ui/StatCard";
+import type { AboutContent, HeroContent, Profile } from "@/types";
 
-type AboutProps = Pick<Profile, "about" | "languages">;
+type AboutProps = Pick<Profile, "name" | "about" | "languages"> &
+  Pick<HeroContent, "photo"> &
+  AboutContent;
+
+/** The Section's `aria-labelledby` points at the H2 through this id. */
+const headingId = "about-heading";
 
 /**
- * The About section (docs/DESIGN.md, section 9): the owner's own text, one
- * paragraph per string, followed by the spoken languages.
+ * The About section (docs/DESIGN.md, section 9), after the owner's design
+ * reference of 2026-12-19: a profile card beside the heading, the text, "My
+ * Journey in Numbers" and the spoken languages, with `electric` blue accents.
  *
- * Layout: from 768px the content sits in columns 1 to 8 of the 12-column grid
- * (`md:grid-12` with a `md:col-span-8` child, the same pattern as the Hero,
- * which starts the grid at 768px so its fixed gaps never overflow a narrow
- * screen at a large text size). Below 768px it is one full-width column.
+ * Layout: from 1024px the card fills columns 1 to 4 of the 12-column grid, as
+ * tall as the content in columns 5 to 12. Below that everything is one column:
+ * the heading, the card, then the rest. The heading comes first in the code
+ * too, so a screen reader hears it before the card it belongs to.
  *
- * Spacing (proposed): 24px between paragraphs, 48px before the Languages
- * group and 16px from its H3 to the cards. The cards are in a grid, so they
- * use the approved 24px gap. They are stacked below 1024px and in three
- * columns from 1024px. Three columns were too narrow from 768px (the text
- * column is then only about 470px wide, so each card is about 140px and the
- * word "Professional" overflowed its card, found in browser testing).
+ * The statistics are in one, two or four columns. It depends on the width of
+ * their own column in rem, so enlarged text gets fewer columns and no label
+ * runs out of its card.
  *
- * `grid-cols-1` (a track that may shrink) and `break-words` keep a long word
- * inside its card at a large text size instead of widening the page.
- *
- * Languages are a description list (name and level) inside flat Cards. The
- * paragraphs and the languages are each shown only when they have content.
- * The H2 comes from the Section, so the Languages H3 keeps the heading order.
+ * The text, the statistics and the languages are each shown only when they
+ * have content.
  */
-export function About({ about, languages }: AboutProps) {
-  const hasText = about !== null && about.length > 0;
-  const hasLanguages = languages.length > 0;
-
+export function About({
+  name,
+  role,
+  photo,
+  about,
+  stats,
+  languages,
+}: AboutProps) {
   return (
-    <Section id="about" tone="surface" label="About" title="About me">
-      <div className="md:grid-12">
-        <div className="md:col-span-8">
-          {hasText ? (
-            <div className="space-y-6">
+    <Section
+      id="about"
+      tone="surface"
+      aria-labelledby={headingId}
+      className="electric-glow"
+    >
+      <div className="lg:grid-12 lg:grid-rows-[auto_1fr]">
+        <div className="lg:col-span-8 lg:col-start-5 lg:pl-6">
+          <div
+            aria-hidden="true"
+            className="h-1 w-20 rounded-full bg-linear-to-r from-electric to-electric/10"
+          />
+          <h2 id={headingId} className="mt-4 wrap-anywhere text-h2">
+            About <span className="text-electric">Me</span>
+          </h2>
+        </div>
+        <ProfileCard
+          name={name}
+          role={role}
+          photo={photo}
+          className="mt-8 lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0"
+        />
+        <div className="@container mt-8 space-y-10 lg:col-span-8 lg:col-start-5 lg:mt-0 lg:pl-6">
+          {about && about.length > 0 ? (
+            <div className="space-y-4">
               {about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           ) : null}
-          {hasLanguages ? (
-            <div className={hasText ? "mt-12" : undefined}>
-              <h3 className="text-h3">Languages</h3>
-              <dl className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {stats.length > 0 ? (
+            <div>
+              <h3 className="border-l-4 border-electric pl-3 wrap-anywhere text-h3">
+                My Journey in <span className="text-electric">Numbers</span>
+              </h3>
+              <ul className="mt-4 grid grid-cols-1 gap-4 @min-[17rem]:grid-cols-2 @min-[36rem]:grid-cols-4">
+                {stats.map((stat) => (
+                  <StatCard key={stat.label} {...stat} />
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {languages.length > 0 ? (
+            <div>
+              <h3 className="text-label text-muted">Languages</h3>
+              <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4 wrap-anywhere">
                 {languages.map((language) => (
-                  <Card key={language.name} className="break-words">
+                  <div key={language.name}>
                     <dt className="font-medium">{language.name}</dt>
-                    <dd className="mt-1 text-muted">{language.level}</dd>
-                  </Card>
+                    <dd className="text-sm text-muted">{language.level}</dd>
+                  </div>
                 ))}
               </dl>
             </div>

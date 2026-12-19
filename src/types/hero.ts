@@ -29,6 +29,6 @@ export type HeroContent = {
   cvDownload: CvDownload;
   /** The heading over the social links. */
   socialHeading: string;
-  /** The owner's photo, shown in columns 9 to 12. */
+  /** The owner's photo: columns 9 to 12, and the About section's card. */
   photo: Pending<ImageAsset>;
 };

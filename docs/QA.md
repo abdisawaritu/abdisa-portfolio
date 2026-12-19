@@ -80,3 +80,21 @@ The greeting, the typed roles, the social heading and the published CV, checked 
 | axe (WCAG 2.2 AA and best practices), both themes: home, open menu and not-found page | No violations |
 
 Not met: WCAG 2.2.2 for the typed roles, which have no pause button at the owner's request. Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## About section redesign (2026-12-19)
+
+The profile card, the shortened text and "My Journey in Numbers", checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (19 tests), build | All pass |
+| Content | "About Me", three paragraphs, four numbers; the only link is "Contact Me", with no social or CV links; complete without JavaScript |
+| Layout at 13 widths from 320 to 1920px, and with 150% and 200% text | The card is beside the text from 1024px and above it below; the photo is always a circle; nothing overflows or leaves its card |
+| Photo | The same file and size as the Hero's, downloaded once at 1x, 2x and 3x |
+| "Contact Me" by mouse and keyboard, both themes, 1280 and 375px | Lands on the Contact heading below the navbar, with a visible focus ring |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px | At least 4.84:1 in the light theme and 5.38:1 in the dark one. A first version was 4.25:1 for "Numbers" on a light phone, so the glow was narrowed and the blue made darker |
+| The other sections, the navbar and the footer against the previous commit, both themes, 1280, 768 and 375px | 48 of 48 screenshots pixel-identical |
+| Theme, navigation, typed roles, CV, social links | The earlier checks all pass again |
+| axe (WCAG 2.2 AA and best practices), both themes | No violations |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

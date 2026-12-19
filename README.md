@@ -74,7 +74,8 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | File | Content |
 | --- | --- |
 | `profile.ts` | Name, role, location, About text, languages, profile links, email and CV link |
-| `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo |
+| `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo (also used in About) |
+| `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
 | `skills.ts` | Skill categories and skill names (names only, no levels) |
 | `projects.ts` | The projects, in display order |
 | `experience.ts` | Experience entries |
@@ -98,7 +99,7 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
                             (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
 src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
-src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText,
+src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, TimelineEntry, PeriodText,
                             TextField, TextArea, FieldParts, TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),

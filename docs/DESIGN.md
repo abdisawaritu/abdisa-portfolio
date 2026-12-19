@@ -16,8 +16,8 @@ Personal content (biography, project descriptions, dates, links) is not stored h
 ## 1. Principles
 
 - **[A]** Minimal, professional, responsive and accessible, in a light and a dark theme (the owner asked for the dark theme on 2026-12-19).
-- **[A]** Not allowed: gradients, 3D effects, particles, skill bars, testimonials, a database, a blog.
-- **[A]** No vague headline counters (for example "2+ Experience" or "100+ Commits").
+- **[A]** Not allowed: gradients, 3D effects, particles, skill bars, testimonials, a database, a blog. The About section is the one place with gradients, because the owner's design reference for it uses them (O28).
+- **[A]** No vague headline counters, except the four numbers the owner asked for in the About section on 2026-12-19 (O28).
 - **[A]** The section list and structure in section 9 are fixed.
 - **[P]** No decorative animation. Short color transitions only (150ms or less). One exception, approved by the owner on 2026-12-18 (O14) and changed on 2026-12-19 (O17): the typing of the roles in the Hero introduction, which must follow the rules in section 9.
 
@@ -61,6 +61,7 @@ All colors are **[A]**. They are defined as Tailwind theme tokens in `src/app/gl
 | `accent-pressed` | `#1E3A8A` | `#BFDBFE` | Pressed state | 10.36:1, 13.25:1 with `on-accent` text |
 | `on-accent` | `#FFFFFF` | `#0B1120` | Text on an `accent` fill | 6.70:1, 7.41:1 on `accent` |
 | `accent-soft` | `#EFF6FF` | `#172554` | Tag background | `accent` text 6.16:1, 5.78:1 |
+| `electric` | `#005CE6` | `#009DFA` | About section only: highlighted words, icons, the photo's frame and the glow | 5.72:1, 6.12:1 on `background`; 5.46:1, 6.46:1 on `surface` |
 | `line` | `#E2E8F0` | `#1E293B` | Borders | 1.23:1, 1.22:1 (decorative only) |
 | `field` | `#64748B` | `#7C8AA0` | Form field color | 4.76:1, 5.10:1 on `background` |
 | `error` | `#B91C1C` | `#F87171` | Error | 6.47:1, 6.45:1 on `background` |
@@ -121,6 +122,7 @@ Rules:
 | Page side padding | 16px mobile, 24px tablet, 32px desktop | [A] |
 | Card padding | 24px | [A] |
 | Radius for cards, buttons and fields | 8px | [A] |
+| Radius for the cards of the About section | 16px | [P] |
 | Card shadows | None | [A] |
 | Section backgrounds | Alternating `background` and `surface` | [A] |
 | Grid gap | 24px | [A] |
@@ -131,7 +133,7 @@ Rules:
 | First section background | `background`, then alternating | [P] |
 | Borders | 1px `line` | [P] |
 
-**[A]** Implemented in `globals.css` as the utilities `page-container`, `section-spacing`, `card-padding` and `grid-12`, and the radius tokens `rounded-card`, `rounded-button`, `rounded-field` and `rounded-tag`. Values are in `rem`. Task T06 (`68c5c41`).
+**[A]** Implemented in `globals.css` as the utilities `page-container`, `section-spacing`, `card-padding` and `grid-12`, and the radius tokens `rounded-card`, `rounded-button`, `rounded-field`, `rounded-tag` and, since 2026-12-19, `rounded-panel`. Values are in `rem`. Task T06 (`68c5c41`).
 
 **[A]** Spacing inside sections: the gap between the label and the heading is 8px, and the gap between the heading and the content is 32px (O8, resolved). Items in a `grid-12` grid use the 24px grid gap. Spacing between items in non-grid lists such as Experience and Education is a 1px `line` rule with 32px above and 32px below it, and no rule above the first item (O12, resolved).
 
@@ -146,6 +148,8 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 | Button, both variants | Geist Sans at the body size, weight 500, 24px side padding, 8px vertical padding (so wrapped text keeps its spacing) and a 150ms color transition (none for visitors who prefer reduced motion). It renders a link (`<a>`) when given an `href`, and otherwise a `<button>` that defaults to `type="button"`. Implemented in `src/components/ui/Button.tsx` (T12, `408f79a`). | [A] |
 | Tag | `accent-soft` background, `accent` text, Geist Mono 14px (the `text-label` style), 6px radius, 8px side and 4px top and bottom padding. It is an `inline-block` `<span>`, so tags sit side by side. Implemented in `src/components/ui/Tag.tsx` (T13, `e536eff`). | [A] |
 | Card | `background` fill, 1px `line` border, 8px radius, 24px padding, no shadow. It is a plain `<div>` with no heading or link of its own, and the content decides the semantics. Implemented in `src/components/ui/Card.tsx` (T13, `e536eff`). | [A] |
+| Profile card | The owner's card in the About section: the photo in a round frame, the name, the title and the "Contact Me" Button, over a decorative wave. Implemented in `src/components/ui/ProfileCard.tsx`. The details are in section 9. | [A] content, [P] details |
+| Statistic card | A number in the H2 style under a 24px icon in a round badge, with a 14px `muted` label, in a centered `<li>`: `background` fill, a 1px `electric` border at 25%, 16px radius. Implemented in `src/components/ui/StatCard.tsx`, with three icons drawn for it and the GitHub glyph of the social links. | [P] |
 | Link | `accent` color, underlined on hover and focus. First used by the email address in the Contact section (T26), as a 44px touch target. | [P] |
 | Form field | Visible label above the field, 1px `field` border, 8px radius, `error` text linked by `aria-describedby`, `success` text announced to assistive technology, placeholders never replace labels | [A] colors and radius, [P] behavior |
 | Form field, label and control | The label is Geist Sans at the body size, weight 500, `foreground`, with an 8px gap above the field. A required field also shows "(required)" in `muted` after the label. That text is hidden from screen readers because the native `required` attribute already announces it. The control has a `background` fill, a 16px side and 8px vertical padding, a 44px minimum height and a `field` border, with `foreground` typed text and a `field` placeholder (4.76:1 on white, 5.10:1 in the dark theme). | [A] |
@@ -191,7 +195,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 |---|---|---|---|---|
 | Navbar | none | `background` | Full width bar, content inside the container | [A] section, [P] details |
 | Hero | `hero` | `background` | Text in columns 1 to 8 and the owner's photo in columns 9 to 12, from 768px. Below 768px it is one full-width column. Details below the table. | [A] section, photo and responsive layout, [P] other details |
-| About | `about` | `surface` | Text in columns 1 to 8 from 768px, then the languages as cards. Details below the table. | [A] section, text and languages, [P] layout details |
+| About | `about` | `surface` with a soft blue glow | From 1024px a profile card in columns 1 to 4 and the text, the numbers and the languages in columns 5 to 12. One column below. Details below the table. | [A] section, content and layout (O28), [P] details |
 | Skills | `skills` | `background` | Category cards containing tags, in one, two or three columns. No levels or bars. Details below the table. | [A] section, [P] layout details |
 | Projects | `projects` | `surface` | Cards: one column below 1024px and two columns from 1024px. Details below the table. | [A] section, order and content rules, [P] layout details |
 | Experience | `experience` | `background` | List with a Geist Mono date label in columns 1 to 3 and details in columns 4 to 12. Built in T23. | [A] section, [P] layout |
@@ -249,19 +253,24 @@ The buttons and the photo are rendered only when they have content, so an unlabe
 
 ### About
 
-**[A] Implemented and tested (T20, `93a07f9`).** `src/components/sections/About.tsx` is a Server Component that renders `Section id="about"` on `surface`, labelled by its own H2. It takes `about` and `languages` from `src/data/profile.ts`. The text and the three languages were written and approved by the owner on 2026-12-18 (O18). They are stored only in `profile.ts` and are not copied here. From top to bottom it shows:
+**[A] Implemented and tested (T20, `93a07f9`; redesigned on 2026-12-19, O28).** `src/components/sections/About.tsx` is a Server Component that renders `Section id="about"` on `surface`, labelled by its own H2. The name, the text and the languages come from `src/data/profile.ts`, the title and the numbers from `src/data/about.ts`, and the photo is the Hero's (`src/data/hero.ts`). The text is not copied here. It shows:
 
-1. The label "About" and the H2 "About me".
-2. The owner's text, one paragraph per string in `profile.about` (three paragraphs).
-3. The H3 "Languages" and the three languages, each in a card.
+1. The H2 "About Me", under a short blue bar.
+2. The profile card: the photo in a circle, the name, the title and the Button "Contact Me" (a link to `#contact`). There are no social or CV links in this section.
+3. The owner's text, one paragraph per string in `profile.about` (three paragraphs).
+4. The H3 "My Journey in Numbers" and four statistic cards.
+5. The H3 "Languages" and the three languages. The reference does not show them, but the owner did not ask to remove them.
 
 **[P] How the About section is built (implemented and tested).**
 
-- From 768px a `md:grid-12` wrapper holds one `md:col-span-8` child, so the text and the cards sit in columns 1 to 8 (the same pattern as the Hero). Below 768px it is one full-width column. The four columns on the right stay empty on purpose, and nothing is added there. The text is about 85 characters per line at 1280px and 60 at 768px.
-- The label "About" and the H2 "About me" are proposed wording, because the Section component needs both. The three spacing values are also proposed: 24px between paragraphs (`space-y-6`), 48px from the last paragraph to the H3 and 16px from the H3 to the cards. The cards are in a grid, so they use the approved 24px grid gap, which keeps this section independent of O12.
-- The languages are a description list (`<dl>`). Each one is a `Card` (white fill, 1px `line` border, 8px radius, 24px padding, flat) with the language as the term (weight 500, `foreground`) and the level as the definition (`muted`, 4px below the name). The cards are stacked in one column below 1024px and sit in three equal columns from 1024px. Three columns from 768px were tried first and were too narrow: the text column is only about 470px wide at 768px, so each card was about 140px and the word "Professional" overflowed its card (found in browser testing). `grid-cols-1` (a track that may shrink) and `break-words` keep a long word inside its card at a large text size.
-- The paragraphs and the languages group are each rendered only when `profile.about` or `profile.languages` has content, and no placeholder text is shown.
-- The section is a named region ("About me"), and the heading order is H1, H2, H3. It has no interactive element, so it adds no Tab stop, and nothing in it is animated.
+- From 1024px a `lg:grid-12` wrapper puts the card in columns 1 to 4, as tall as the content in columns 5 to 12, which has 24px more space at its left. Below 1024px it is one column in the order above. The heading is first in the code at every width, so a screen reader hears it before the card. From 768px to 1023px the photo sits beside the name inside the card.
+- `electric` (section 3) is the color of "Me", "Numbers", the title, the icons and the decoration. Inside the card `accent` is set to `electric`, so the button and its focus ring match the frame.
+- The glow (`electric-glow` in `globals.css`) comes from the left and right edges and fades out before the section's top and bottom. Its width is a share of the section's, so on a phone it stays at the edges. Text over it has at least 4.5:1 contrast in both themes, measured from the pixels, because axe cannot check text on a gradient.
+- The photo is the Hero's file, cropped with `object-cover` from the top. It has the Hero's `sizes`, so the browser reuses the copy it already has and downloads nothing more.
+- The statistics are a list in four columns, two or one, chosen by a container query in `rem`, so enlarged text gets fewer columns. The icons are hidden from assistive technology.
+- The languages are a description list: the language in weight 500 and the level at 14px in `muted`.
+- The card's photo, the text, the numbers and the languages are each rendered only when they have content.
+- The section is a named region ("About Me") with one Tab stop, the button. Nothing in it moves.
 
 ### Skills
 
@@ -324,7 +333,7 @@ The buttons and the photo are rendered only when they have content, so an unlabe
 
 - The entries are an ordered list of `TimelineEntry` rows (section 7): the period in columns 1 to 3 and the details in columns 4 to 12 from 768px, stacked below 768px. An entry with pending dates shows no period label and no gap, and from 768px its details keep columns 4 to 12, so the left column is empty. The period of an entry in progress is shown as "2023 – 2027", and the meta line says "In progress" and "Expected graduation 2027".
 - The details, from top to bottom, are the qualification as an H3 (under the section's H2), the institution (weight 500, 8px below), one `muted` line (the status, the expected graduation, the city, separated by a hidden middle dot, 4px below) and, when there are courses, the label "Relevant coursework" (weight 500, 16px below) with the courses as `Tag`s in a list named "Relevant coursework" (8px between tags, wrapping). A part with no content is left out.
-- The group "Certifications and training" is an H3 48px under the last entry (the same pattern as the Languages in About), with a grid of flat `Card`s and the approved 24px gap: one column below 768px and two from 768px, equal heights in a row. A card shows the title (weight 500), then one `muted` line with the issuer and the kind ("Certificate" or "Training"), then the period only when there is one (mono 14px, `muted`; checked with a temporary test date that was removed). The cards are not headings and not links.
+- The group "Certifications and training" is an H3 48px under the last entry with a grid of flat `Card`s and the approved 24px gap: one column below 768px and two from 768px, equal heights in a row. A card shows the title (weight 500), then one `muted` line with the issuer and the kind ("Certificate" or "Training"), then the period only when there is one (mono 14px, `muted`; checked with a temporary test date that was removed). The cards are not headings and not links.
 - A certificate with a `verificationUrl` shows a "Verify certificate" link (the Link style, opening in a new tab). No certificate has one yet (2026-12-19).
 - `wrap-anywhere` on the details and on the cards keeps a long word inside the page at a very large text size.
 - Nothing is shown below the heading while there is no content.
@@ -337,7 +346,7 @@ The buttons and the photo are rendered only when they have content, so an unlabe
 
 **[P] How the Contact section is built (implemented and tested).**
 
-- From 768px the details sit in columns 1 to 5 (`md:grid-12` with a `md:col-span-5` child, the same pattern as About), one full-width column below. `wrap-anywhere` lets the email break at a very large text size.
+- From 768px the details sit in columns 1 to 5 (`md:grid-12` with a `md:col-span-5` child, the same pattern as the Hero), one full-width column below. `wrap-anywhere` lets the email break at a very large text size.
 - A description list holds the entries in this order: Email, Location, Profiles. A term is weight 500 and its value is 4px below. The gaps are 32px from the intro to the list and 24px between entries. An entry is shown only when it has content, and the intro changes with what is available.
 - The email is a `mailto:` link in the Link style (section 7): `accent` (6.7:1 on white), underlined on hover and focus, opening in the same tab. Its box is 44px tall for the touch target, pulled in by 8px above and below (`-my-2`) so the text sits 4px under its term like the location.
 - The location is `muted`. The profiles reuse `SocialLinkList` in its default tone: 44px targets, 24px glyphs, `accent` on hover, opening in a new tab.
@@ -425,6 +434,7 @@ Target: **[P]** WCAG 2.2 Level AA. The requirements below are the checks used fo
 
 - `profile`: name, role, location, about text, languages, links (GitHub, LinkedIn, Telegram and X), email and the CV address.
 - `hero`: the greeting, the typed roles and their "I'm a", the primary button, the CV button's label and file name, and the photo (`src/data/hero.ts`). The name, links and CV address come from `profile`.
+- `about`: the title in the profile card, and the numbers with their label and icon (`src/data/about.ts`). The name, text and languages come from `profile`, and the photo from `hero`.
 - `navigation`: label and section id.
 - `skills`: categories, each with a list of skill names.
 - `projects`: slug, title, the owner's part in a team or work project (optional), description, technologies, features, repository URL, live URL, image and alt text.
@@ -444,6 +454,7 @@ Current state of the data modules (`src/data`):
 - `navigation.ts` is complete: Home (the Hero), About, Skills, Projects, Experience, Education and Contact, in that order.
 - `profile.ts` holds the name, the role (with the exact wording from O9), the location and the four profile links (T19, `a18c0f0`). The about text (three paragraphs) and the three languages were added in T20 (`93a07f9`). The email was set in T26 (see O25). T28 (`192257b`) added `resumeUrl`. The Hero summary was removed on 2026-12-19.
 - `hero.ts` is complete (T19, `a18c0f0`): the greeting, the typed roles, the View Projects button, the CV button and the photo.
+- `about.ts` holds the profile card's title and the four numbers (2026-12-19, O28).
 - `skills.ts` holds four groups, with no level field (T21, `55382fe`, updated in T30, `76df3f4`, see O20).
 - `projects.ts` holds the five projects in display order (T22, `6fc744a`, see O10, O21 and O22).
 - `experience.ts` holds the two internships, newest first (T23, see O12 and O23).
@@ -458,7 +469,7 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
                             favicon.ico, apple-icon.png, opengraph-image.jpg (with .alt.txt)
 src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    one file per page section, plus ContactForm
-src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText, form fields, TypingText, SocialLinkList, SocialIcons
+src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, TimelineEntry, PeriodText, form fields, TypingText, SocialLinkList, SocialIcons
 src/data/                   static content modules
 src/types/                  shared TypeScript types
 src/lib/                    small helpers (period.ts formats dates, contactForm.ts validates the contact form, site.ts holds the site metadata and finds the site address, theme.ts holds the theme's storage key and the script that applies a saved theme)
@@ -482,9 +493,9 @@ The records of the browser checks made for each task are in [`QA.md`](QA.md).
 | Types (`src/types`) | Done in T07 (`665456d`). T19 (`a18c0f0`) added `HeroContent` and `HeroAction`, `telegram` and `x` in `SocialLinks`, and `width` and `height` in `ImageAsset`. |
 | Data modules (`src/data`) | Structure done in T08 (`cfd2d73`: navigation and empty collections) and T09 (`4595aff`: profile identity). T19 (`a18c0f0`) added `hero.ts` and the profile summary and links. T20 (`93a07f9`) added the about text and the languages. T21 (`55382fe`) added the skill groups. T22 (`6fc744a`) added the projects. T23 (`6600aa5`) added the two experience entries. T24 (`b4f7516`) added the education entries and the certifications. T26 (`62f30d3`) set the public email. T28 (`192257b`) updated the summary and added the résumé address. The rest of the content is still pending. |
 | Layout primitives (`src/components/layout`) | Container done in T10 (`7583645`). Section done in T11 (`d99eb70`). SkipLink done in T15 (`38ff47d`). Navbar done in T16 (`3251064`) and MobileMenu in T17 (`7550b52`), see section 8. Every page section uses Section, which uses Container. |
-| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). RotatingText, SocialLinkList and SocialIcons done in T19 (`a18c0f0`). The Hero uses Button (T19) with the owner's labels, and it was also checked in the browser with temporary test content in `3204f36`. Card is used by the About languages (T20, `93a07f9`) and Card and Tag by the Skills section (T21, `55382fe`), and they were checked there. ProjectCard (T22, `6fc744a`) uses Card, Tag and Button and was checked in the Projects section. TimelineEntry (T23, `6600aa5`) is used by the Experience section and was checked there. In T24 (`b4f7516`) it learned to show pending dates, its period text moved into PeriodText, and Education also uses it together with Tag and Card. TextField and TextArea are used by the contact form (T27, `b0f4442`) and were checked there, together with the disabled style of Button and of read-only fields (O13). |
+| UI components (`src/components/ui`) | Button done in T12 (`408f79a`). Tag and Card done in T13 (`e536eff`). TextField and TextArea done in T14 (`a092e67`). RotatingText, SocialLinkList and SocialIcons done in T19 (`a18c0f0`). The Hero uses Button (T19) with the owner's labels, and it was also checked in the browser with temporary test content in `3204f36`. Card was used by the About languages (T20, `93a07f9`) until 2026-12-19, and Card and Tag are used by the Skills section (T21, `55382fe`), and they were checked there. ProjectCard (T22, `6fc744a`) uses Card, Tag and Button and was checked in the Projects section. TimelineEntry (T23, `6600aa5`) is used by the Experience section and was checked there. In T24 (`b4f7516`) it learned to show pending dates, its period text moved into PeriodText, and Education also uses it together with Tag and Card. TextField and TextArea are used by the contact form (T27, `b0f4442`) and were checked there, together with the disabled style of Button and of read-only fields (O13). |
 | Hero section (T19) | Done. The structure is in `3204f36` and the content, rotating introduction, summary, buttons, social icons and photo are in `a18c0f0`, see section 9. |
-| About section (T20) | Done in `93a07f9`, see section 9. |
+| About section (T20) | Done in `93a07f9` and redesigned on 2026-12-19 after the owner's reference (O28), see section 9. |
 | Skills section (T21) | Done in `55382fe`, see section 9. |
 | Skills update (T30) | Done in `76df3f4`, see section 9 and O20. |
 | Projects section (T22) | Done in `6fc744a`, see section 9. |
@@ -531,7 +542,7 @@ Decision IDs are not renumbered, so earlier references stay valid.
 | O6 | The Evangadi Tech certificate is listed under Education as a certification. ALX is listed as training, not as a certification. | The Education section has a certifications and training group (sections 9 and 11). Applied in T24 (`b4f7516`). |
 | O7 | The copyright year is produced by a function with `"use cache"` and `cacheLife("days")`, and the copyright line is "© {year} Abdisa Waritu" with no other wording (approved 2026-12-18). | Applied by the Footer (T25, `76faf36`, section 9). A static-only host (O1) would need a rebuild in January. |
 | O8 | Inside a section, the gap between the label and the heading is 8px, the gap between the heading and the content is 32px, and the label color is `muted` (#475569). | Applied by the Section component (section 7). Implemented in T11. Spacing between non-grid list items was split out as O12. |
-| O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the meta description (section 11), applied in `layout.tsx` (`a231669`). One of the Hero's phrases used it too until 2026-12-19, when the previous portfolio's roles replaced them (O17). |
+| O9 | The professional role is written exactly as "Full-Stack AI Developer". | Applies to the site title and the meta description (section 11), applied in `layout.tsx` (`a231669`). One of the Hero's phrases used it too until 2026-12-19, when the previous portfolio's roles replaced them (O17). The About section's card shows the owner's later spelling, "Full Stack AI Developer" (2026-12-19). |
 | O10 | The projects are shown in this order: AI-Powered Forum Management System, Agentic Event Management System (A-EMS), Dinkenesh Event Management System, AI-Integrated Netflix Clone (renamed "Netflix Clone" on 2026-12-19, see section 9), ChatGPT Clone. All cards are the same size, with no featured project (approved 2026-12-18). | The order of `src/data/projects.ts` (T22, `6fc744a`, section 9). |
 | O11 | The Hero shows the owner's professional photo, in columns 9 to 12 (approved 2026-12-18). | Implemented in T19 (`a18c0f0`), see O16 and section 9. |
 | O12 | Between items in a non-grid list such as Experience and Education, a 1px `line` rule with 32px above it and 32px below it, and no rule above the first item (approved 2026-12-18, chosen by the owner in T23). | Applied by the Experience section (T23, `6600aa5`, section 9) and reused by Education. |
@@ -539,7 +550,8 @@ Decision IDs are not renumbered, so earlier references stay valid.
 | O15 | The owner's profile URLs for GitHub, LinkedIn, Telegram and X were provided and confirmed (2026-12-18). Only these four links are shown, and none is invented or copied from the owner's previous portfolio. | Stored in `profile.links`. The GitHub and Telegram pages were loaded and exist. LinkedIn and X cannot be checked automatically, so the owner should open those two links once. |
 | O16 | The photo is `public/images/profile/abdisa-waritu.png` with the alt text "Portrait of Abdisa Waritu" (approved 2026-12-18). The owner named a `.jpg` path but supplied a PNG, and it is used as supplied, without conversion. It is not cropped or altered. | Implemented in T19 (`a18c0f0`). The 2.0 MB original is committed and served unchanged, and visitors normally receive the small WebP version that Next.js makes. |
 | O17 | The Hero introduction types the previous portfolio's five roles after "I'm a", with its timing and cursor and no pause button, and shows one still sentence to visitors who prefer reduced motion (the owner, 2026-12-19). It replaced three fading phrases with a pause button (approved 2026-12-18). | Implemented on 2026-12-19. Details in section 9. |
-| O18 | The About text (three paragraphs) and the three spoken languages, English (Professional Working Proficiency), Amharic (Native) and Afaan Oromo (Native), were written and approved by the owner (2026-12-18). | Stored in `profile.about` and `profile.languages` and shown by the About section (T20, `93a07f9`, section 9). The wording is not copied into this document. |
+| O18 | The About text (three paragraphs) and the three spoken languages, English (Professional Working Proficiency), Amharic (Native) and Afaan Oromo (Native), were written and approved by the owner (2026-12-18). | Stored in `profile.about` and `profile.languages` and shown by the About section (T20, `93a07f9`, section 9). The text was shortened on 2026-12-19 for the new section, from this text and the text in the owner's reference (O28). The wording is not copied into this document. |
+| O28 | The About section follows the owner's design reference of 2026-12-19, in both themes: a profile card with the Hero's photo in a circle, the name, "Full Stack AI Developer" and one "Contact Me" button; "About Me" with three short paragraphs; and "My Journey in Numbers" with 5+ projects, 5+ technologies, 2+ years of experience and 100+ GitHub commits, as the owner gave them. No social or CV links. | Implemented on 2026-12-19. Details in section 9. The numbers are in `src/data/about.ts` and are not updated by themselves. |
 | O21 | The owner approved using the wording of the résumé for the Forum, A-EMS and DEMS projects, and showing a card with a labeled placeholder ("Details coming soon.") for a project that has no description yet, as in the Netflix and ChatGPT clones (2026-12-18). The only GitHub link shown is the Forum one, kept as the owner gave it (superseded on 2026-12-19, see section 9). | Applied in `src/data/projects.ts` and `ProjectCard` (T22, `6fc744a`, section 9). The "Details coming soon." placeholders are removed by adding the content, and the final QA task searches for them. |
 | O1 | Contact form delivery: a Formspree form endpoint called from the browser, with its address in `NEXT_PUBLIC_FORMSPREE_ENDPOINT` (in `.env.local` and the Vercel project settings, never committed). Hosting: Vercel. Fields: name, email and message, with a hidden spam trap and nothing stored on the site (approved 2026-12-18; the owner chose this over a Server Action with an email provider, and no API key is involved). | Applied by the contact form (T27, `b0f4442`, section 9). The owner still has to create the Formspree form (O26). On Vercel the image optimizer is available and no `next.config.ts` change follows from this decision. The site address for the metadata is O27. |
 | O19 | The Hero summary uses the same description as the About text: "Electrical and Computer Engineering student at Addis Ababa University", followed by the focus the Hero already described (approved 2026-12-18). | Applied in `profile.summary` (T28, `192257b`). The owner had the summary removed on 2026-12-19. |

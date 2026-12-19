@@ -17,6 +17,9 @@
   /* Text on an `accent` fill: white on the dark blue of the light theme, dark
      navy on the light blue of the dark theme. */
   --color-on-accent: light-dark(#ffffff, #0b1120);
+  /* The electric blue of the About section: its highlighted words, its icons
+     and the decoration around them. */
+  --color-electric: light-dark(#005ce6, #009dfa);
 
   --color-line: light-dark(#e2e8f0, #1e293b);
   --color-field: light-dark(#64748b, #7c8aa0);
@@ -34,9 +37,11 @@
 }
 
 /* Radius tokens (docs/DESIGN.md, section 6): 8px for cards, buttons and form
-   fields, 6px for tags. Used as rounded-card, rounded-button, rounded-field
-   and rounded-tag. */
+   fields, 6px for tags, 16px for the cards of the About section. Used as
+   rounded-card, rounded-button, rounded-field, rounded-tag and
+   rounded-panel. */
 @theme {
+  --radius-panel: 1rem; /* 16px */
   --radius-card: 0.5rem; /* 8px */
   --radius-button: 0.5rem; /* 8px */
   --radius-field: 0.5rem; /* 8px */
@@ -182,6 +187,23 @@
 /* Card padding: 24px. */
 @utility card-padding {
   padding: 1.5rem; /* 24px */
+}
+
+/* Soft electric-blue light from the left and right edges of the About section.
+   It fades out before the section's top and bottom, so it never ends in a hard
+   line against the next section. */
+@utility electric-glow {
+  background-image:
+    radial-gradient(
+      55% 20rem at 0 35%,
+      color-mix(in srgb, var(--color-electric) 20%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      55% 20rem at 100% 65%,
+      color-mix(in srgb, var(--color-electric) 14%, transparent),
+      transparent
+    );
 }
 
 /* 12-column grid with a 24px gap. Children choose their width with
