@@ -65,8 +65,13 @@ export function RotatingText({
   }, [rotates, paused, reducedMotion, phrases.length, intervalMs]);
 
   return (
-    <div className="flex items-center gap-2">
-      <div aria-hidden="true" className={`grid ${className ?? ""}`}>
+    <div className="flex items-center gap-[8px]">
+      {/* `min-w-0` and the breaks keep a long word inside the screen at a very
+          large text size, next to the pause button. */}
+      <div
+        aria-hidden="true"
+        className={`grid min-w-0 hyphens-auto wrap-anywhere ${className ?? ""}`}
+      >
         {phrases.map((phrase, index) => (
           <span
             key={phrase}
@@ -84,20 +89,21 @@ export function RotatingText({
         ))}
       </ul>
       {rotates ? (
-        // 44px target. The negative margin keeps the button from making the
-        // line taller, so the approved gaps around the line stay exact.
+        // 44px target, in px so it takes no extra width from the phrases at a
+        // large text size. The negative margin keeps the button from making
+        // the line taller, so the approved gaps around the line stay exact.
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}
           aria-label={paused ? "Play rotating text" : "Pause rotating text"}
-          className="-my-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-button text-muted transition-colors duration-150 hover:text-accent motion-reduce:hidden motion-reduce:transition-none"
+          className="-my-[10px] inline-flex size-[44px] shrink-0 items-center justify-center rounded-button text-muted transition-colors duration-150 hover:text-accent motion-reduce:hidden motion-reduce:transition-none"
         >
           <svg
             viewBox="0 0 16 16"
             fill="currentColor"
             aria-hidden="true"
             focusable="false"
-            className="size-5"
+            className="size-[20px]"
           >
             {paused ? (
               <path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5Z" />

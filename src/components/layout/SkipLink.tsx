@@ -9,7 +9,7 @@
  * `:focus-visible` rule in `src/app/globals.css`.
  */
 const skipLinkClasses =
-  "fixed left-4 top-0 z-50 inline-flex min-h-11 -translate-y-full items-center rounded-button bg-accent px-6 py-2 font-medium text-white focus:translate-y-4";
+  "fixed left-4 top-0 z-50 inline-flex min-h-11 -translate-y-[calc(100%+4px)] items-center rounded-button bg-accent px-6 py-2 font-medium text-white focus:translate-y-4";
 
 /** A link that jumps past the navigation to the `<main id="main">` content. */
 export function SkipLink() {

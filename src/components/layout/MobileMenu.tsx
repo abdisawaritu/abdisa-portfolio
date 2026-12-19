@@ -17,12 +17,14 @@ type MobileMenuProps = {
  * into an X while the menu is open, plus the visible word "Menu", which is
  * also the button's accessible name. It uses the navbar link style (weight
  * 500, `foreground`, `accent` on hover) with 12px of side padding and a 44px
- * minimum height. The `-mr-3` cancels the right padding so the button lines up
- * with the right edge of the page content, like the desktop links. The focus
- * ring comes from the global `:focus-visible` rule.
+ * minimum height. The negative right margin cancels the right padding so the
+ * button lines up with the right edge of the page content, like the desktop
+ * links. The spacing and icon are in px, so that at a doubled text size the
+ * button still fits beside the name on a 320px screen. The focus ring comes
+ * from the global `:focus-visible` rule.
  */
 const buttonClasses =
-  "-mr-3 inline-flex min-h-11 items-center gap-2 px-3 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+  "-mr-[12px] inline-flex min-h-11 items-center gap-[8px] px-[12px] font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
 
 /*
  * The open panel is a full-width drop-down just below the 64px bar. It sits on
@@ -46,7 +48,7 @@ function MenuIcon({ open }: { open: boolean }) {
       aria-hidden="true"
       focusable="false"
       viewBox="0 0 24 24"
-      className="h-6 w-6 shrink-0"
+      className="h-[24px] w-[24px] shrink-0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -129,7 +131,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
   }, [open]);
 
   return (
-    <nav aria-label="Main" className="md:hidden">
+    <nav aria-label="Main" className="md:@min-[44rem]:hidden">
       <button
         ref={buttonRef}
         type="button"
