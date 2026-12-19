@@ -10,10 +10,16 @@ type HeroProps = Pick<Profile, "name" | "links" | "resumeUrl"> & HeroContent;
 /** The Section's `aria-labelledby` points at the H1 through this id. */
 const headingId = "hero-heading";
 
+/*
+ * Narrower side padding on phones, so the two buttons fit on one row down to a
+ * 320px screen: 16px below 640px and 8px below 360px.
+ */
+const buttonClasses = "max-sm:px-4 max-[22.5rem]:px-2";
+
 /**
  * The Hero section (docs/DESIGN.md, section 9): the page's only H1 (the
- * name), the rotating introduction, up to two stacked buttons, the social icons
- * and the owner's photo.
+ * name), the rotating introduction, up to two buttons side by side, the social
+ * icons and the owner's photo.
  *
  * Layout: from 768px the text sits in columns 1 to 8 of the 12-column grid and
  * the photo in columns 9 to 12, centered against the text. Below 768px
@@ -26,8 +32,8 @@ const headingId = "hero-heading";
  * button needs `resumeUrl`. It downloads the file under `cvDownload.fileName`,
  * which browsers honor for a file on this site. Spacing (docs/DESIGN.md, O14):
  * 8px from the H1 to the rotating line, 32px to the buttons, 16px between the
- * buttons, then 32px to the social icons. The buttons are one above the other,
- * both as wide as the wider one.
+ * buttons (8px below 360px), then 32px to the social icons. The buttons wrap
+ * onto a second row only when they cannot fit, as with enlarged text.
  *
  * The photo keeps its aspect ratio (it is never cropped), and is at most 20rem
  * wide below 768px. It is above the fold, so it loads eagerly with high
@@ -57,15 +63,18 @@ export function Hero({
             <RotatingText phrases={phrases} className="text-h3 text-muted" />
           </div>
           {primaryAction || resumeUrl ? (
-            <div className="mt-8 flex w-fit flex-col gap-4">
+            <div className="mt-8 flex flex-wrap gap-4 max-[22.5rem]:gap-2">
               {primaryAction ? (
-                <Button href={primaryAction.href}>{primaryAction.label}</Button>
+                <Button href={primaryAction.href} className={buttonClasses}>
+                  {primaryAction.label}
+                </Button>
               ) : null}
               {resumeUrl ? (
                 <Button
                   variant="secondary"
                   href={resumeUrl}
                   download={cvDownload.fileName}
+                  className={buttonClasses}
                 >
                   {cvDownload.label}
                 </Button>

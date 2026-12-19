@@ -207,7 +207,7 @@ Reusable components live in `src/components/ui` and `src/components/layout`.
 
 1. The H1, the profile name. It is the page's only H1.
 2. The rotating introduction.
-3. The primary Button "View Projects" (a link to `#projects`) and, directly below it, the secondary Button "Download My CV", both as wide as the wider one.
+3. The primary Button "View Projects" (a link to `#projects`) and, beside it, the secondary Button "Download My CV" (the owner moved it from below on 2026-12-19).
 4. The social icons.
 5. The owner's photo.
 
@@ -216,7 +216,7 @@ The buttons and the photo are rendered only when they have content, so an unlabe
 **[A] Layout and spacing (approved 2026-12-18, O14).**
 
 - From 768px the text sits in columns 1 to 8 (`md:grid-12` with `md:col-span-8`) and the photo in columns 9 to 12 (`md:col-span-4`), centered vertically against the text. Below 768px everything is one full-width column and the photo sits under the text, so reading order and Tab order follow the visual order. The grid starts at 768px because its eleven 24px gaps (in `rem`) are wider than the 320px content area once the visitor enlarges the text size to 150%.
-- The gaps are 8px from the H1 to the rotating line, 32px from the line to the buttons and 16px between the two buttons. There was also a 24px gap above the summary. The owner called these four values "O12". O12 in section 16 is about spacing in non-grid lists such as Experience and Education, so these gaps are recorded as O14, and O12 was decided separately in the Experience task (T23).
+- The gaps are 8px from the H1 to the rotating line, 32px from the line to the buttons and 16px between the two buttons. So that they stay on one row down to 320px, their side padding is 16px below 640px and 8px below 360px, where the gap is 8px too. They wrap onto a second row only when they cannot fit, as with enlarged text. There was also a 24px gap above the summary. The owner called these four values "O12". O12 in section 16 is about spacing in non-grid lists such as Experience and Education, so these gaps are recorded as O14, and O12 was decided separately in the Experience task (T23).
 - **[P]** The social icons sit 32px below the buttons, and below 768px the photo sits 32px below the icons.
 
 **[A] Rotating introduction (approved 2026-12-18, O17).** It replaces the static role line, in the same place and style: Heading 3 in `muted` (20px, 24px from 1024px, weight 600). It shows these three phrases in order, over and over: "I am a Software Engineer", "I am a Computer Engineer" and "I am a Full-Stack AI Developer" (the role keeps the O9 wording). Each phrase stays about 3.5 seconds and changes with a 500ms fade of opacity and no movement. The text area keeps a fixed size, so nothing shifts. A pause and play button controls it. For visitors who prefer reduced motion all three phrases are shown stacked on separate lines without animation, and the button is hidden. It is the one exception to the no-decorative-animation principle (section 1).

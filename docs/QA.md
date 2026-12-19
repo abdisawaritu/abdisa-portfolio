@@ -59,7 +59,7 @@ The navbar, theme and Hero changes, checked on Linux with Node.js 24 and headles
 | Navigation | "Home" and the brand return to the top, section links land below the bar, and the menu lists "Home" first and closes on a link or Escape |
 | axe (WCAG 2.2 AA and best practices), both themes: home, open menu, not-found page, and the form's errors, success and failure | No violations |
 | Light theme against the previous commit, sections below the Hero at 1280 and 375px | Pixel-identical |
-| CV download, with a test PDF in a throwaway copy | Saved as "Abdisa-Waritu-CV.pdf" by mouse and keyboard at 320, 375 and 1280px; the button sits under "View Projects", 16px below it and as wide |
+| CV download, with a test PDF in a throwaway copy | Saved as "Abdisa-Waritu-CV.pdf" by mouse and keyboard. The button sits beside "View Projects", on one row from 320 to 1280px, and nothing overflows with enlarged text |
 | Console | No errors or hydration warnings in the production build or the development server |
 
 Not checked: a real phone, Safari, Firefox, a screen reader, a real CV file and the Vercel deployment.
