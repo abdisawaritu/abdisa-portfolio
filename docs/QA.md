@@ -63,3 +63,20 @@ The navbar, theme and Hero changes, checked on Linux with Node.js 24 and headles
 | Console | No errors or hydration warnings in the production build or the development server |
 
 Not checked: a real phone, Safari, Firefox, a screen reader, a real CV file and the Vercel deployment.
+
+## Typed roles, "Let's Talk" and the CV (2026-12-19)
+
+The greeting, the typed roles, the social heading and the published CV, checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (19 tests), build | All pass |
+| Typed roles against the previous portfolio, both recorded in a browser | The same five roles in the same order; about 126ms a typed character (old: 130), 63ms a deleted one (64) and a 2.2s hold (2.26s); the cursor blinks only on a whole role; no pause button and no console messages |
+| Layout through a whole cycle at 320, 375, 414, 768, 1024 and 1280px, and with 150% and 200% text | The buttons never move and nothing overflows |
+| Reduced motion and no JavaScript | One still sentence with all five roles; changing the preference stops and starts the typing |
+| "Let's Talk" and the social links | The heading is above the icons and lined up with the buttons; each link opens its address in a new tab; the GitHub, Telegram and X profiles exist. LinkedIn refuses automated requests, so its profile was not checked |
+| CV | The Hero saves the owner's PDF, byte for byte, as "Abdisa-Waritu-CV.pdf"; "View résumé" serves it as `application/pdf` |
+| Theme and navigation | 33 checks pass; the header fits at every width and text size |
+| axe (WCAG 2.2 AA and best practices), both themes: home, open menu and not-found page | No violations |
+
+Not met: WCAG 2.2.2 for the typed roles, which have no pause button at the owner's request. Not checked: a real phone, Safari, Firefox and a screen reader.
