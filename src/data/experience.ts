@@ -4,11 +4,12 @@ import type { Experience } from "@/types";
  * The two internships, newest first. The titles, organizations, employment
  * type, dates, locations and work modes are the ones the owner gave in the
  * content plan. The highlights are the owner's own wording from the Experience
- * section of the résumé, with nothing added (docs/DESIGN.md, O23). Two things
- * are left out on purpose: the names of the two client websites (the owner has
- * not confirmed they may be shown) and the ALTA bullet about collaborating
- * remotely (the owner's work mode for ALTA is On-site, and the résumé says
- * Remote).
+ * section of the résumé, with nothing added (docs/DESIGN.md, O23). Left out on
+ * purpose, until Weder Strategies approves them for publication: the names of
+ * the two client websites, the number of test cases and findings from the
+ * A-EMS validation, and the supply chain research topic. Also left out: the
+ * ALTA bullet about collaborating remotely, because the owner's work mode for
+ * ALTA is On-site and the résumé says Remote.
  */
 export const experience: Experience[] = [
   {
@@ -21,8 +22,7 @@ export const experience: Experience[] = [
     highlights: [
       "Contributed to the development of a multi-tenant Agentic Event Management System (A-EMS) using React, TypeScript, NestJS, Prisma, and MySQL.",
       "Implemented and tested key features including event publishing, public and admin registration workflows, registration form management, discount codes, ticket code persistence, standardized API error handling, sponsor contact management, and organization-level data isolation.",
-      "Validated the deployed A-EMS as an Event Manager across 26 test cases and reported 21 findings on what works and what does not.",
-      "Researched fashion logistics supply chain tracking, covering how products are tracked from manufacturer dispatch through transport and warehouse operations, and how a system can maintain an auditable chain of custody and identify missing, duplicated, damaged, or incorrectly routed goods.",
+      "Validated the deployed A-EMS as an Event Manager and reported findings on what works and what does not.",
       "Built the services sections of two client websites in a three-person team, using custom WordPress themes with responsive sections.",
     ],
   },
