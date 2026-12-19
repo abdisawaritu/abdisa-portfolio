@@ -30,8 +30,14 @@ export const projects: Project[] = [
     repoUrl:
       "https://github.com/abdisawaritu/Evangadi/tree/main/Phase-4(AI-Powered-Application-Development)/Week-3(Evangadi%20Forum)/AI-powered-Evangadi-Forum-I",
     liveUrl: "https://forum.abdisawaritu.com/",
-    // TODO(content): project image and its alt text, once the owner provides them.
-    image: null,
+    // A screenshot of the live demo, taken on 2026-12-19 with its translation
+    // overlay hidden.
+    image: {
+      src: "/images/projects/forum.png",
+      alt: "Home page of the forum, headed “A calm place for technical Q&A”, with buttons to get started and a list of its features.",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "agentic-event-management-system",
