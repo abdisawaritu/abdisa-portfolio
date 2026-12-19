@@ -74,7 +74,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | File | Content |
 | --- | --- |
 | `profile.ts` | Name, role, location, About text, languages, profile links, email and CV link |
-| `hero.ts` | The rotating introduction phrases, the Hero buttons and the photo |
+| `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo |
 | `skills.ts` | Skill categories and skill names (names only, no levels) |
 | `projects.ts` | The projects, in display order |
 | `experience.ts` | Experience entries |
@@ -99,10 +99,10 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
 src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText,
-                            TextField, TextArea, FieldParts, RotatingText, SocialLinkList, SocialIcons
+                            TextField, TextArea, FieldParts, TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
-                            theme.ts (the saved theme)
+                            theme.ts (the saved theme), typing.ts (the typed roles)
 src/types/                  shared TypeScript types
 public/                     images (profile photo, logo, project screenshots) and the CV (documents/)
 test/                       node:test checks
@@ -131,7 +131,7 @@ The domain serves the previous website today, from the same server as `forum.abd
 
 ## Accessibility
 
-The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip link, landmarks, one `h1` and headings in order, visible labels and error messages on the form, a visible focus ring, touch targets of at least 44px, and reduced motion respected (the rotating Hero text is shown as stacked lines without animation, the color transitions are off, and smooth scrolling is used only when motion is allowed). The details and the checks that were made are in `docs/DESIGN.md`, sections 10 and 14.
+The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip link, landmarks, one `h1` and headings in order, visible labels and error messages on the form, a visible focus ring, touch targets of at least 44px, and reduced motion respected (the typed Hero roles become one still sentence, the color transitions are off, and smooth scrolling is used only when motion is allowed). One known exception: the typed roles have no pause button (WCAG 2.2.2), at the owner's request. The details and the checks that were made are in `docs/DESIGN.md`, sections 10 and 14.
 
 ## Current limitations
 

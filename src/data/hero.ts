@@ -2,10 +2,16 @@ import type { HeroContent } from "@/types";
 
 /** Hero content approved by the owner on 2026-12-18 (docs/DESIGN.md, O14). */
 export const hero: HeroContent = {
-  phrases: [
-    "I am a Software Engineer",
-    "I am a Computer Engineer",
-    "I am a Full-Stack AI Developer",
+  // The greeting the owner gave on 2026-12-19, and the typed line of their
+  // previous portfolio (abdisawaritu.com): its "I'm a" and its roles, in order.
+  greeting: "Hello, I am",
+  rolePrefix: "I'm a",
+  roles: [
+    "Full Stack Developer",
+    "Computer Engineer",
+    "Software Engineer",
+    "Web Application Developer",
+    "Problem Solver",
   ],
   primaryAction: { label: "View Projects", href: "#projects" },
   // Shown once `profile.resumeUrl` points at a CV (docs/DESIGN.md, O25).

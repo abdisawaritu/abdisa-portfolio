@@ -19,11 +19,12 @@ export type CvDownload = {
  * the profile links and the CV's address come from the profile.
  */
 export type HeroContent = {
-  /**
-   * The phrases of the rotating introduction, in the order they are shown.
-   * The role is written exactly as "Full-Stack AI Developer" (O9).
-   */
-  phrases: string[];
+  /** Written before the name in the H1, for example "Hello, I am". */
+  greeting: string;
+  /** Written before each role in the typed line, for example "I'm a". */
+  rolePrefix: string;
+  /** The roles typed one after another, in this order. */
+  roles: string[];
   primaryAction: Pending<HeroAction>;
   cvDownload: CvDownload;
   /** The owner's photo, shown in columns 9 to 12. */
