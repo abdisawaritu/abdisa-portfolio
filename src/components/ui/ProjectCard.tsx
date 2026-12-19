@@ -21,8 +21,9 @@ const imageSizes =
 /**
  * One project (docs/DESIGN.md, sections 9 and 11), in a flat Card. From top to
  * bottom it shows the image, the title (an H3, under the section's H2), the
- * description, the technologies as tags, the key features as a list and the
- * links. Every part except the title is shown only when it has content.
+ * owner's part in a team or workplace project, the description, the
+ * technologies as tags, the key features as a list and the links. Every part
+ * except the title is shown only when it has content.
  *
  * - A project without a description shows the labeled placeholder "Details
  *   coming soon." (the owner's decision, docs/DESIGN.md, O21), so a card is
@@ -43,8 +44,16 @@ const imageSizes =
  * at least 24px above the links.
  */
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { title, description, technologies, features, repoUrl, liveUrl, image } =
-    project;
+  const {
+    title,
+    contribution,
+    description,
+    technologies,
+    features,
+    repoUrl,
+    liveUrl,
+    image,
+  } = project;
 
   return (
     <Card className="flex h-full flex-col wrap-anywhere">
@@ -59,6 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         />
       ) : null}
       <h3 className="text-h3">{title}</h3>
+      {contribution ? <p className="mt-2 text-muted">{contribution}</p> : null}
       {description ? (
         <p className="mt-4">{description}</p>
       ) : (

@@ -3,6 +3,11 @@ import type { ImageAsset, Pending } from "./common";
 export type Project = {
   slug: string;
   title: string;
+  /**
+   * The owner's part in a team or workplace project, as one short line. Leave it
+   * out for a project of the owner's own.
+   */
+  contribution?: string;
   description: Pending<string>;
   technologies: Pending<string[]>;
   /** Key features, one string per feature. */

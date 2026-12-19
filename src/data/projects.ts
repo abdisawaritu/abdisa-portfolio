@@ -36,6 +36,8 @@ export const projects: Project[] = [
   {
     slug: "agentic-event-management-system",
     title: "Agentic Event Management System (A-EMS)",
+    contribution:
+      "I contributed to this system during my internship at Weder Strategies.",
     description: "A multi-tenant event management platform.",
     technologies: ["React", "TypeScript", "NestJS", "Prisma", "MySQL"],
     features: [
@@ -54,6 +56,9 @@ export const projects: Project[] = [
   {
     slug: "dinkenesh-event-management-system",
     title: "Dinkenesh Event Management System",
+    // The role as the owner's résumé states it.
+    contribution:
+      "Team project. My role: Backend Developer and Phase 2 Project Manager.",
     description: "A full-stack platform for managing university events.",
     technologies: ["React", "Node.js", "PostgreSQL"],
     features: ["Event setup", "User registration", "Attendee management"],
