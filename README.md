@@ -92,7 +92,7 @@ Images go in `public/images/` (the profile photo is in `public/images/profile/`)
 
 ```
 docs/DESIGN.md              the design specification and the list of open decisions
-src/app/                    layout.tsx, page.tsx, globals.css (design tokens), favicon.ico
+src/app/                    layout.tsx, page.tsx, not-found.tsx, globals.css (design tokens), favicon.ico
 src/components/layout/      Container, Section, Navbar, MobileMenu, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, TimelineEntry, PeriodText,
@@ -116,4 +116,6 @@ The target is WCAG 2.2 Level AA: a skip link, landmarks, one `h1` and headings i
 - The favicon is still the default Next.js one, and shared links have no preview image.
 - Some project details, images and links, the ALTA internship city and a few dates are not provided yet. They show as placeholders or are left out.
 - The résumé button opens an older résumé PDF hosted on the owner's previous website.
+- The Forum project's GitHub button leads to a "not found" page until that repository is made public or the address is corrected.
+- With the text size at 200% on a 320px screen, the Menu button and the Hero's pause button reach past the edge. Enlarging only the text on wider screens can do the same to the navbar links. Page zoom at 200% fits.
 - Every open decision is listed in `docs/DESIGN.md`, section 16.
