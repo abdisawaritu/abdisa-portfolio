@@ -69,7 +69,7 @@ The form checks the name, the email and the message in the browser, shows a mess
 
 ## Editing the content
 
-All the text on the site lives in `src/data`, and the sections only display it. To show the CV buttons ("Download My CV" in the Hero and "View résumé" in Contact), put a current PDF in `public/documents/` and set `resumeUrl` in `profile.ts` to `/documents/<file name>.pdf`. The Hero button saves it as the `cvDownload.fileName` in `hero.ts`.
+All the text on the site lives in `src/data`, and the sections only display it. The CV behind "Download My CV" (Hero) and "View résumé" (Contact) is `public/documents/abdisa-waritu-cv.pdf`, linked by `resumeUrl` in `profile.ts`. To update it, replace that file. The Hero button saves it as the `cvDownload.fileName` in `hero.ts`.
 
 | File | Content |
 | --- | --- |
@@ -104,7 +104,7 @@ src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
                             theme.ts (the saved theme)
 src/types/                  shared TypeScript types
-public/                     images (profile photo, logo, project screenshots) and an empty documents folder
+public/                     images (profile photo, logo, project screenshots) and the CV (documents/)
 test/                       node:test checks
 .github/workflows/          ci.yml
 ```
@@ -136,7 +136,6 @@ The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip lin
 ## Current limitations
 
 - The contact form is hidden until `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is set, and no real message has been sent yet.
-- The "Download My CV" and résumé buttons are hidden until there is a current CV.
 - Only the Forum project has a screenshot, and its GitHub button opens an earlier public copy of its code.
 - The favicon and share image are proposals that the owner has not approved yet.
 - Some details are not provided or approved yet, such as the ALTA internship city, certificate dates and two Weder Strategies details.
