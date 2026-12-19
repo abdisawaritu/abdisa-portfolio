@@ -3,13 +3,12 @@ import type { Education } from "@/types";
 /*
  * Newest first. Addis Ababa University is the owner's confirmed entry: the
  * qualification, the dates (the end is the expected graduation) and the
- * coursework were approved by the owner. The CPU Business and Technology
- * College entry (degree type, dates, status and the college's name) is taken
- * from the owner's previous website, which the owner told us to use as the
- * source on 2026-12-18. The owner's résumé disagrees (a B.A. at "Business and
- * Information Technology College", with no dates), and the previous website
- * was used instead (docs/DESIGN.md, O24). The high school details also come
- * from the previous website, and the owner approved showing them.
+ * coursework were approved by the owner. For the CPU college, the degree type,
+ * dates and status come from the owner's previous website, which the owner told
+ * us to use on 2026-12-18; the résumé says B.A., and the owner should confirm
+ * the degree type (docs/DESIGN.md, O24). The college's name is the one in the
+ * World Higher Education Database (whed.net) and on the résumé. The high school
+ * details come from the previous website, and the owner approved showing them.
  */
 export const education: Education[] = [
   {
@@ -31,7 +30,7 @@ export const education: Education[] = [
     ],
   },
   {
-    institution: "CPU Business and Technology College",
+    institution: "CPU Business and Information Technology College",
     qualification: "Bachelor of Science in Computer Science",
     // The end is the expected graduation, as for Addis Ababa University.
     period: { start: "2024", end: "2028" },
