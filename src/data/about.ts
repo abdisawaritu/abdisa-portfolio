@@ -9,7 +9,7 @@ export const about: AboutContent = {
   role: "Full Stack AI Developer",
   stats: [
     { value: "5+", label: "Projects Completed", icon: "code" },
-    { value: "5+", label: "Technologies Learned", icon: "graduation" },
+    { value: "30+", label: "Technologies Learned", icon: "graduation" },
     { value: "2+", label: "Years of Experience", icon: "star" },
     { value: "100+", label: "GitHub Commits", icon: "github" },
   ],
