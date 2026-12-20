@@ -104,6 +104,13 @@ test("every school and job has dates in order, and every job a description", () 
   }
 });
 
+test("an issue date is a real date", () => {
+  for (const { title, issued } of certifications.filter((c) => c.issued)) {
+    assert.match(issued, /^\d{4}-\d{2}-\d{2}$/, title);
+    assert.equal(new Date(`${issued}T00:00:00Z`).toISOString().slice(0, 10), issued, title);
+  }
+});
+
 test("a local résumé path points at a file in public/", () => {
   if (profile.resumeUrl?.startsWith("/")) {
     assert.ok(existsSync(publicFile(profile.resumeUrl)), profile.resumeUrl);
@@ -124,7 +131,11 @@ test("every skill is listed once and has an icon in the icon file", () => {
 });
 
 test("every image has alt text and is a file of that size or an https address", () => {
-  const images = [hero.photo, ...projects.map((project) => project.image)];
+  const images = [
+    hero.photo,
+    ...projects.map((project) => project.image),
+    ...certifications.map((credential) => credential.certificate),
+  ];
   for (const { src, alt, width, height } of images.filter(Boolean)) {
     assert.ok(alt.trim(), `${src} has no alt text`);
     if (src.startsWith("/")) {

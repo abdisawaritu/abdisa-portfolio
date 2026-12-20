@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/Button";
+import { CertificateViewer } from "@/components/ui/CertificateViewer";
 import { PeriodText } from "@/components/ui/PeriodText";
+import { formatIsoDate } from "@/lib/period";
 import type { Credential, CredentialKind } from "@/types";
 import { ResumeIcon } from "./ResumeIcons";
 import { Badge, ResumeCard, StatusBadge } from "./ResumeParts";
@@ -14,9 +16,11 @@ const kindLabels: Record<CredentialKind, string> = {
  * One certification or training program: the credential button at the top left,
  * then the program as an H4, the institution, the dates, a description, and the
  * kind and status, which stay at the bottom so they line up in cards side by
- * side. With a `verificationUrl` the button is the "View Credential" link;
- * without one, a certificate has a disabled placeholder, so no address is ever
- * made up. The icon is left out where the card is too narrow for it.
+ * side. With a picture of the certificate the button is "View Certificate",
+ * which opens the viewer. With only a `verificationUrl` it is the "View
+ * Credential" link; with neither, a certificate has a disabled placeholder, so
+ * no address is ever made up. The icon is left out where the card is too
+ * narrow for it.
  */
 export function CredentialCard({ credential }: { credential: Credential }) {
   const {
@@ -25,7 +29,9 @@ export function CredentialCard({ credential }: { credential: Credential }) {
     kind,
     period,
     status,
+    issued,
     description,
+    certificate,
     verificationUrl,
   } = credential;
   const name = title ?? issuer;
@@ -36,7 +42,15 @@ export function CredentialCard({ credential }: { credential: Credential }) {
         <div className="flex h-full flex-col items-start">
           <div className="@container/top w-full">
             <div className="flex items-center justify-between gap-3">
-              {verificationUrl ? (
+              {certificate ? (
+                <CertificateViewer
+                  title={name}
+                  issuer={issuer}
+                  image={certificate}
+                  issued={issued}
+                  verificationUrl={verificationUrl}
+                />
+              ) : verificationUrl ? (
                 <Button
                   href={verificationUrl}
                   target="_blank"
@@ -77,6 +91,11 @@ export function CredentialCard({ credential }: { credential: Credential }) {
           {period ? (
             <p className="mt-1 text-label text-muted">
               <PeriodText period={period} />
+            </p>
+          ) : null}
+          {issued ? (
+            <p className="mt-1 text-label text-muted">
+              Issued <time dateTime={issued}>{formatIsoDate(issued)}</time>
             </p>
           ) : null}
           <p className="mt-2 text-muted">

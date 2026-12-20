@@ -8,6 +8,11 @@ import type { Credential } from "@/types";
  * For each entry, set `description` to replace "Description coming soon.", and
  * set `verificationUrl` to the real https address to turn the disabled
  * "Credential coming soon" button into "View Credential".
+ *
+ * The GCI World entry has the owner's picture of the certificate (O38). Its
+ * description and its issue date are the wording and the date printed on it.
+ * The file is kept exactly as supplied. No certificate number and no
+ * verification address is shown, because the certificate has none.
  */
 export const certifications: Credential[] = [
   {
@@ -24,9 +29,18 @@ export const certifications: Credential[] = [
     issuer: "GCI World",
     kind: "certificate",
     status: "completed",
-    // TODO(content): the dates, the description and `verificationUrl`.
+    issued: "2026-08-31",
+    // TODO(content): the start and end dates of the course, if the owner wants them.
     period: null,
-    description: null,
+    description:
+      "A course on the fundamental theories and implementations of data science, organized by the Matsuo-Iwasawa Laboratory, The University of Tokyo.",
+    certificate: {
+      src: "/images/certificates/gci-world-data-science-and-ai.png",
+      alt: "Certificate of Completion awarded to Abdisa Waritu Ebiso for GCI World April 2026, a course on the fundamental theories and implementations of data science, organized by the Matsuo-Iwasawa Laboratory, Graduate School of Engineering, The University of Tokyo. The recipient passed the final assessment. Date of issue: 31 August 2026. Signed by Yutaka Matsuo, Professor, and Yusuke Iwasawa, Associate Professor.",
+      // The real size of the file, so the aspect ratio is kept.
+      width: 1486,
+      height: 1059,
+    },
   },
   {
     title: "Programming",

@@ -1,8 +1,8 @@
 /*
  * The icons of the Education section, copied from Lucide 1.94.0 (lucide.dev),
  * so the site needs no icon library: graduation-cap, award, languages,
- * briefcase, calendar, map-pin, clock, circle-check, external-link and
- * chevron-down.
+ * briefcase, calendar, map-pin, clock, circle-check, external-link,
+ * chevron-down, x and zoom-in.
  *
  * ISC License. Copyright (c) 2026 Lucide Icons and Contributors. Permission to
  * use, copy, modify, and/or distribute this software for any purpose with or
@@ -16,7 +16,7 @@
  * TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
  * OF THIS SOFTWARE.
  *
- * calendar, chevron-down, clock and external-link come from Feather:
+ * calendar, chevron-down, clock, external-link, x and zoom-in come from Feather:
  * The MIT License (MIT). Copyright (c) 2013-present Cole Bemis. Permission is
  * hereby granted,
  * free of charge, to any person obtaining a copy of this software and
@@ -100,6 +100,20 @@ const drawings = {
     </>
   ),
   chevron: <path d="m6 9 6 6 6-6" />,
+  close: (
+    <>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </>
+  ),
+  zoom: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" x2="16.65" y1="21" y2="16.65" />
+      <line x1="11" x2="11" y1="8" y2="14" />
+      <line x1="8" x2="14" y1="11" y2="11" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type ResumeIconName = keyof typeof drawings;

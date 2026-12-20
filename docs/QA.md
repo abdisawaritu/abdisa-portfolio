@@ -302,3 +302,24 @@ The Education section in the Feature section's style: its background, heading, c
 | Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical (42 pictures) |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## GCI World certificate (2026-12-20)
+
+The GCI World entry with the owner's certificate picture, its issue date and description, and the "View Certificate" viewer (DESIGN.md, O38). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (35 tests), build | All pass. The new tests check the issue date and that the certificate file is a real 1486 by 1059 picture |
+| The file as supplied | Copied byte for byte (same SHA-256), and the site serves that same file at its address with `image/png` |
+| Optimized picture | WebP at the full 1486 by 1059 size, 145 KB instead of 1.8 MB. Side-by-side crops at 2x zoom of the small print (date, signatures, "Associate Professor") and the body text are visually the same as the original. The browser asks for 1200px on a 1x desktop and the full size on denser screens, never fewer real pixels than screen pixels |
+| The card (and the other cards) | One GCI World entry, with "View Certificate" at the top left, the title, issuer, "Issued 31 Aug 2026" (a machine-readable date), the description from the certificate and the badges. The other two cards keep their placeholders |
+| Loading | No certificate is requested and no viewer exists until the button is pressed; then one request |
+| The viewer (166 checks, both themes) | Opens with the mouse, Enter and Space; focus moves in, Tab never reaches the page behind and the order is picture, open original, close; Esc, the X, "Close" and a click outside each close it and return the focus to the button; pressing inside and letting go outside does not close it; the page behind does not scroll, and scrolls again afterwards |
+| Screens | At 320, 375, 768, 1024, 1280 and 1920px, and with text at 200%: the viewer fits with nothing sideways; the close button and footer buttons are 44px and can be reached; on a 1280 by 800 or larger screen the whole certificate and its buttons fit without scrolling; on a phone the picture is 56rem wide and drags sideways with a hint. A narrow-panel layout flaw found at 320px with text at 200% (the close button squeezed the title) was fixed |
+| Without JavaScript | The button is a link to the original file, in a new tab |
+| Contrast (measured from pictures) | The viewer: 16 cases pass. The Education section with the new button, date and description, also under the pointer: 26 cases pass |
+| axe (WCAG 2.2 AA and best practices) | No violations: whole page (14 runs), Education with its panels open (6) and the page with the viewer open (8) |
+| Navigation, style parity with Feature and the red audit | 48, 28 and 55 checks pass |
+| Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical (42 pictures) |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

@@ -28,3 +28,21 @@ export function formatPartialDate(date: PartialDate): string {
 
   return monthName ? `${monthName} ${year}` : year;
 }
+
+/**
+ * Formats a full date for display: "2026-08-31" becomes "31 Aug 2026". The
+ * month names are fixed, like those of `formatPartialDate`. Anything that is
+ * not a real date in the form "YYYY-MM-DD" is returned as it is.
+ */
+export function formatIsoDate(date: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  const monthName: string | undefined = match
+    ? monthNames[Number(match[2]) - 1]
+    : undefined;
+
+  if (!match || !monthName || Number(match[3]) < 1 || Number(match[3]) > 31) {
+    return date;
+  }
+
+  return `${Number(match[3])} ${monthName} ${match[1]}`;
+}

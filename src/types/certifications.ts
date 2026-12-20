@@ -1,4 +1,4 @@
-import type { DateRange, Pending } from "./common";
+import type { DateRange, ImageAsset, Pending } from "./common";
 import type { EducationStatus } from "./education";
 
 /**
@@ -17,10 +17,20 @@ export type Credential = {
   description: Pending<string>;
   /** Leave out until the owner confirms it: no status is then shown. */
   status?: EducationStatus;
+  /** The date on the certificate, as "YYYY-MM-DD". Never guess one. */
+  issued?: string;
   /**
-   * The address of the certificate or its verification page. With it the card
-   * has a "View Credential" link; without it, a certificate has a disabled
-   * "Credential coming soon" button. Never guess one.
+   * A picture of the certificate, as a file in `public/` that is kept exactly
+   * as the owner supplied it. With it the card's button is "View Certificate",
+   * which opens the picture in a viewer with a link to the original file.
+   */
+  certificate?: ImageAsset;
+  /**
+   * The address of the certificate or its verification page. With it, and
+   * without a `certificate` picture, the card has a "View Credential" link;
+   * with neither, a certificate has a disabled "Credential coming soon"
+   * button. With a picture it is offered as "Verify online" in the viewer.
+   * Never guess one.
    */
   verificationUrl?: string;
 };

@@ -79,7 +79,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order, and the line below the heading |
 | `features.ts` | The six cards of the Feature section, the line below its heading and the invitation below the cards |
-| `education.ts`, `certifications.ts`, `experience.ts` | The Education section: its line below the heading and the schools, certifications and training, and work experience. In `certifications.ts`, set `description` to replace "Description coming soon.", and `verificationUrl` to turn "Credential coming soon" into "View Credential" |
+| `education.ts`, `certifications.ts`, `experience.ts` | The Education section: its line below the heading and the schools, certifications and training, and work experience. In `certifications.ts`, `certificate` is the picture of a certificate (a file in `public/images/certificates/`, never edited) and `issued` its date; set `description` to replace "Description coming soon.", and `verificationUrl` to turn "Credential coming soon" into "View Credential" |
 | `navigation.ts` | The section links shared by the navbar and the footer |
 | `footer.ts` | The short introduction under the name in the footer |
 | `contact.ts` | The Contact section's heading, card titles, form wording, subject choices and closing line |
@@ -98,7 +98,7 @@ A detail that is still unknown is stored as `null` with a `// TODO(content)` com
 grep -rn "TODO(content)" src
 ```
 
-Images go in `public/images/` (the profile photo is in `public/images/profile/`, the logo in `public/images/logo/`, project screenshots in `public/images/projects/` and the skill icons in `public/images/skills/icons.svg`). Each skill in `skills.ts` names the `id` of its icon in that file, and `npm test` reports a name that is not there. The colors of the light and dark themes are in `src/app/globals.css`. The favicon, Apple icon and share image are in `src/app/`.
+Images go in `public/images/` (the profile photo is in `public/images/profile/`, the logo in `public/images/logo/`, project screenshots in `public/images/projects/`, certificate pictures in `public/images/certificates/` and the skill icons in `public/images/skills/icons.svg`). Each skill in `skills.ts` names the `id` of its icon in that file, and `npm test` reports a name that is not there. The colors of the light and dark themes are in `src/app/globals.css`. The favicon, Apple icon and share image are in `src/app/`.
 
 ## Project structure
 
@@ -110,7 +110,7 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
 src/components/layout/      Container, Section, Navbar, NavLinks, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Features, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
-                            ElectricParts, FeatureCard, FeatureIcons, ContactCard, ContactIcons, ResumeParts, ResumeIcons,
+                            ElectricParts, FeatureCard, FeatureIcons, ContactCard, ContactIcons, ResumeParts, ResumeIcons, CertificateViewer,
                             EducationCard, CredentialCard, LanguageCard, ExperienceCard, PeriodText, TextField, SelectField, TextArea, FieldParts,
                             TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
@@ -153,5 +153,5 @@ The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip lin
 - The ChatGPT and Netflix clones have no live demo yet, and show stock photos instead of screenshots.
 - The Forum's "Code" button opens an earlier public copy of its code.
 - The favicon and share image are proposals that the owner has not approved yet.
-- Some details are not provided or approved yet, such as the ALTA internship city, the certificate links, descriptions and dates, the dates of the Dinkenesh role and two Weder Strategies details.
+- Some details are not provided or approved yet, such as the ALTA internship city, the certificate links, the other descriptions and dates, the dates of the Dinkenesh role and two Weder Strategies details.
 - Every open decision is listed in `docs/DESIGN.md`, section 16.
