@@ -30,6 +30,11 @@
   /* The footer is dark in both themes. */
   --color-footer: light-dark(#0f172a, #060a14);
   --color-footer-text: #cbd5e1;
+  /* Quieter text and the electric-blue accents on the footer: the dark theme's
+     `muted` and `electric`, used in both themes because the footer is always
+     dark. */
+  --color-footer-muted: #94a3b8;
+  --color-footer-electric: #009dfa;
   /* Focus ring on the dark footer. The light theme's blue (accent) is only
      2.66:1 against the footer background, below the 3:1 minimum for focus
      indicators; this lighter blue is 9.90:1. */

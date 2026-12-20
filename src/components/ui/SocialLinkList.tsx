@@ -24,20 +24,32 @@ const networks: Network[] = [
 ];
 
 /*
- * Each link is a 44px square target around a 24px glyph. On light sections
- * the glyph is `foreground` with `accent` on hover (the navbar link hover,
- * 150ms, none for visitors who prefer reduced motion). In the footer it is
- * `footer-text` with white on hover, because `accent` must never be used on
- * the footer (docs/DESIGN.md, section 3). The focus ring comes from the global
+ * Each link is a 44px target. On light sections it is a 24px glyph in
+ * `foreground` with `accent` on hover (the navbar link hover, 150ms). In the
+ * footer it is a 20px glyph in a round frame, which turns blue, glows and lifts
+ * under the pointer; `accent` must never be used on the footer
+ * (docs/DESIGN.md, section 3). Visitors who prefer reduced motion get the new
+ * colors at once and no lift. The focus ring comes from the global
  * `:focus-visible` rule in `src/app/globals.css`, and the footer swaps it for
  * `footer-focus`.
  */
 const baseLinkClasses =
-  "inline-flex size-11 items-center justify-center rounded-button transition-colors duration-150 motion-reduce:transition-none";
+  "inline-flex size-11 items-center justify-center motion-reduce:transition-none";
 
 const toneClasses = {
-  default: "text-foreground hover:text-accent",
-  footer: "text-footer-text hover:text-white",
+  default:
+    "rounded-button text-foreground transition-colors duration-150 hover:text-accent",
+  footer:
+    "rounded-full border border-footer-electric/30 text-footer-text transition duration-200 hover:border-footer-electric hover:text-footer-electric hover:shadow-[0_0_1rem] hover:shadow-footer-electric/40 motion-safe:hover:-translate-y-0.5 [&>svg]:size-5",
+};
+
+/*
+ * On light sections the first glyph lines up with the left edge of the text
+ * above. The footer's frames line up by their own edge.
+ */
+const listClasses = {
+  default: "-ml-2.5 gap-2",
+  footer: "gap-3",
 };
 
 /**
@@ -45,8 +57,6 @@ const toneClasses = {
  * shown only when its URL has been provided, and nothing is rendered when none
  * has. The profiles are external, so each link opens in a new tab with
  * `rel="noopener noreferrer"`, and its accessible name says so.
- *
- * A `-ml-2.5` lines the first glyph up with the left edge of the text above.
  */
 export function SocialLinkList({
   links,
@@ -63,7 +73,7 @@ export function SocialLinkList({
   return (
     <ul
       aria-label="Social media"
-      className={`-ml-2.5 flex flex-wrap gap-2${className ? ` ${className}` : ""}`}
+      className={`flex flex-wrap ${listClasses[tone]}${className ? ` ${className}` : ""}`}
       {...props}
     >
       {shown.map(({ key, name, icon }) => (

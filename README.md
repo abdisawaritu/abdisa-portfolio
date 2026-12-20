@@ -81,6 +81,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `features.ts` | The six cards of the Feature section, the line below its heading and the invitation below the cards |
 | `education.ts`, `certifications.ts` | Education entries, certifications and training |
 | `navigation.ts` | The section links shared by the navbar and the footer |
+| `footer.ts` | The short introduction under the name in the footer |
 
 Each project in `projects.ts` has these settings:
 

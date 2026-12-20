@@ -175,3 +175,26 @@ Not checked: a real phone, Safari, Firefox and a screen reader.
 Not checked: a real phone, Safari, Firefox and a screen reader.
 
 Afterwards a fault of the earlier header was fixed: each Tab into the bar scrolled a scrolled page up by about 400px, with or without JavaScript. The page now stays where it is, at 1280 and 375px, and the navigation checks pass again.
+
+## Footer redesign (2026-12-19)
+
+The footer with the brand, the quick links, the social links and "Back to top", checked the same way (Linux, Node.js 24, headless Chromium, `next start`).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (29 tests), build | All pass |
+| Content, both themes | The name, title and tagline, seven quick links, four profiles with the addresses in `profile.ts`, this year's copyright with "All rights reserved." and "Back to top". No console errors |
+| Links | Each quick link lands on its section. Each social button opens its address in a new tab (the outside pages were replaced by a stand-in, so this does not show that the profiles exist). Without JavaScript the mobile "Menu" link reaches the quick links |
+| "Back to top" | Scrolls smoothly, or jumps with reduced motion, by click and by keyboard. The next Tab goes to the skip link. It stays on the not-found page |
+| Keyboard, both themes | Twelve stops in reading order, each with the light blue focus ring, and a quick link also gets its line |
+| Hover, both themes | The line under a link, the glow of the icons and of "Back to top". With reduced motion nothing rises |
+| Layout at 12 widths from 320 to 1920px, and 6 combinations with 150% or 200% text | One, two or three blocks across as designed, and nothing overlaps or overflows |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px, with enlarged text and under the pointer | Text at least 5.44:1 in the light theme and 6.20:1 in the dark one, icons at least 6.07:1 |
+| Theme button | Choosing a theme gives the same pixels as the system setting, after a reload too |
+| Navigation, the marked link, the mobile menu and the Feature section | The earlier checks all pass again |
+| Hero, About, Skills, Projects, Feature, Education and Contact against the previous commit, each alone on the page, both themes, 1280, 768 and 375px | 42 of 42 pictures pixel-identical |
+| axe (WCAG 2.2 AA and best practices), both themes: home, open menu, hovered button and not-found page | No violations |
+
+The contrast check first photographed large-text footers as one very tall picture, part of which was never painted. It now measures one screen at a time, and the Feature section's earlier contrast result was measured again this way and holds.
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

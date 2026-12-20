@@ -57,7 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
+      {/* `id="top"` is where the footer's "Back to top" leads. With an element
+          of that name the browser also takes the focus off the link, so the
+          next Tab starts at the top again. */}
+      <body id="top" className="flex min-h-full flex-col font-sans">
         <SkipLink />
         <Navbar />
         {children}
