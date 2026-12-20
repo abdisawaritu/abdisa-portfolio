@@ -219,3 +219,21 @@ The heading, the three cards and the form with first and last name, email, subje
 | axe (WCAG 2.2 AA and best practices), both themes, also with the error messages | No violations |
 
 Not checked: a real Formspree delivery, a real email app, a real phone, Safari, Firefox and a screen reader.
+
+## Formspree connected (2026-12-20)
+
+The owner's Formspree form, set in the Git-ignored `.env.local`, and the form without its email-app fallback. Checked the same way (Linux, Node.js 24, headless Chromium, `next start`). All tests but one used a stand-in address answered by the test, so nothing reached Formspree.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (31 tests), build | All pass |
+| Required fields and email addresses | Five messages on an empty form; six malformed addresses and a message of spaces refused; nothing sent |
+| Sending | One POST with the five fields, loading state, success announced and the fields cleared, in both themes at 375 and 1280px, by keyboard too |
+| Duplicates | Three submits in the same instant, three presses of Enter and a double click send one message |
+| Failures | Error answers 500, 422 and 403, no network and no answer after 15 seconds each show the failure message and keep the text |
+| Spam trap | A filled hidden field sends nothing |
+| Without the variable | A failure message with the email address; no email app and no request |
+| Layout, keyboard, hover, contrast, axe, navigation, Feature, footer, other sections | The earlier checks all pass; 36 of 36 pictures of the other sections are pixel-identical |
+| **One real message** through the form to Formspree | Sent 07:38 UTC, one request, answered `200` with `"ok":true`. **Arrival in the inbox not checked**: only the owner can see it |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

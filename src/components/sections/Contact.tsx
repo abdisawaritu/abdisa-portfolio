@@ -28,8 +28,8 @@ const headingId = "contact-heading";
  * Side by side, the three cards share the height of the form.
  *
  * Each part is shown only when it has content. The phone number and the email
- * are links (`tel:` and `mailto:`). The form needs a way to deliver: the
- * Formspree endpoint (`contactEndpoint`) or else the email address.
+ * are links (`tel:` and `mailto:`). The form sends to the Formspree endpoint
+ * (`contactEndpoint`); when that is not set, the build log says so.
  */
 export function Contact({
   email,
@@ -39,11 +39,9 @@ export function Contact({
 }: ContactProps) {
   if (!contactEndpoint) {
     console.warn(
-      "NEXT_PUBLIC_FORMSPREE_ENDPOINT is not set, so the contact form opens the visitor's email app instead of sending.",
+      "NEXT_PUBLIC_FORMSPREE_ENDPOINT is not set, so the contact form cannot send messages.",
     );
   }
-
-  const hasForm = Boolean(contactEndpoint ?? email);
 
   return (
     <section
@@ -96,20 +94,18 @@ export function Contact({
             </ul>
           </div>
 
-          {hasForm ? (
-            <div className="rounded-panel border border-electric/40 bg-surface p-4 shadow-[0_0_2.5rem] shadow-electric/15 sm:p-5 md:col-span-7 md:p-6 lg:col-span-8 lg:p-8">
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-electric/30 bg-electric/10 text-electric">
-                  <ContactIcon name="send" className="size-6" />
-                </span>
-                <div className="min-w-0 flex-1 basis-40 wrap-anywhere">
-                  <h3 className="text-h3">{content.form.title}</h3>
-                  <p className="text-muted">{content.form.intro}</p>
-                </div>
+          <div className="rounded-panel border border-electric/40 bg-surface p-4 shadow-[0_0_2.5rem] shadow-electric/15 sm:p-5 md:col-span-7 md:p-6 lg:col-span-8 lg:p-8">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-electric/30 bg-electric/10 text-electric">
+                <ContactIcon name="send" className="size-6" />
+              </span>
+              <div className="min-w-0 flex-1 basis-40 wrap-anywhere">
+                <h3 className="text-h3">{content.form.title}</h3>
+                <p className="text-muted">{content.form.intro}</p>
               </div>
-              <ContactForm email={email} subjects={content.form.subjects} />
             </div>
-          ) : null}
+            <ContactForm email={email} subjects={content.form.subjects} />
+          </div>
         </div>
 
         <p className="mt-10 flex items-center justify-center gap-4 text-center text-muted">

@@ -26,8 +26,8 @@ export type ContactFormErrors = Partial<Record<ContactFormField, string>>;
  * but it is kept out of the code and out of Git: it lives in the ignored
  * `.env.local` file and in the Vercel project settings. Next.js writes the
  * value into the server and browser code at build time, so it must be set
- * before `next build`. `null` means it is not set, and then the form opens the
- * visitor's email app with the message filled in (`contactMailto`).
+ * before `next build`. `null` means it is not set, and then every send fails
+ * with the message that offers the email address.
  */
 export const contactEndpoint =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || null;
@@ -115,17 +115,4 @@ export function validateContactForm(
   }
 
   return errors;
-}
-
-/**
- * A `mailto:` link that opens the visitor's email app with the message filled
- * in, for when no endpoint is set. Line breaks are CRLF, as `mailto:` requires
- * (RFC 6068). The visitor's name and address close the message.
- */
-export function contactMailto(to: string, values: ContactFormValues): string {
-  const name = `${values.firstName.trim()} ${values.lastName.trim()}`;
-  const subject = `${values.subject.trim()} from ${name}`;
-  const body = `${values.message.trim()}\n\n${name}\n${values.email.trim()}`;
-
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
 }

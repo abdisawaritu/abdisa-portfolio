@@ -1,6 +1,6 @@
 # Abdisa Waritu: developer portfolio
 
-A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Feature, Education and Contact section, a navbar with the logo and a light or dark theme button, a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set, and opens the visitor's email app until then.
+A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Feature, Education and Contact section, a navbar with the logo and a light or dark theme button, a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
 
 The design, the content rules and the status of every decision are in [`docs/DESIGN.md`](docs/DESIGN.md), and the records of the checks in [`docs/QA.md`](docs/QA.md). It is the specification for this project, so read it before changing the design.
 
@@ -48,7 +48,7 @@ Put local values in `.env.local`. Git ignores every `.env*` file, so it is never
 
 | Variable | Needed for | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | The contact form | The endpoint address of your Formspree form. It is public by design, because the browser calls it, and Next.js writes it into the JavaScript at build time, so set it before `npm run build` and rebuild after changing it. Without it, the form opens the visitor's email app with the message filled in instead of sending it. |
+| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | The contact form | The endpoint address of your Formspree form. It is public by design, because the browser calls it, and Next.js writes it into the JavaScript at build time, so set it before `npm run build` and rebuild after changing it. Without it, sending fails with a message that offers the email address. |
 | `SITE_URL` | The canonical link and the Open Graph address | Optional. A full address such as `https://example.com`, for a custom domain. If it is missing, Vercel's production address (`VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets during its builds) is used. If neither is known, the canonical link and the absolute Open Graph address are left out. The site address is never written in the code. |
 
 Example `.env.local` (use your own values):
@@ -148,7 +148,7 @@ The target is WCAG 2.2 Level AA in both the light and the dark theme: a skip lin
 
 ## Current limitations
 
-- Until `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is set, the contact form opens the visitor's email app instead of sending, and no real message has been sent through Formspree yet.
+- The contact form cannot send where `NEXT_PUBLIC_FORMSPREE_ENDPOINT` is not set, so add it in Vercel before the first build.
 - The ChatGPT and Netflix clones have no live demo yet, and show stock photos instead of screenshots.
 - The Forum's "Code" button opens an earlier public copy of its code.
 - The favicon and share image are proposals that the owner has not approved yet.

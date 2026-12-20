@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { ContactIcon, type ContactIconName } from "@/components/ui/ContactIcons";
@@ -10,7 +10,6 @@ import { TextField } from "@/components/ui/TextField";
 import {
   contactEndpoint,
   contactFormFields,
-  contactMailto,
   validateContactField,
   validateContactForm,
   type ContactFormErrors,
@@ -37,8 +36,7 @@ const emptyValues: ContactFormValues = {
   message: "",
 };
 
-/* `mail`: the visitor's email app was asked to open (no endpoint is set). */
-type Status = "idle" | "sending" | "success" | "error" | "mail";
+type Status = "idle" | "sending" | "success" | "error";
 
 /*
  * Sends the message. It resolves to `true` only when the service accepted it.
@@ -93,7 +91,7 @@ function Notice({
 }
 
 type ContactFormProps = {
-  /** Where the email app writes to, and the fallback in the failure message. */
+  /** Offered as a fallback in the failure message. Omitted when there is none. */
   email: Pending<string>;
   /** The choices of the "Subject" field. */
   subjects: readonly string[];
@@ -104,17 +102,18 @@ const inlineLinkClasses = "font-medium underline underline-offset-4";
 
 /**
  * The contact form (docs/DESIGN.md, section 9): first and last name, email,
- * subject and message, all required. With a Formspree endpoint it is sent with
- * `fetch`. Without one, pressing "Send Message" opens the visitor's email app
- * with the message filled in, and the form says so before and after, because
- * nothing has been sent yet. Nothing is stored on this site.
+ * subject and message, all required, sent with `fetch` to the Formspree
+ * endpoint. It never opens the visitor's email app by itself: without an
+ * endpoint, sending fails like any other failure. Nothing is stored on this
+ * site.
  *
  * The form checks every field when it is submitted and does not continue while
  * any field has an error. It shows each error under its field and moves focus
  * to the first one. An error is re-checked as the visitor edits that field, and
  * goes away once the value is valid. While sending, the button reads
  * "Sending…" and is `aria-disabled` (not `disabled`, so keyboard focus stays on
- * it) and the fields cannot be edited. A second press is ignored. When the
+ * it) and the fields cannot be edited. A second press is ignored, however soon
+ * it comes. When the
  * service accepts the message the fields are cleared and a success message is
  * announced. When sending fails the visitor's text stays in the fields and a
  * failure message is announced with an email link as the other way to get in
@@ -132,8 +131,9 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const isSending = status === "sending";
-  const opensEmailApp = !contactEndpoint;
-  const hintId = "contact-send-hint";
+  // Set as soon as a message is on its way, without waiting for a new render,
+  // so two presses in a row cannot both send it.
+  const inFlight = useRef(false);
 
   /* The value, error and change handler of one field. */
   function fieldProps(field: ContactFormField) {
@@ -167,7 +167,7 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isSending) {
+    if (inFlight.current) {
       return;
     }
 
@@ -199,16 +199,12 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
       return;
     }
 
-    if (!contactEndpoint) {
-      if (email) {
-        window.location.assign(contactMailto(email, values));
-        setStatus("mail");
-      }
-      return;
-    }
-
+    inFlight.current = true;
     setStatus("sending");
-    const sent = await sendMessage(contactEndpoint, values);
+    const sent = contactEndpoint
+      ? await sendMessage(contactEndpoint, values)
+      : false;
+    inFlight.current = false;
     if (sent) {
       setValues(emptyValues);
     }
@@ -223,15 +219,13 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
 
   // `method` and `action` only matter before this component's JavaScript has
   // loaded: without them a very quick submit would be a GET that puts the
-  // message in the address bar. With them it is a normal POST, or the browser's
-  // own way of writing an email.
+  // message in the address bar. With them it is a normal POST.
   return (
     <form
       aria-label="Send me a message"
       aria-busy={isSending}
       method="post"
-      action={contactEndpoint ?? (email ? `mailto:${email}` : undefined)}
-      encType={opensEmailApp ? "text/plain" : undefined}
+      action={contactEndpoint ?? undefined}
       noValidate
       onSubmit={handleSubmit}
       className="@container mt-6"
@@ -305,7 +299,6 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
           variant="contact"
           className="group/send w-full flex-wrap gap-2 max-sm:px-3 shadow-[0_0.5rem_1.5rem] shadow-contact-fill/30 sm:w-auto sm:min-w-60"
           aria-disabled={isSending || undefined}
-          aria-describedby={opensEmailApp ? hintId : undefined}
         >
           {isSending ? (
             <>
@@ -326,11 +319,6 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
             </>
           )}
         </Button>
-        {opensEmailApp ? (
-          <p id={hintId} className="mt-3 text-sm text-muted">
-            This opens your email app with your message filled in.
-          </p>
-        ) : null}
       </div>
 
       <div role="status">
@@ -341,12 +329,6 @@ export function ContactForm({ email, subjects }: ContactFormProps) {
             className="border-success/40 bg-success/10 text-success"
           >
             Thank you. Your message was sent.
-          </Notice>
-        ) : null}
-        {status === "mail" ? (
-          <Notice icon="mail" className="border-electric/30 bg-electric/5">
-            Your email app should open with your message ready. Press send there
-            to deliver it. If nothing opens, email me at {emailLink}.
           </Notice>
         ) : null}
       </div>

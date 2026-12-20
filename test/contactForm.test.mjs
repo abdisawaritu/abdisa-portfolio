@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  contactMailto,
   validateContactField,
   validateContactForm,
 } from "../src/lib/contactForm.ts";
@@ -50,28 +49,6 @@ test("the names and the message have length limits", () => {
   }
   assert.equal(validateContactField("message", "m".repeat(5000)), undefined);
   assert.ok(validateContactField("message", "m".repeat(5001)));
-});
-
-test("without an endpoint the message is put in an email link", () => {
-  const link = contactMailto("owner@example.com", {
-    ...valid,
-    firstName: " Test ",
-    message: "Line one\nLine two & three?",
-  });
-  const url = new URL(link);
-
-  assert.equal(url.protocol, "mailto:");
-  assert.equal(url.pathname, "owner@example.com");
-  assert.equal(
-    url.searchParams.get("subject"),
-    "General question from Test Visitor",
-  );
-  assert.equal(
-    url.searchParams.get("body"),
-    "Line one\r\nLine two & three?\r\n\r\nTest Visitor\r\nvisitor@example.com",
-  );
-  // Spaces must be %20: some email apps show a "+" as it is.
-  assert.ok(!link.includes("+"));
 });
 
 test("the endpoint comes from the environment, or is null", async () => {
