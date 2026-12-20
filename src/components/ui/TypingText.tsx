@@ -31,8 +31,13 @@ const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
 /**
  * A line that types its phrases one after another, as on the previous
  * portfolio (docs/DESIGN.md, section 9; the timing is in `src/lib/typing.ts`).
- * The typed phrase is `accent` with a 2px line under it, followed by a cursor
- * that blinks while the whole phrase is shown.
+ * The typed phrase is bold `accent` with a soft underline, followed by a 2px
+ * cursor that blinks while the whole phrase is shown.
+ *
+ * - **Words never jump.** The letters still to be typed are in the line,
+ *   invisible, and the cursor takes no width, so a word is typed where it will
+ *   stay: it never starts on one line and moves to the next, and never breaks
+ *   in the middle for lack of room that the full phrase has.
  *
  * - **Stable size.** Invisible copies of every full line sit in the same grid
  *   cell, so the line keeps the height of the longest one and nothing below it
@@ -66,12 +71,21 @@ export function TypingText({ prefix, phrases, className }: TypingTextProps) {
   const current = phrases[state.phrase];
   const holding = !state.deleting && state.length === current.length;
 
-  const line = (text: string, blinking = false) => (
+  const line = (typed: string, rest = "", blinking = false) => (
     <>
       {prefix}{" "}
-      <span className="border-b-2 border-accent text-accent">
-        {text}
-        <span className={blinking ? "animate-cursor-blink" : undefined}>|</span>
+      <span className="font-bold text-accent">
+        <span className="underline decoration-accent/40 decoration-2 underline-offset-[0.3em]">
+          {typed}
+        </span>
+        {/* The word joiner keeps the typed and untyped letters one word. */}
+        <span className="relative">
+          {"\u2060"}
+          <span
+            className={`absolute top-1/2 left-0.5 h-[1.1em] w-0.5 -translate-y-1/2 rounded-full bg-accent ${blinking ? "animate-cursor-blink" : ""}`}
+          />
+        </span>
+        <span className="invisible">{rest}</span>
       </span>
     </>
   );
@@ -93,7 +107,11 @@ export function TypingText({ prefix, phrases, className }: TypingTextProps) {
           </span>
         ))}
         <span className="col-start-1 row-start-1">
-          {line(current.slice(0, state.length), holding)}
+          {line(
+            current.slice(0, state.length),
+            current.slice(state.length),
+            holding,
+          )}
         </span>
       </span>
     </p>

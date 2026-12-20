@@ -46,9 +46,11 @@ export default function Home() {
         name={profile.name}
         links={profile.links}
         resumeUrl={profile.resumeUrl}
+        specialization={hero.specialization}
         greeting={hero.greeting}
         rolePrefix={hero.rolePrefix}
         roles={hero.roles}
+        intro={hero.intro}
         primaryAction={hero.primaryAction}
         cvDownload={hero.cvDownload}
         socialHeading={hero.socialHeading}

@@ -74,7 +74,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | File | Content |
 | --- | --- |
 | `profile.ts` | Name, role, location, About text, languages (shown in Education), profile links, email, phone number and CV link |
-| `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo (also used in About) |
+| `hero.ts` | The specialization label, the greeting, the typed roles, the short introduction, the Hero buttons and the photo (also used in About) |
 | `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order, and the line below the heading |

@@ -24,31 +24,27 @@ const networks: Network[] = [
 ];
 
 /*
- * Each link is a 44px target. On light sections it is a 24px glyph in
- * `foreground` with `accent` on hover (the navbar link hover, 150ms). In the
- * footer it is a 20px glyph in a round frame, which turns blue, glows and lifts
- * under the pointer; `accent` must never be used on the footer
- * (docs/DESIGN.md, section 3). Visitors who prefer reduced motion get the new
- * colors at once and no lift. The focus ring comes from the global
- * `:focus-visible` rule in `src/app/globals.css`, and the footer swaps it for
- * `footer-focus`.
+ * Each link is a 44px target around a 20px glyph in a frame, which lifts and
+ * glows under the pointer. In the Hero the frame is square with rounded
+ * corners and turns `accent`. In the footer it is round and turns blue;
+ * `accent` must never be used on the footer (docs/DESIGN.md, section 3).
+ * Visitors who prefer reduced motion get the new colors at once and no lift.
+ * The focus ring comes from the global `:focus-visible` rule in
+ * `src/app/globals.css`, and the footer swaps it for `footer-focus`.
  */
 const baseLinkClasses =
   "inline-flex size-11 items-center justify-center motion-reduce:transition-none";
 
 const toneClasses = {
   default:
-    "rounded-button text-foreground transition-colors duration-150 hover:text-accent",
+    "rounded-button border border-line bg-background/70 text-foreground transition duration-200 hover:border-accent hover:bg-accent-soft hover:text-accent hover:shadow-lg hover:shadow-accent/20 motion-safe:hover:-translate-y-0.5 [&>svg]:size-5",
   footer:
     "rounded-full border border-footer-electric/30 text-footer-text transition duration-200 hover:border-footer-electric hover:text-footer-electric hover:shadow-[0_0_1rem] hover:shadow-footer-electric/40 motion-safe:hover:-translate-y-0.5 [&>svg]:size-5",
 };
 
-/*
- * On light sections the first glyph lines up with the left edge of the text
- * above. The footer's frames line up by their own edge.
- */
+/* The frames line up with the text above by their own edge. */
 const listClasses = {
-  default: "-ml-2.5 gap-2",
+  default: "gap-3",
   footer: "gap-3",
 };
 

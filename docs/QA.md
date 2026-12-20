@@ -259,3 +259,27 @@ Academic background, certifications and training, languages (moved from About) a
 Known limit: at 320px with text at 200%, a few long capitalised words split across lines. Nothing is cut off.
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Hero enhancement (2026-12-20)
+
+The Hero with a label, a short introduction, the three typed roles, a framed photo, refined buttons and social icons, soft light, entrance animations and a scroll hint (DESIGN.md, O36). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
+| Content | One H1, "Hello, I am Abdisa Waritu"; the label above it; a one-sentence introduction on full-stack work, AI-powered features and practical solutions |
+| Typed roles, recorded for 26 seconds | "Full Stack AI Developer" first, then "Software Engineer" and "Computer Engineer", then the loop; one character at a time; about 128ms to type, 65ms to delete and 2.2s of hold; each role deleted completely before the next |
+| Cursor | Fades in and out while a role is held, steady while typing |
+| No shifts or broken words | Nothing below the line moves. At 320px with text at 100%, 150% and 200%, and at 375 and 768px, no word moves to another line while it is typed. The layout-shift metric counts only the moving cursor: worst five seconds about 0.014 (limit 0.1) |
+| Reduced motion and no JavaScript | One still sentence with the three roles, no entrance animation, no movement under the pointer, no typing |
+| Entrance | Every part is fully shown within 0.95s and nothing keeps a transform |
+| Photo | Loads through the image optimizer with its alt text, keeps its 1199 by 1312 proportions, rounded with a 1px frame and a shadow |
+| Buttons and links | "View Projects" reaches Projects; the CV is served as a PDF and saved under its name; four social links with the confirmed addresses, accessible names, a new tab with `noopener noreferrer` and 44px targets; Tab order and focus rings; the scroll hint reaches About |
+| Layout | Light and dark, 320 to 1920px and with text at 200%: no overflow, two columns from 768px, one below, both buttons on one row to 320px, the scroll hint only from 1024px and clear of the content, the Hero filling the screen under the header |
+| Contrast (measured from pictures, 40 cases) | Lowest text 5.78:1, icons 3:1 or more, also for the typed state and with each button, icon and hint under the pointer |
+| axe (WCAG 2.2 AA and best practices, 14 runs) | No violations. It cannot judge text on the gradient, so that was measured as above |
+| Navigation (48 checks) | Every link, the logo and the phone menu reach their sections and the section in view is marked, in both themes |
+| Other sections | About, Skills, Projects, Feature, Education, Contact and the footer are pixel-identical to the previous version (42 pictures) |
+| External links | GitHub and Telegram answer 200. LinkedIn answers 999, which is its refusal of automated requests. X answers 200 for any name |
+
+Known limit: at 320px with text at 200% the buttons wrap onto two rows and the icons are left out. Not checked: a real phone, Safari, Firefox and a screen reader.

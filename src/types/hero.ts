@@ -19,12 +19,16 @@ export type CvDownload = {
  * the profile links and the CV's address come from the profile.
  */
 export type HeroContent = {
+  /** A short label above the H1: the owner's specialization. */
+  specialization: string;
   /** Written before the name in the H1, for example "Hello, I am". */
   greeting: string;
   /** Written before each role in the typed line, for example "I'm a". */
   rolePrefix: string;
-  /** The roles typed one after another, in this order. */
+  /** The roles typed one after another, in this order, the main one first. */
   roles: string[];
+  /** One or two sentences under the typed line. */
+  intro: string;
   primaryAction: Pending<HeroAction>;
   cvDownload: CvDownload;
   /** The heading over the social links. */
