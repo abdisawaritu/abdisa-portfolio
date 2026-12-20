@@ -38,7 +38,6 @@ export function CredentialCard({ credential }: { credential: Credential }) {
             <div className="flex items-center justify-between gap-3">
               {verificationUrl ? (
                 <Button
-                  variant="contact"
                   href={verificationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -55,7 +54,7 @@ export function CredentialCard({ credential }: { credential: Credential }) {
                 <Button
                   variant="secondary"
                   disabled
-                  className="@max-[15rem]/top:px-2"
+                  className="inactive:text-muted! @max-[15rem]/top:px-2"
                 >
                   Credential coming soon
                   <span className="sr-only">
@@ -66,14 +65,14 @@ export function CredentialCard({ credential }: { credential: Credential }) {
               ) : (
                 <span />
               )}
-              <span className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent-soft text-accent @min-[18rem]/top:flex">
+              <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-electric/10 text-electric @min-[18rem]/top:flex">
                 <ResumeIcon name="award" className="size-5" />
               </span>
             </div>
           </div>
           <h4 className="mt-3 text-lg leading-snug font-semibold">{name}</h4>
           {title ? (
-            <p className="mt-1 font-medium text-accent">{issuer}</p>
+            <p className="mt-1 font-medium text-electric">{issuer}</p>
           ) : null}
           {period ? (
             <p className="mt-1 text-label text-muted">

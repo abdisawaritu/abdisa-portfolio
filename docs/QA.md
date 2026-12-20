@@ -283,3 +283,22 @@ The Hero with a label, a short introduction, the three typed roles, a framed pho
 | External links | GitHub and Telegram answer 200. LinkedIn answers 999, which is its refusal of automated requests. X answers 200 for any name |
 
 Known limit: at 320px with text at 200% the buttons wrap onto two rows and the icons are left out. Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Education restyle (2026-12-20)
+
+The Education section in the Feature section's style: its background, heading, cards, borders, typography and text colors, with red only as a small accent (DESIGN.md, O37). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address. The last commit's build was served next to it for comparison.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
+| Content and structure against the last commit | Identical in 64 checks: headings, every link and button (including the three disabled "Credential coming soon" buttons), lists, text, dates, with the panels closed and open, at 1280, 768, 375 and 320px |
+| Style against the Feature section (28 checks, both themes) | Same section background and light, label, gradient bar, H2 and its blue word, intro text, card border, radius and tint, card title and text colors, icon badge, and the border and glow of a card under the pointer |
+| Where red is left | No red text in either theme. Red is the clock of the three "Ongoing" badges and a thin line on the top edge of each of the 12 cards, and nothing else |
+| Behavior and layout (55 checks) | Four parts and twelve cards; "More about this role" opens and closes with Enter and Space with a blue focus ring; a card rises 4px with its list item still (none with reduced motion); two columns from 1024px and one below, with no overflow from 320 to 1920px or with text at 200%; the theme button switches the section together with Feature |
+| Contrast (measured from pictures, 24 cases) | Lowest text 4.98:1 in the light theme and 5.44:1 in the dark one, also with a card, "More about this role" and each part under the pointer. Three items were below 4.5:1 on the blue tint at first (the disabled "Credential coming soon" label, the green "Completed" badge and the language level) and were fixed |
+| "View Credential" link | Checked with one temporary address, removed afterwards (32 checks): one blue link on that card only, 44px tall, 4.5:1 or more, in a new tab with `noopener noreferrer`, with a focus ring, and the other two cards keep their placeholder |
+| axe (WCAG 2.2 AA and best practices) | No violations on the whole page (14 runs) or on the section with its panels open (6 runs). axe cannot judge text on a gradient, so that was measured as above |
+| Navigation (48 checks) | Pass in both themes, on desktop and from the phone menu. One check of the test itself raced with the page load, on the last commit's build too, and now waits |
+| Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical (42 pictures) |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

@@ -1,7 +1,7 @@
 import { PeriodText } from "@/components/ui/PeriodText";
-import { Tag } from "@/components/ui/Tag";
 import { formatPartialDate } from "@/lib/period";
 import type { Education } from "@/types";
+import { electricBadgeClasses } from "./ElectricParts";
 import { ResumeIcon } from "./ResumeIcons";
 import { MetaItem, ResumeCard, StatusBadge } from "./ResumeParts";
 
@@ -27,10 +27,10 @@ export function EducationCard({ entry }: { entry: Education }) {
       : null;
 
   return (
-    <li className="group relative not-last:after:absolute not-last:after:top-14 not-last:after:-bottom-8 not-last:after:left-5 not-last:after:hidden not-last:after:w-px not-last:after:bg-accent/40 @min-[20rem]:pl-14 @min-[20rem]:not-last:after:block">
+    <li className="group relative not-last:after:absolute not-last:after:top-14 not-last:after:-bottom-8 not-last:after:left-5 not-last:after:hidden not-last:after:w-px not-last:after:bg-electric/30 @min-[20rem]:pl-14 @min-[20rem]:not-last:after:block">
       <span
         aria-hidden="true"
-        className="absolute top-4 left-0 hidden size-10 items-center justify-center rounded-full border border-accent/50 bg-resume-card text-accent transition-colors duration-200 group-hover:border-contact-fill group-hover:bg-contact-fill group-hover:text-white motion-reduce:transition-none @min-[20rem]:flex"
+        className="absolute top-4 left-0 hidden size-10 items-center justify-center rounded-full border border-electric/40 bg-background text-electric transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-on-accent motion-reduce:transition-none @min-[20rem]:flex"
       >
         <ResumeIcon name="graduation" className="size-5" />
       </span>
@@ -44,7 +44,7 @@ export function EducationCard({ entry }: { entry: Education }) {
           {status ? <StatusBadge status={status} /> : null}
         </div>
         <h4 className="mt-3 text-lg font-semibold">{qualification}</h4>
-        <p className="mt-1 font-medium text-accent">{institution}</p>
+        <p className="mt-1 font-medium text-electric">{institution}</p>
         {graduation || location ? (
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
             {graduation ? (
@@ -60,11 +60,11 @@ export function EducationCard({ entry }: { entry: Education }) {
             <p className="mt-4 text-sm font-medium">Relevant coursework</p>
             <ul
               aria-label="Relevant coursework"
-              className="mt-2 flex flex-wrap gap-1.5 [--color-accent-soft:var(--color-resume)] [--color-accent:var(--color-foreground)]"
+              className="mt-2 flex flex-wrap gap-1.5"
             >
               {coursework.map((course) => (
-                <li key={course}>
-                  <Tag>{course}</Tag>
+                <li key={course} className={`py-1 ${electricBadgeClasses}`}>
+                  {course}
                 </li>
               ))}
             </ul>

@@ -40,7 +40,7 @@ export function ExperienceCard({ job }: { job: Experience }) {
         </div>
         <h4 className="mt-3 text-lg font-semibold">{title ?? organization}</h4>
         {title ? (
-          <p className="mt-1 font-medium text-accent">{organization}</p>
+          <p className="mt-1 font-medium text-electric">{organization}</p>
         ) : null}
         {location || workMode ? (
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
@@ -53,7 +53,7 @@ export function ExperienceCard({ job }: { job: Experience }) {
         {summary ? <p className="mt-3 text-muted">{summary}</p> : null}
         {more.length > 0 ? (
           <details className="group/more mt-1">
-            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-medium text-electric underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
               More about this role
               <span className="sr-only"> at {organization}</span>
               <ResumeIcon
@@ -61,7 +61,7 @@ export function ExperienceCard({ job }: { job: Experience }) {
                 className="size-4 shrink-0 transition-transform duration-200 group-open/more:rotate-180 motion-reduce:transition-none"
               />
             </summary>
-            <ul className="list-disc space-y-2 pl-4 text-muted marker:text-accent @min-[17rem]:pl-5">
+            <ul className="list-disc space-y-2 pl-4 text-muted marker:text-electric @min-[17rem]:pl-5">
               {more.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
               ))}
