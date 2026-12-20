@@ -1,133 +1,152 @@
-import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Button } from "@/components/ui/Button";
+import { ContactCard } from "@/components/ui/ContactCard";
+import { ContactIcon } from "@/components/ui/ContactIcons";
 import { SocialLinkList } from "@/components/ui/SocialLinkList";
 import { contactEndpoint } from "@/lib/contactForm";
-import type { Profile } from "@/types";
+import type { ContactContent, Profile } from "@/types";
 
-type ContactProps = Pick<Profile, "email" | "location" | "links" | "resumeUrl">;
+type ContactProps = Pick<
+  Profile,
+  "email" | "phone" | "location" | "links" | "resumeUrl"
+> & {
+  content: ContactContent;
+};
 
-/*
- * The email link (docs/DESIGN.md, section 7, Link): `accent` text (6.7:1 on
- * white), underlined on hover and focus. The `min-h-11` box makes it a 44px
- * touch target, and the `-my-2` pulls the box in by 8px above and below, so
- * the text sits 4px under its term like the location does (a 44px box around
- * one 28px line would otherwise leave 8px of extra space above the text). The
- * focus ring comes from the global `:focus-visible` rule.
- */
-const emailLinkClasses =
-  "-my-2 inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline focus-visible:underline";
+/** The Section's `aria-labelledby` points at the H2 through this id. */
+const headingId = "contact-heading";
 
 /**
- * The one sentence under the heading. It only points to the details below and
- * claims nothing about the owner (docs/DESIGN.md, O25). It changes with what
- * is available, and there is no sentence when nothing is.
- */
-function introText(hasEmail: boolean, hasProfiles: boolean): string | null {
-  if (hasEmail && hasProfiles) {
-    return "You can reach me by email or through any of my profiles below.";
-  }
-  if (hasEmail) {
-    return "You can reach me by email.";
-  }
-  if (hasProfiles) {
-    return "You can reach me through any of my profiles below.";
-  }
-  return null;
-}
-
-/**
- * The Contact section (docs/DESIGN.md, section 9, tasks T26 and T27): on the
- * left a short intro, the email address, the location and the social profiles,
- * in a description list (T26), and on the right the contact form (T27).
+ * The Contact section (docs/DESIGN.md, section 9), following the owner's design
+ * reference (O34): a centered heading, then on the left a card each for the
+ * address, the phone number and the email, with the social profiles and the
+ * résumé under them, and on the right the message form, then a closing line.
  *
- * Layout: from 768px the details sit in columns 1 to 5 of the 12-column grid
- * and the form in columns 6 to 12 (`md:grid-12` with `md:col-span-5` and
- * `md:col-span-7` children, the same pattern as the Hero, which starts the
- * grid at 768px so its fixed gaps never overflow a narrow screen at a large
- * text size). Below 768px it is one full-width column, with the form
- * 48px under the details. `wrap-anywhere` lets the email address break at a
- * very large text size instead of running past the edge of the page.
+ * The section has its own accent: `--color-accent` is red here, so links, focus
+ * rings and field borders are red in both themes. A soft blue light falls from
+ * its sides, like the sections above it.
  *
- * Spacing (proposed): 32px from the intro to the list, 24px between the
- * entries and 4px from a term to its value, and 32px from the list to the
- * résumé button. The label "Contact" and the H2
- * "Get in touch" are proposed wording, because the Section component needs
- * both.
+ * Layout: one column below 768px, the cards above the form. From 768px the
+ * cards take 5 of the 12 grid columns and the form 7, and from 1024px 4 and 8.
+ * Side by side, the three cards share the height of the form.
  *
- * Each part is shown only when it has content: the email is a `mailto:` link
- * (it opens in the same tab, like any link that starts the mail app), the
- * profiles reuse `SocialLinkList`, which opens each one in a new tab, and the
- * résumé (T28) is a secondary `Button` that opens the PDF in a new tab. Its
+ * Each part is shown only when it has content. The phone number and the email
+ * are links (`tel:` and `mailto:`), the profiles reuse `SocialLinkList`, and
+ * the résumé is a secondary `Button` that opens the PDF in a new tab. Its
  * accessible name starts with the visible text and adds that it is a PDF and
- * opens in a new tab. The form is shown only when its Formspree endpoint is
- * configured (`contactEndpoint`); until then the email link is the way to
- * write, and the build log says why.
+ * opens in a new tab. The form needs a way to deliver: the Formspree endpoint
+ * (`contactEndpoint`) or else the email address.
  */
-export function Contact({ email, location, links, resumeUrl }: ContactProps) {
-  const hasProfiles = Object.values(links).some(Boolean);
-  const intro = introText(email !== null, hasProfiles);
-
+export function Contact({
+  email,
+  phone,
+  location,
+  links,
+  resumeUrl,
+  content,
+}: ContactProps) {
   if (!contactEndpoint) {
     console.warn(
-      "NEXT_PUBLIC_FORMSPREE_ENDPOINT is not set, so the contact form is not shown.",
+      "NEXT_PUBLIC_FORMSPREE_ENDPOINT is not set, so the contact form opens the visitor's email app instead of sending.",
     );
   }
 
+  const hasForm = Boolean(contactEndpoint ?? email);
+
   return (
-    <Section
+    <section
       id="contact"
-      tone="background"
-      label="Contact"
-      title="Get in touch"
+      aria-labelledby={headingId}
+      className="electric-glow section-spacing bg-background [--color-accent:var(--color-contact)]"
     >
-      <div className="md:grid-12">
-        <div className="wrap-anywhere md:col-span-5">
-          {intro ? <p>{intro}</p> : null}
-          <dl className={intro ? "mt-8 space-y-6" : "space-y-6"}>
-            {email ? (
-              <div>
-                <dt className="font-medium">Email</dt>
-                <dd className="mt-1">
-                  <a href={`mailto:${email}`} className={emailLinkClasses}>
-                    {email}
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-            <div>
-              <dt className="font-medium">Location</dt>
-              <dd className="mt-1 text-muted">{location}</dd>
+      <Container>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="flex items-center justify-center gap-3 text-label tracking-[0.2em] text-accent uppercase">
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
+            {content.eyebrow}
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
+          </p>
+          <h2 id={headingId} className="mt-4 wrap-anywhere text-h2">
+            {content.title.lead}{" "}
+            <span className="text-accent">{content.title.highlight}</span>
+          </h2>
+          <p className="mt-3 text-balance text-muted">{content.intro}</p>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent"
+          />
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="flex flex-col md:col-span-5 lg:col-span-4">
+            <ul className="grid flex-1 auto-rows-fr gap-4">
+              <ContactCard
+                icon="pin"
+                title={content.cards.address}
+                value={location}
+              />
+              {phone ? (
+                <ContactCard
+                  icon="phone"
+                  title={content.cards.phone}
+                  value={phone}
+                  href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                />
+              ) : null}
+              {email ? (
+                <ContactCard
+                  icon="mail"
+                  title={content.cards.email}
+                  value={email}
+                  href={`mailto:${email}`}
+                />
+              ) : null}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 md:justify-start">
+              <SocialLinkList links={links} />
+              {resumeUrl ? (
+                <Button
+                  variant="secondary"
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View résumé, PDF (opens in a new tab)"
+                >
+                  View résumé
+                </Button>
+              ) : null}
             </div>
-            {hasProfiles ? (
-              <div>
-                <dt className="font-medium">Profiles</dt>
-                <dd className="mt-1">
-                  <SocialLinkList links={links} />
-                </dd>
+          </div>
+
+          {hasForm ? (
+            <div className="rounded-panel border border-electric/40 bg-surface p-4 shadow-[0_0_2.5rem] shadow-electric/15 sm:p-5 md:col-span-7 md:p-6 lg:col-span-8 lg:p-8">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-electric/30 bg-electric/10 text-electric">
+                  <ContactIcon name="send" className="size-6" />
+                </span>
+                <div className="min-w-0 flex-1 basis-40 wrap-anywhere">
+                  <h3 className="text-h3">{content.form.title}</h3>
+                  <p className="text-muted">{content.form.intro}</p>
+                </div>
               </div>
-            ) : null}
-          </dl>
-          {resumeUrl ? (
-            <div className={intro || email || hasProfiles ? "mt-8" : undefined}>
-              <Button
-                variant="secondary"
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View résumé, PDF (opens in a new tab)"
-              >
-                View résumé
-              </Button>
+              <ContactForm email={email} subjects={content.form.subjects} />
             </div>
           ) : null}
         </div>
-        {contactEndpoint ? (
-          <div className="mt-12 md:col-span-7 md:mt-0">
-            <ContactForm email={email} />
-          </div>
-        ) : null}
-      </div>
-    </Section>
+
+        <p className="mt-10 flex items-center justify-center gap-4 text-center text-muted">
+          <span
+            aria-hidden="true"
+            className="h-px w-16 bg-linear-to-r from-transparent to-electric"
+          />
+          {content.closing}
+          <span
+            aria-hidden="true"
+            className="h-px w-16 bg-linear-to-l from-transparent to-electric"
+          />
+        </p>
+      </Container>
+    </section>
   );
 }

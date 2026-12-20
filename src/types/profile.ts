@@ -27,6 +27,11 @@ export type Profile = {
   links: SocialLinks;
   email: Pending<string>;
   /**
+   * Phone number with its country code, as it is shown. The link to call it
+   * drops the spaces. `null` hides the card.
+   */
+  phone: Pending<string>;
+  /**
    * Address of the owner's current résumé or CV (a PDF): a path under `public/`
    * (starting with a slash) or a full URL. It is behind the Hero's "Download My
    * CV" button and the Contact section's "View résumé" button, and `null` hides

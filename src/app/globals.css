@@ -20,6 +20,13 @@
   /* The electric blue of the About and Skills sections: highlighted words,
      icons and the decoration around them. */
   --color-electric: light-dark(#005ce6, #009dfa);
+  /* The red of the Contact section (the owner's design reference): text,
+     icons and borders, and the solid red of its button, which carries white
+     text in both themes. */
+  --color-contact: light-dark(#c8102e, #ff5a5f);
+  --color-contact-fill: #dc2626;
+  --color-contact-fill-hover: #b91c1c;
+  --color-contact-fill-busy: #991b1b;
 
   --color-line: light-dark(#e2e8f0, #1e293b);
   --color-field: light-dark(#64748b, #7c8aa0);

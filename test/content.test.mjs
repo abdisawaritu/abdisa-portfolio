@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { certifications } from "../src/data/certifications.ts";
+import { contact } from "../src/data/contact.ts";
 import { features, featuresCta } from "../src/data/features.ts";
 import { hero } from "../src/data/hero.ts";
 import { navigation } from "../src/data/navigation.ts";
@@ -117,4 +118,12 @@ test("every image has alt text and is a file of that size or an https address", 
       assert.ok(isHttps(src), src);
     }
   }
+});
+
+test("the phone number has a country code, and the subjects are distinct", () => {
+  // The link to call it keeps only the "+" and the digits.
+  assert.match(profile.phone ?? "+251900000000", /^\+251( ?\d){9}$/);
+  const { subjects } = contact.form;
+  assert.ok(subjects.length >= 2);
+  assert.equal(new Set(subjects).size, subjects.length);
 });

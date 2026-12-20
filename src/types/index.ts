@@ -1,5 +1,6 @@
 export type { AboutContent, Stat, StatIcon } from "./about";
 export type { DateRange, ImageAsset, PartialDate, Pending } from "./common";
+export type { ContactContent } from "./contact";
 export type { Credential, CredentialKind } from "./certifications";
 export type { Education, EducationStatus } from "./education";
 export type { Feature, FeatureIconName } from "./features";

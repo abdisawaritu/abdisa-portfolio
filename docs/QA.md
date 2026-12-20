@@ -198,3 +198,24 @@ The footer with the brand, the quick links, the social links and "Back to top", 
 The contrast check first photographed large-text footers as one very tall picture, part of which was never painted. It now measures one screen at a time, and the Feature section's earlier contrast result was measured again this way and holds.
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Contact section redesign (2026-12-19)
+
+The heading, the three cards and the form with first and last name, email, subject and message, checked the same way (Linux, Node.js 24, headless Chromium, `next start`). Two builds: one without a sending address, which is the real state, and one with a stand-in address answered by the test, so nothing left the computer.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
+| Content, both themes | The heading, three cards with the values (phone and email as links), the profiles and the résumé, five labelled and required fields, the four subject choices and the closing line. No console errors |
+| Validation | Five messages on an empty form, focus on the first wrong field, a half email address refused, each message gone once its field is right. Nothing opens or is sent while there is an error |
+| Without a sending address | The browser is asked to open an email with the right recipient, subject and text. The form claims nothing was sent and keeps the text. Without JavaScript the form writes an email too |
+| With a sending address | One POST with `firstName`, `lastName`, `email`, `subject` and `message`, however often the button is pressed. Loading, success, and failure for an error answer, no network and no answer after 15 seconds. A filled spam trap sends nothing |
+| Keyboard, both themes | Tab follows the page, every ring is red, a focused field has a red border |
+| Hover | A card rises, glows and fills its badge, and the whole phone card is the link. With reduced motion nothing rises |
+| Layout at 12 widths from 320 to 1920px, and 6 combinations with 150% or 200% text | Stacked or side by side as designed, equal field heights, the cards as high as the form, no overflow and no word broken across lines |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px, with enlarged text, under the pointer and with the error messages shown | Text at least 4.83:1 (the white text on the red button), icons at least 4.66:1 |
+| Navigation, the Feature section and the footer | The earlier checks all pass again |
+| Hero, About, Skills, Projects, Feature and Education against the previous commit, both themes, 1280, 768 and 375px | 36 of 36 pictures pixel-identical; only the Contact pictures changed |
+| axe (WCAG 2.2 AA and best practices), both themes, also with the error messages | No violations |
+
+Not checked: a real Formspree delivery, a real email app, a real phone, Safari, Firefox and a screen reader.

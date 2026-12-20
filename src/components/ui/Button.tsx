@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant = "primary" | "secondary" | "contact";
 
 type ButtonAsLink = ComponentPropsWithoutRef<"a"> & {
   variant?: ButtonVariant;
@@ -42,10 +42,14 @@ const variantClasses: Record<ButtonVariant, string> = {
   // `line` border.
   secondary:
     "border-field text-foreground not-inactive:hover:border-accent not-inactive:hover:text-accent not-inactive:active:border-accent-pressed not-inactive:active:text-accent-pressed inactive:border-line inactive:text-field",
+  // The Contact section's red button: white text on red in both themes, and a
+  // darker red while it is busy.
+  contact:
+    "border-transparent bg-contact-fill text-white not-inactive:hover:bg-contact-fill-hover not-inactive:active:bg-contact-fill-busy inactive:bg-contact-fill-busy",
 };
 
 /**
- * A primary or secondary button. It renders a link (`<a>`) when `href` is
+ * A primary, secondary or contact button. It renders a link (`<a>`) when `href` is
  * given and a `<button>` otherwise. A `<button>` defaults to `type="button"`
  * so it never submits a form by accident.
  */

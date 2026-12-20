@@ -1,4 +1,4 @@
-import { useId, type ComponentPropsWithoutRef } from "react";
+import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import {
   FieldError,
   FieldLabel,
@@ -14,6 +14,8 @@ type TextFieldProps = Omit<
 > & {
   /** The visible label. It is required because a placeholder never replaces it. */
   label: string;
+  /** A small decorative icon before the label. */
+  icon?: ReactNode;
   /** Only text-like input types. The default is `"text"`. */
   type?: TextFieldType;
   /** An error message. When set, the field is marked invalid and shows it. */
@@ -30,6 +32,7 @@ type TextFieldProps = Omit<
  */
 export function TextField({
   label,
+  icon,
   type = "text",
   error,
   className,
@@ -45,7 +48,7 @@ export function TextField({
 
   return (
     <div className={className}>
-      <FieldLabel htmlFor={id} required={required}>
+      <FieldLabel htmlFor={id} required={required} icon={icon}>
         {label}
       </FieldLabel>
       <input
@@ -55,7 +58,7 @@ export function TextField({
         required={required}
         aria-invalid={error ? true : invalidProp}
         aria-describedby={joinIds(error ? errorId : undefined, describedByProp)}
-        className={fieldControlClasses(Boolean(error))}
+        className={`${fieldControlClasses(Boolean(error))} read-only:bg-surface`}
       />
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </div>

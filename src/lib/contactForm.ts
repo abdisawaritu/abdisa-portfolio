@@ -6,8 +6,11 @@
  */
 
 export type ContactFormValues = {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
+  /** One of the choices in `src/data/contact.ts`. */
+  subject: string;
   message: string;
 };
 
@@ -23,16 +26,18 @@ export type ContactFormErrors = Partial<Record<ContactFormField, string>>;
  * but it is kept out of the code and out of Git: it lives in the ignored
  * `.env.local` file and in the Vercel project settings. Next.js writes the
  * value into the server and browser code at build time, so it must be set
- * before `next build`. `null` means it is not set, and then the Contact section
- * leaves the form out, because a form that cannot send only loses messages.
+ * before `next build`. `null` means it is not set, and then the form opens the
+ * visitor's email app with the message filled in (`contactMailto`).
  */
 export const contactEndpoint =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || null;
 
 /** The order of the fields on the page, used to find the first one to fix. */
 export const contactFormFields: readonly ContactFormField[] = [
-  "name",
+  "firstName",
+  "lastName",
   "email",
+  "subject",
   "message",
 ];
 
@@ -41,8 +46,10 @@ export const contactFormFields: readonly ContactFormField[] = [
  * use. 254 is the longest valid email address.
  */
 const maxLength: Record<ContactFormField, number> = {
-  name: 100,
+  firstName: 50,
+  lastName: 50,
   email: 254,
+  subject: 100,
   message: 5000,
 };
 
@@ -61,16 +68,28 @@ export function validateContactField(
   const value = rawValue.trim();
 
   switch (field) {
-    case "name":
-      if (value === "") return "Enter your name.";
-      if (value.length > maxLength.name) {
-        return "Use 100 characters or fewer for your name.";
+    case "firstName":
+      if (value === "") return "Enter your first name.";
+      if (value.length > maxLength.firstName) {
+        return "Use 50 characters or fewer for your first name.";
+      }
+      return undefined;
+    case "lastName":
+      if (value === "") return "Enter your last name.";
+      if (value.length > maxLength.lastName) {
+        return "Use 50 characters or fewer for your last name.";
       }
       return undefined;
     case "email":
       if (value === "") return "Enter your email address.";
       if (value.length > maxLength.email || !emailPattern.test(value)) {
         return "Enter a valid email address, such as name@example.com.";
+      }
+      return undefined;
+    case "subject":
+      // A list of choices, so the only mistake is not choosing one.
+      if (value === "" || value.length > maxLength.subject) {
+        return "Choose a subject.";
       }
       return undefined;
     case "message":
@@ -96,4 +115,17 @@ export function validateContactForm(
   }
 
   return errors;
+}
+
+/**
+ * A `mailto:` link that opens the visitor's email app with the message filled
+ * in, for when no endpoint is set. Line breaks are CRLF, as `mailto:` requires
+ * (RFC 6068). The visitor's name and address close the message.
+ */
+export function contactMailto(to: string, values: ContactFormValues): string {
+  const name = `${values.firstName.trim()} ${values.lastName.trim()}`;
+  const subject = `${values.subject.trim()} from ${name}`;
+  const body = `${values.message.trim()}\n\n${name}\n${values.email.trim()}`;
+
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
 }
