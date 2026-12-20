@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import { PeriodText } from "@/components/ui/PeriodText";
 import type { Credential, CredentialKind } from "@/types";
 import { ResumeIcon } from "./ResumeIcons";
@@ -10,23 +11,66 @@ const kindLabels: Record<CredentialKind, string> = {
 };
 
 /**
- * One certification or training program: an icon, the program as an H4, the
- * institution and the dates, then the kind and, once confirmed, the status.
- * These badges stay at the bottom, so they line up in cards side by side. The
- * "View Credential" button appears only for an entry with a `verificationUrl`,
- * so no address is ever made up.
+ * One certification or training program: the credential button at the top left,
+ * then the program as an H4, the institution, the dates, a description, and the
+ * kind and status, which stay at the bottom so they line up in cards side by
+ * side. With a `verificationUrl` the button is the "View Credential" link;
+ * without one, a certificate has a disabled placeholder, so no address is ever
+ * made up. The icon is left out where the card is too narrow for it.
  */
 export function CredentialCard({ credential }: { credential: Credential }) {
-  const { title, issuer, kind, period, status, verificationUrl } = credential;
+  const {
+    title,
+    issuer,
+    kind,
+    period,
+    status,
+    description,
+    verificationUrl,
+  } = credential;
   const name = title ?? issuer;
 
   return (
     <li className="group">
       <ResumeCard>
         <div className="flex h-full flex-col items-start">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent-soft text-accent">
-            <ResumeIcon name="award" className="size-5" />
-          </span>
+          <div className="@container/top w-full">
+            <div className="flex items-center justify-between gap-3">
+              {verificationUrl ? (
+                <Button
+                  variant="contact"
+                  href={verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gap-2 @max-[15rem]/top:px-2"
+                >
+                  View Credential
+                  <span className="sr-only">
+                    {" "}
+                    for {name}, {issuer} (opens in a new tab)
+                  </span>
+                  <ResumeIcon name="external" className="size-4 shrink-0" />
+                </Button>
+              ) : kind === "certificate" ? (
+                <Button
+                  variant="secondary"
+                  disabled
+                  className="@max-[15rem]/top:px-2"
+                >
+                  Credential coming soon
+                  <span className="sr-only">
+                    {" "}
+                    for {name}, {issuer}
+                  </span>
+                </Button>
+              ) : (
+                <span />
+              )}
+              <span className="hidden size-10 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent-soft text-accent @min-[18rem]/top:flex">
+                <ResumeIcon name="award" className="size-5" />
+              </span>
+            </div>
+          </div>
           <h4 className="mt-3 text-lg leading-snug font-semibold">{name}</h4>
           {title ? (
             <p className="mt-1 font-medium text-accent">{issuer}</p>
@@ -36,25 +80,13 @@ export function CredentialCard({ credential }: { credential: Credential }) {
               <PeriodText period={period} />
             </p>
           ) : null}
+          <p className="mt-2 text-muted">
+            {description ?? "Description coming soon."}
+          </p>
           <div className="mt-auto flex flex-wrap gap-2 pt-3">
             <Badge>{kindLabels[kind]}</Badge>
             {status ? <StatusBadge status={status} /> : null}
           </div>
-          {verificationUrl ? (
-            <a
-              href={verificationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-button bg-contact-fill px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-contact-fill-hover motion-reduce:transition-none"
-            >
-              View Credential
-              <span className="sr-only">
-                {" "}
-                for {name}, {issuer} (opens in a new tab)
-              </span>
-              <ResumeIcon name="external" className="size-4 shrink-0" />
-            </a>
-          ) : null}
         </div>
       </ResumeCard>
     </li>

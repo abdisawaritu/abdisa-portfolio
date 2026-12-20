@@ -7,9 +7,9 @@ export const resumeIntro =
 /*
  * Newest first. Addis Ababa University is the owner's confirmed entry: the
  * qualification, the dates (the end is the expected graduation) and the
- * coursework were approved by the owner. The CPU college's name, degree, dates
- * and status are the owner's wording of 2026-12-20; the résumé says B.A., and
- * the owner asked not to use it. The high school details come from the previous
+ * coursework were approved by the owner. The CPU college's degree, dates and
+ * status are the owner's wording of 2026-12-20; the résumé says B.A., and the
+ * owner asked not to use it. The owner confirmed the college's official name. The high school details come from the previous
  * website, and the owner approved showing them.
  */
 export const education: Education[] = [
@@ -32,7 +32,7 @@ export const education: Education[] = [
     ],
   },
   {
-    institution: "CPU Business and Technology College",
+    institution: "CPU Business and Information Technology College",
     qualification: "Bachelor of Science in Computer Science",
     // The end is the expected graduation, as for Addis Ababa University.
     period: { start: "2024", end: "2028" },

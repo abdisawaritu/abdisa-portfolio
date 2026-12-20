@@ -4,10 +4,11 @@ import { ResumeIcon } from "./ResumeIcons";
 import { Badge, MetaItem, ResumeCard, StatusBadge } from "./ResumeParts";
 
 /**
- * One job: the dates, the status (from the end date) and the employment type,
+ * One role: the dates, the status (from the end date) and the employment type,
  * the role as an H4, the organization, the place and work mode, and the first
  * highlight as a short description. The other highlights are one press away, in
- * a native `<details>`, so the card stays compact and needs no script.
+ * a native `<details>`, so the card stays compact and needs no script. Unknown
+ * dates show "Dates coming soon" and no status.
  */
 export function ExperienceCard({ job }: { job: Experience }) {
   const {
@@ -26,13 +27,15 @@ export function ExperienceCard({ job }: { job: Experience }) {
       <ResumeCard>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-label text-muted">
-            <PeriodText period={period} />
+            {period ? <PeriodText period={period} /> : "Dates coming soon"}
           </p>
           <div className="flex flex-wrap gap-2">
-            <StatusBadge
-              status={period.end === "present" ? "in-progress" : "completed"}
-            />
-            <Badge>{employmentType}</Badge>
+            {period ? (
+              <StatusBadge
+                status={period.end === "present" ? "in-progress" : "completed"}
+              />
+            ) : null}
+            {employmentType ? <Badge>{employmentType}</Badge> : null}
           </div>
         </div>
         <h4 className="mt-3 text-lg font-semibold">{title ?? organization}</h4>

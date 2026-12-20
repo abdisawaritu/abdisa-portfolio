@@ -13,11 +13,14 @@ export type Credential = {
   issuer: string;
   kind: CredentialKind;
   period: Pending<DateRange>;
+  /** What the program covered. `null` shows "Description coming soon.". */
+  description: Pending<string>;
   /** Leave out until the owner confirms it: no status is then shown. */
   status?: EducationStatus;
   /**
-   * The address of the certificate or its verification page. The "View
-   * Credential" button appears only when this is set. Never guess one.
+   * The address of the certificate or its verification page. With it the card
+   * has a "View Credential" link; without it, a certificate has a disabled
+   * "Credential coming soon" button. Never guess one.
    */
   verificationUrl?: string;
 };

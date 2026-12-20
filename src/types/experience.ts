@@ -8,8 +8,9 @@ export type WorkMode = "Hybrid" | "On-site" | "Remote";
 export type Experience = {
   title: Pending<string>;
   organization: string;
-  employmentType: EmploymentType;
-  period: DateRange;
+  /** Left out for a role that was not an employment, such as a university project. */
+  employmentType?: EmploymentType;
+  period: Pending<DateRange>;
   location: Pending<string>;
   workMode: Pending<WorkMode>;
   /** What the owner did, one string per item. */

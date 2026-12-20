@@ -31,7 +31,7 @@ const headingId = "education-heading";
  * Layout: from 1024px two columns, the schools beside the training and the
  * languages beside the experience, each card as tall as its content. Below that
  * one column, in that order, where the training and language cards sit three in
- * a row if there is room.
+ * a row if there is room (the training cards need more, for their button).
  *
  * It has its own colors, in both themes: charcoal or off-white, with a red
  * `accent`. A part with no content is left out.
@@ -85,7 +85,7 @@ export function Education({
               // A soft hyphen, so the long word can break with a hyphen.
               title={"Certifica\u00ADtions & Professional Training"}
             >
-              <ul className="mt-5 grid grid-cols-1 gap-4 @min-[42rem]:grid-cols-3">
+              <ul className="mt-5 grid grid-cols-1 gap-4 @min-[52rem]:grid-cols-3">
                 {credentials.map((credential) => (
                   <CredentialCard
                     key={`${credential.issuer}-${credential.title}`}

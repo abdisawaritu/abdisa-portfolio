@@ -245,8 +245,8 @@ Academic background, certifications and training, languages (moved from About) a
 | Check | Result |
 |---|---|
 | `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
-| Content | Three schools, three programs, three languages and two jobs as written; no languages left in About; no "B.A.", ALX or confidential Weder Strategies detail in the page |
-| Credential button | None shown, as no address is set. With one temporary address (removed afterwards): one button, on that card only, 44px tall, opening in a new tab with `noopener noreferrer` |
+| Content | Three schools, three programs, three languages and three roles as written; no languages left in About; no "B.A.", ALX or confidential Weder Strategies detail in the page |
+| Credential buttons | As no address is set: three disabled placeholders, 44px or taller, at the top left of their cards. With one temporary address (removed afterwards): one "View Credential" link on that card only, opening in a new tab with `noopener noreferrer`, and two placeholders |
 | "More about this role" | Opens and closes with Enter and Space, shows the three other highlights, has a focus ring and a 44px target |
 | Layout | Two columns from 1024px and one below it, with no horizontal overflow from 320 to 1920px in both themes, also with text at 200% |
 | Navigation | The navbar and footer links reach the section and it is marked; there is no Experience link or section |
