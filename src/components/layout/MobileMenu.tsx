@@ -21,7 +21,7 @@ type MobileMenuProps = {
  * from the global `:focus-visible` rule.
  */
 const buttonClasses =
-  "-mr-[12px] inline-flex min-h-11 items-center gap-[8px] px-[12px] font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+  "-mr-[12px] -scroll-mt-20 inline-flex min-h-11 items-center gap-[8px] px-[12px] font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
 
 /*
  * The open panel is a full-width drop-down just below the 64px bar. It sits on

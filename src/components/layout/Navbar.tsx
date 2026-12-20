@@ -22,9 +22,14 @@ const headerClasses =
  * The brand: the logo mark and the owner's name in the body size, weight 600,
  * `foreground`, as one link. The minimum sizes give a 44px touch target, also
  * when only the mark is shown.
+ *
+ * Every control in the bar has `-scroll-mt-20`. The bar is always on screen,
+ * but the browser counts it as inside the space kept free for it (see
+ * `scroll-padding-top` in globals.css), so without this a Tab into the bar
+ * scrolls the page up.
  */
 const brandClasses =
-  "inline-flex min-h-11 min-w-[44px] items-center gap-[8px] font-semibold text-foreground";
+  "-scroll-mt-20 inline-flex min-h-11 min-w-[44px] items-center gap-[8px] font-semibold text-foreground";
 
 /*
  * The logo mark from the owner's brand sheet, in two files: navy and blue for

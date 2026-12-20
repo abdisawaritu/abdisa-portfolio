@@ -12,7 +12,7 @@ import { useActiveSection } from "./useActiveSection";
  * `:focus-visible` rule.
  */
 const linkClasses =
-  "inline-flex min-h-11 items-center px-2 font-medium text-foreground decoration-2 underline-offset-8 transition-colors duration-150 hover:text-accent motion-reduce:transition-none aria-[current=location]:text-accent aria-[current=location]:underline lg:px-3";
+  "-scroll-mt-20 inline-flex min-h-11 items-center px-2 font-medium text-foreground decoration-2 underline-offset-8 transition-colors duration-150 hover:text-accent motion-reduce:transition-none aria-[current=location]:text-accent aria-[current=location]:underline lg:px-3";
 
 /** The section links of the navbar, with the one in view marked. */
 export function NavLinks({ links }: { links: NavLink[] }) {

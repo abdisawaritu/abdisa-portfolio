@@ -173,3 +173,5 @@ Not checked: a real phone, Safari, Firefox and a screen reader.
 | axe (WCAG 2.2 AA and best practices), both themes: home, open menu, hovered button and not-found page | No violations |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+Afterwards a fault of the earlier header was fixed: each Tab into the bar scrolled a scrolled page up by about 400px, with or without JavaScript. The page now stays where it is, at 1280 and 375px, and the navigation checks pass again.

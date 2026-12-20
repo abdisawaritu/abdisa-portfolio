@@ -12,7 +12,7 @@ import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
  * preference.
  */
 const buttonClasses =
-  "inline-flex size-[44px] shrink-0 items-center justify-center rounded-button text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none nav-fits:-mr-[12px] noscript:hidden";
+  "-scroll-mt-20 inline-flex size-[44px] shrink-0 items-center justify-center rounded-button text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none nav-fits:-mr-[12px] noscript:hidden";
 
 const iconProps = {
   "aria-hidden": true,
