@@ -234,6 +234,6 @@ The owner's Formspree form, set in the Git-ignored `.env.local`, and the form wi
 | Spam trap | A filled hidden field sends nothing |
 | Without the variable | A failure message with the email address; no email app and no request |
 | Layout, keyboard, hover, contrast, axe, navigation, Feature, footer, other sections | The earlier checks all pass; 36 of 36 pictures of the other sections are pixel-identical |
-| **One real message** through the form to Formspree | Sent 07:38 UTC, one request, answered `200` with `"ok":true`. **Arrival in the inbox not checked**: only the owner can see it |
+| **One real message** through the form to Formspree | Sent 07:38 UTC, one request, answered `200` with `"ok":true`. The owner confirmed that it arrived in the inbox |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
