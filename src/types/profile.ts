@@ -7,7 +7,7 @@ export type Language = {
   level: string;
 };
 
-/** Profile links shown in the Hero, the Contact section and the footer. */
+/** Profile links shown in the Hero and the footer. */
 export type SocialLinks = {
   github: Pending<string>;
   linkedin: Pending<string>;
@@ -34,8 +34,8 @@ export type Profile = {
   /**
    * Address of the owner's current résumé or CV (a PDF): a path under `public/`
    * (starting with a slash) or a full URL. It is behind the Hero's "Download My
-   * CV" button and the Contact section's "View résumé" button, and `null` hides
-   * both. A browser saves a download under the Hero's file name only for a file
+   * CV" button, and `null` hides
+   * it. A browser saves a download under the Hero's file name only for a file
    * on this site, so prefer `public/`.
    */
   resumeUrl: Pending<string>;

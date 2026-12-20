@@ -206,7 +206,7 @@ The heading, the three cards and the form with first and last name, email, subje
 | Check | Result |
 |---|---|
 | `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
-| Content, both themes | The heading, three cards with the values (phone and email as links), the profiles and the résumé, five labelled and required fields, the four subject choices and the closing line. No console errors |
+| Content, both themes | The heading, three cards with the values (phone and email as links), no social links or résumé button (the owner had them taken off this section; the Hero and footer keep theirs), five labelled and required fields, the four subject choices and the closing line. No console errors |
 | Validation | Five messages on an empty form, focus on the first wrong field, a half email address refused, each message gone once its field is right. Nothing opens or is sent while there is an error |
 | Without a sending address | The browser is asked to open an email with the right recipient, subject and text. The form claims nothing was sent and keeps the text. Without JavaScript the form writes an email too |
 | With a sending address | One POST with `firstName`, `lastName`, `email`, `subject` and `message`, however often the button is pressed. Loading, success, and failure for an error answer, no network and no answer after 15 seconds. A filled spam trap sends nothing |

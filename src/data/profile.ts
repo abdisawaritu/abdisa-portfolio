@@ -31,7 +31,7 @@ export const profile: Profile = {
   // Public phone number, from the owner's design reference for the Contact
   // section (2026-12-19) and their previous portfolio.
   phone: "+251 926 582 411",
-  // The owner's CV, behind the Hero's "Download My CV" button and the Contact
-  // section's "View résumé" button. To update it, replace the file.
+  // The owner's CV, behind the Hero's "Download My CV" button. To update it,
+  // replace the file.
   resumeUrl: "/documents/abdisa-waritu-cv.pdf",
 };

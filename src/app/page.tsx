@@ -34,8 +34,8 @@ export const metadata: Metadata = getSiteUrl()
  * The page shell (docs/DESIGN.md, section 9). `<main id="main">` is the target
  * of the skip link and holds the sections in page order. The backgrounds
  * alternate between `background` and `surface`. Every section is built: the
- * Contact section shows the contact details, the message form and the résumé
- * button. The Hero's CV download button uses the same résumé address. The navbar and footer belong to the root layout,
+ * Contact section shows the contact details and the message form. The Hero has
+ * the CV download button and the social profiles. The navbar and footer belong to the root layout,
  * outside `<main>`.
  */
 export default function Home() {
@@ -70,8 +70,6 @@ export default function Home() {
         email={profile.email}
         phone={profile.phone}
         location={profile.location}
-        links={profile.links}
-        resumeUrl={profile.resumeUrl}
       />
       {/* Structured data for search engines. `<` is escaped so no value can
           close the script tag. */}

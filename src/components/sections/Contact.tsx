@@ -1,16 +1,11 @@
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { Button } from "@/components/ui/Button";
 import { ContactCard } from "@/components/ui/ContactCard";
 import { ContactIcon } from "@/components/ui/ContactIcons";
-import { SocialLinkList } from "@/components/ui/SocialLinkList";
 import { contactEndpoint } from "@/lib/contactForm";
 import type { ContactContent, Profile } from "@/types";
 
-type ContactProps = Pick<
-  Profile,
-  "email" | "phone" | "location" | "links" | "resumeUrl"
-> & {
+type ContactProps = Pick<Profile, "email" | "phone" | "location"> & {
   content: ContactContent;
 };
 
@@ -20,8 +15,9 @@ const headingId = "contact-heading";
 /**
  * The Contact section (docs/DESIGN.md, section 9), following the owner's design
  * reference (O34): a centered heading, then on the left a card each for the
- * address, the phone number and the email, with the social profiles and the
- * résumé under them, and on the right the message form, then a closing line.
+ * address, the phone number and the email, and on the right the message form,
+ * then a closing line. The owner had the social profiles and the résumé button
+ * taken off this section; the Hero keeps both.
  *
  * The section has its own accent: `--color-accent` is red here, so links, focus
  * rings and field borders are red in both themes. A soft blue light falls from
@@ -32,18 +28,13 @@ const headingId = "contact-heading";
  * Side by side, the three cards share the height of the form.
  *
  * Each part is shown only when it has content. The phone number and the email
- * are links (`tel:` and `mailto:`), the profiles reuse `SocialLinkList`, and
- * the résumé is a secondary `Button` that opens the PDF in a new tab. Its
- * accessible name starts with the visible text and adds that it is a PDF and
- * opens in a new tab. The form needs a way to deliver: the Formspree endpoint
- * (`contactEndpoint`) or else the email address.
+ * are links (`tel:` and `mailto:`). The form needs a way to deliver: the
+ * Formspree endpoint (`contactEndpoint`) or else the email address.
  */
 export function Contact({
   email,
   phone,
   location,
-  links,
-  resumeUrl,
   content,
 }: ContactProps) {
   if (!contactEndpoint) {
@@ -103,20 +94,6 @@ export function Contact({
                 />
               ) : null}
             </ul>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 md:justify-start">
-              <SocialLinkList links={links} />
-              {resumeUrl ? (
-                <Button
-                  variant="secondary"
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View résumé, PDF (opens in a new tab)"
-                >
-                  View résumé
-                </Button>
-              ) : null}
-            </div>
           </div>
 
           {hasForm ? (

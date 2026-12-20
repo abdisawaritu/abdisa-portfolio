@@ -69,7 +69,7 @@ The form checks the first and last name, the email, the subject and the message 
 
 ## Editing the content
 
-All the text on the site lives in `src/data`, and the sections only display it. The CV behind "Download My CV" (Hero) and "View résumé" (Contact) is `public/documents/abdisa-waritu-cv.pdf`, linked by `resumeUrl` in `profile.ts`. To update it, replace that file. The Hero button saves it as the `cvDownload.fileName` in `hero.ts`.
+All the text on the site lives in `src/data`, and the sections only display it. The CV behind "Download My CV" (Hero) is `public/documents/abdisa-waritu-cv.pdf`, linked by `resumeUrl` in `profile.ts`. To update it, replace that file. The Hero button saves it as the `cvDownload.fileName` in `hero.ts`.
 
 | File | Content |
 | --- | --- |
