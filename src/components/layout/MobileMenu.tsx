@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import type { NavLink } from "@/types";
 import { Container } from "./Container";
-
-type MobileMenuLink = {
-  label: string;
-  href: string;
-};
+import { useActiveSection } from "./useActiveSection";
 
 type MobileMenuProps = {
-  links: MobileMenuLink[];
+  links: NavLink[];
 };
 
 /*
@@ -38,9 +35,12 @@ const buttonClasses =
 const panelClasses =
   "absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] scroll-py-2 overflow-y-auto border-y border-line bg-background";
 
-/* A link in the panel: the navbar link style on its own 44px row. */
+/*
+ * A link in the panel: the navbar link style on its own 44px row, `accent` and
+ * underlined for the section in view.
+ */
 const linkClasses =
-  "flex min-h-11 items-center font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none";
+  "flex min-h-11 items-center font-medium text-foreground decoration-2 underline-offset-8 transition-colors duration-150 hover:text-accent motion-reduce:transition-none aria-[current=location]:text-accent aria-[current=location]:underline";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -82,12 +82,15 @@ function MenuIcon({ open }: { open: boolean }) {
  *   with Tab after the last link), closes the menu, so it never covers the part
  *   of the page the visitor is using. Focus stays where it went.
  *
+ * The link of the section in view is marked, as in the navbar.
+ *
  * It renders nothing visible when the navbar shows the links inline. No
  * third-party library is used.
  */
 export function MobileMenu({ links }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const active = useActiveSection(links.map((link) => link.sectionId));
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // While the menu is open: Escape closes it from anywhere on the page and puts
@@ -158,7 +161,13 @@ export function MobileMenu({ links }: MobileMenuProps) {
           <ul className="py-2">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className={linkClasses}>
+                <a
+                  href={link.href}
+                  aria-current={
+                    active === link.sectionId ? "location" : undefined
+                  }
+                  className={linkClasses}
+                >
                   {link.label}
                 </a>
               </li>

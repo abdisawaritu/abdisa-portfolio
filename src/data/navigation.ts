@@ -10,7 +10,7 @@ export const navigation: NavItem[] = [
   { label: "About", sectionId: "about" },
   { label: "Skills", sectionId: "skills" },
   { label: "Projects", sectionId: "projects" },
-  { label: "Experience", sectionId: "experience" },
+  { label: "Feature", sectionId: "feature" },
   { label: "Education", sectionId: "education" },
   { label: "Contact", sectionId: "contact" },
 ];

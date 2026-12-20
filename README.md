@@ -1,6 +1,6 @@
 # Abdisa Waritu: developer portfolio
 
-A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Experience, Education and Contact section, a navbar with the logo and a light or dark theme button, a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
+A one-page personal portfolio for Abdisa Waritu, a Full-Stack AI Developer based in Addis Ababa, Ethiopia. It has a Hero, About, Skills, Projects, Feature, Education and Contact section, a navbar with the logo and a light or dark theme button, a footer, and a contact form that sends messages through [Formspree](https://formspree.io) once its endpoint is set.
 
 The design, the content rules and the status of every decision are in [`docs/DESIGN.md`](docs/DESIGN.md), and the records of the checks in [`docs/QA.md`](docs/QA.md). It is the specification for this project, so read it before changing the design.
 
@@ -78,7 +78,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order, and the line below the heading |
-| `experience.ts` | Experience entries |
+| `features.ts` | The six cards of the Feature section, the line below its heading and the invitation below the cards |
 | `education.ts`, `certifications.ts` | Education entries, certifications and training |
 | `navigation.ts` | The section links shared by the navbar and the footer |
 
@@ -105,14 +105,15 @@ docs/DESIGN.md              the design specification and the list of open decisi
 docs/QA.md                  the records of the checks
 src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, sitemap.ts, globals.css
                             (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
-src/components/layout/      Container, Section, Navbar, MobileMenu, ThemeToggle, Footer, SkipLink
-src/components/sections/    Hero, About, Skills, Projects, Experience, Education, Contact, ContactForm
+src/components/layout/      Container, Section, Navbar, NavLinks, MobileMenu, ThemeToggle, Footer, SkipLink
+src/components/sections/    Hero, About, Skills, Projects, Features, Education, Contact, ContactForm
 src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
-                            ElectricParts, TimelineEntry, PeriodText, TextField, TextArea, FieldParts,
+                            ElectricParts, FeatureCard, FeatureIcons, TimelineEntry, PeriodText, TextField, TextArea, FieldParts,
                             TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),
-                            theme.ts (the saved theme), typing.ts (the typed roles)
+                            theme.ts (the saved theme), typing.ts (the typed roles),
+                            activeSection.ts (the marked navbar link)
 src/types/                  shared TypeScript types
 public/                     images (profile photo, logo, project screenshots, skill icons) and the CV (documents/)
 test/                       node:test checks

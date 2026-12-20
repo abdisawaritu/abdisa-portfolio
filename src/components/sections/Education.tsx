@@ -81,9 +81,9 @@ function entryDetails(entry: EducationEntry): string[] {
  * component needs both.
  *
  * Education entries are `TimelineEntry` rows in an ordered list, in the order
- * of the data (the newest first), with the same spacing as the Experience
- * section (O12): a 1px `line` rule with 32px above and below it, and no rule
- * above the first entry. Each entry shows the qualification (an H3, under the
+ * of the data (the newest first), with a 1px `line` rule with 32px above and
+ * below it, and no rule above the first entry (O12). Each entry shows the
+ * qualification (an H3, under the
  * section's H2), the institution, one `muted` line (the status, the expected
  * graduation of a program in progress, and the location) and the relevant
  * coursework as tags. A part with no content is left out, and an entry with

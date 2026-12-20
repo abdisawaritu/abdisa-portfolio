@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
-import { Experience } from "@/components/sections/Experience";
+import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { about } from "@/data/about";
 import { certifications } from "@/data/certifications";
 import { education } from "@/data/education";
-import { experience } from "@/data/experience";
+import { features, featuresCta, featuresIntro } from "@/data/features";
 import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
 import { projects, projectsIntro } from "@/data/projects";
@@ -63,7 +63,7 @@ export default function Home() {
       />
       <Skills groups={skills} learning={alwaysLearning} />
       <Projects intro={projectsIntro} projects={projects} />
-      <Experience entries={experience} />
+      <Features intro={featuresIntro} features={features} cta={featuresCta} />
       <Education education={education} credentials={certifications} />
       <Contact
         email={profile.email}

@@ -9,8 +9,8 @@ type TimelineEntryProps = {
 };
 
 /**
- * One dated entry (docs/DESIGN.md, section 9), used by the Experience and
- * Education sections: a period label and the details next to it.
+ * One dated entry (docs/DESIGN.md, section 9), used by the Education section:
+ * a period label and the details next to it.
  *
  * Layout: from 768px a `md:grid-12` wrapper puts the label in columns 1 to 3
  * and the details in columns 4 to 12, and `md:items-baseline` lines the

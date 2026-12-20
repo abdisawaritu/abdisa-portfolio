@@ -206,6 +206,60 @@
     );
 }
 
+/* The angle of the light that runs around a feature card. It is registered as
+   an angle, so it can be animated. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* A blue light that runs around the border of a card while the pointer is over
+   the card's `group`. The card must be positioned. Visitors who prefer reduced
+   motion do not get it: the brighter border of the card stays. */
+@utility border-beam {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0 55%,
+      var(--color-electric) 80%,
+      transparent
+    );
+    /* Only the 2px ring of the padding is drawn. */
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+
+  @variant group-hover {
+    &::after {
+      opacity: 1;
+      animation: beam 3s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+}
+
 /* 12-column grid with a 24px gap. Children choose their width with
    col-span-*. Without a span a child fills one column. */
 @utility grid-12 {

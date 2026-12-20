@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { certifications } from "../src/data/certifications.ts";
+import { features, featuresCta } from "../src/data/features.ts";
 import { hero } from "../src/data/hero.ts";
+import { navigation } from "../src/data/navigation.ts";
 import { profile } from "../src/data/profile.ts";
 import { projects } from "../src/data/projects.ts";
 import { skills } from "../src/data/skills.ts";
@@ -42,6 +44,37 @@ test("every project has a short description and no link is left as http", () => 
       assert.ok(isHttps(url), `${slug}: ${url}`);
     }
   }
+});
+
+test("six features, each with its own title and a sentence", () => {
+  assert.equal(features.length, 6);
+  assert.equal(new Set(features.map((feature) => feature.title)).size, 6);
+  for (const { title, description } of features) {
+    assert.match(description, /\.$/, `${title}: the description is unfinished`);
+  }
+  assert.ok(featuresCta.text && featuresCta.label);
+});
+
+test("only the AI feature is highlighted", () => {
+  assert.deepEqual(
+    features.filter((feature) => feature.isPrimary).map(({ title }) => title),
+    ["AI-Powered Full Stack Applications"],
+  );
+});
+
+test("the navigation links are in page order, with Feature", () => {
+  assert.deepEqual(
+    navigation.map(({ label, sectionId }) => `${label}:${sectionId}`),
+    [
+      "Home:hero",
+      "About:about",
+      "Skills:skills",
+      "Projects:projects",
+      "Feature:feature",
+      "Education:education",
+      "Contact:contact",
+    ],
+  );
 });
 
 test("profile and certificate links are https", () => {

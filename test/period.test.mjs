@@ -1,4 +1,4 @@
-// Date text in the Experience and Education sections (src/lib/period.ts).
+// Date text in the Education section (src/lib/period.ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatPartialDate } from "../src/lib/period.ts";

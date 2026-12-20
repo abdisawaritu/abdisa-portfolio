@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import type { SectionId } from "@/types";
 import { Container } from "./Container";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 /*
@@ -34,15 +35,6 @@ const brandClasses =
 const logoClasses = "h-[28px] w-[42px] shrink-0 md:h-[32px] md:w-[48px]";
 
 /*
- * A section link: body size, weight 500, `foreground`, turning `accent` on
- * hover (the same hover as the secondary Button, 4.5:1 or better). The side
- * padding (8px, 12px from 1024px) and 44px minimum height give a 44px touch
- * target. The focus ring comes from the global `:focus-visible` rule.
- */
-const linkClasses =
-  "inline-flex min-h-11 items-center px-2 font-medium text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none lg:px-3";
-
-/*
  * The links are plain anchors, not `next/link`. A router link to the URL the
  * visitor is already on does nothing, so a second click on the same section
  * link (after scrolling away) would not scroll. A plain anchor always does.
@@ -58,8 +50,8 @@ function sectionHref(sectionId: SectionId): string {
  * right the section links in page order and the theme button. The links appear
  * when they fit (the `nav-fits:` variant in globals.css: from 800px at the
  * default text size). Otherwise the `MobileMenu` button takes their place and
- * opens the same links in a panel under the bar. It does not track the active
- * section (O3).
+ * opens the same links in a panel under the bar. Both mark the link of the
+ * section in view (O32).
  *
  * When the bar is narrower than 20rem (only with enlarged text on a phone, or
  * a screen under 320px) the name is shown to screen readers only, and the logo
@@ -69,6 +61,7 @@ export function Navbar() {
   const links = navigation.map((item) => ({
     label: item.label,
     href: sectionHref(item.sectionId),
+    sectionId: item.sectionId,
   }));
 
   return (
@@ -99,15 +92,7 @@ export function Navbar() {
         </a>
         <div className="flex items-center lg:gap-2">
           <nav aria-label="Main" className="hidden nav-fits:block">
-            <ul className="flex items-center lg:gap-1">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className={linkClasses}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavLinks links={links} />
           </nav>
           <ThemeToggle />
           <MobileMenu links={links} />

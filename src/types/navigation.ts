@@ -4,7 +4,7 @@ export type SectionId =
   | "about"
   | "skills"
   | "projects"
-  | "experience"
+  | "feature"
   | "education"
   | "contact";
 
@@ -13,3 +13,6 @@ export type NavItem = {
   label: string;
   sectionId: SectionId;
 };
+
+/** A `NavItem` with its address, as the navbar and its menu draw it. */
+export type NavLink = NavItem & { href: string };

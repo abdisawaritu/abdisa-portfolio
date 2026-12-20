@@ -154,3 +154,22 @@ The five project cards, their pictures and the "Code" and "Live Demo" buttons, c
 A first version sent the stock photos through Next.js's image service, which sometimes gave up on a slow connection to Unsplash, so the browser now loads them directly.
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Feature section and the marked link (2026-12-19)
+
+"What Can I Do" in place of the Experience section, and the navbar link of the section in view, checked the same way (Linux, Node.js 24, headless Chromium, `next start`). The earlier test scripts were lost when the computer restarted, so these were written again.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (29 tests), build | All pass |
+| Content, both themes | The section takes the place of Experience; six cards in order with the wording of the previous portfolio, six different icons, one "Primary specialization" label, the invitation and "Contact Me". Complete without JavaScript |
+| Layout at 19 widths from 320 to 1920px, and 12 combinations with 125%, 150% or 200% text | One, two or three columns, equal heights beside each other, every title on two lines at the default size, and nothing overflows or leaves its card |
+| Hover on the six cards, both themes | Rises 4px without flicker with the pointer on the bottom edge, the border light moves and the icon turns. With reduced motion only the colors change. On a touch screen a tap leaves nothing raised |
+| Navbar, mobile menu and footer | "Feature" in place of "Experience". Each link lands on its section and is the one marked, after a click, by hand scrolling down and up, at the end of the page, in a very tall window and from the not-found page. Scrolling is smooth, and immediate with reduced motion. No console errors or hydration warnings |
+| "Contact Me" by keyboard, both themes | Reached with Tab from Projects, with a focus ring, and lands on Contact |
+| Contrast of every text and icon, measured from the pixels, both themes, 320 to 1920px, with enlarged text and under the pointer | Text at least 5.72:1 in the light theme and 5.34:1 in the dark one, icons at least 3.72:1 |
+| Theme button | Choosing a theme gives the same pixels as the system setting, after a reload too |
+| Hero, About, Skills, Projects, Education and Contact against the previous commit, each alone on the page, both themes, 1280, 768 and 375px | 36 of 36 pictures pixel-identical |
+| axe (WCAG 2.2 AA and best practices), both themes: home, open menu, hovered button and not-found page | No violations |
+
+Not checked: a real phone, Safari, Firefox and a screen reader.
