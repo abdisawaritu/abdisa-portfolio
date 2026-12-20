@@ -323,3 +323,16 @@ The GCI World entry with the owner's certificate picture, its issue date and des
 | Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical (42 pictures) |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Hydration warning from a browser extension (2026-12-20)
+
+The development terminal showed React's "A tree hydrated but some attributes of the server rendered HTML didn't match" with `cz-shortcut-listen="true"` on `<body>`. That attribute is added by the ColorZilla browser extension before React starts, not by the site. The root layout's `<body>` now has `suppressHydrationWarning`, as `<html>` already had for the theme script.
+
+| Check | Result |
+|---|---|
+| Without an extension | No hydration message in the browser (development server) |
+| With an attribute added to `<body>` before React starts | One message before the fix, none after |
+| With an attribute added to `<main>` | Still reported after the fix, so a real mismatch further down is not hidden |
+| `npm run lint`, `npm run typecheck`, `npm test` (35 tests), build | All pass |
+
+Production builds never show this message. It was only a warning in the development terminal.

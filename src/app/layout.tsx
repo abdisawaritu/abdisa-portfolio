@@ -59,8 +59,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* `id="top"` is where the footer's "Back to top" leads. With an element
           of that name the browser also takes the focus off the link, so the
-          next Tab starts at the top again. */}
-      <body id="top" className="flex min-h-full flex-col font-sans">
+          next Tab starts at the top again. `suppressHydrationWarning`: some
+          browser extensions (ColorZilla adds `cz-shortcut-listen`) put an
+          attribute on `<body>` before React takes over, which React reports as
+          a hydration mismatch in development. It applies to this element's
+          own attributes only, so a real mismatch further down is still
+          reported. */}
+      <body
+        id="top"
+        className="flex min-h-full flex-col font-sans"
+        suppressHydrationWarning
+      >
         <SkipLink />
         <Navbar />
         {children}
