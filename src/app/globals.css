@@ -2,7 +2,8 @@
 
 /* Design tokens: the approved colors (docs/DESIGN.md, section 3). A color that
    differs between the themes is `light-dark(light theme, dark theme)`, and
-   `color-scheme` on <html> (below) picks which of the two applies. */
+   `color-scheme` on <html> (below) picks which of the two applies: dark by
+   default, light once the visitor chooses it. */
 @theme {
   --color-background: light-dark(#ffffff, #0f172a);
   --color-surface: light-dark(#f8fafc, #0b1120);
@@ -155,18 +156,13 @@
    or `aria-disabled="true"`. Used as `inactive:` and `not-inactive:`. */
 @custom-variant inactive (&:is(:disabled, [aria-disabled="true"]));
 
-/* `dark:` follows the theme in use: the visitor's saved choice (`data-theme`
-   on <html>, see src/lib/theme.ts), or else the system's preference. Colors do
-   not need it, because the tokens above already switch. */
+/* `dark:` is on unless the visitor has chosen the light theme (`data-theme`
+   on <html>, see src/lib/theme.ts): the site opens dark, whatever the system
+   prefers (owner request, 2026-12-20). Colors do not need it, because the
+   tokens above already switch. */
 @custom-variant dark {
-  &:where([data-theme="dark"] *) {
+  &:where(:root:not([data-theme="light"]) *) {
     @slot;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme]) *) {
-      @slot;
-    }
   }
 }
 
@@ -328,9 +324,9 @@
 
 @layer base {
   html {
-    /* The system's theme, until the visitor chooses one (below). Native
+    /* Dark, until the visitor chooses the light theme (below). Native
        controls and scrollbars follow it too. */
-    color-scheme: light dark;
+    color-scheme: dark;
     /* Keeps headings visible below the 64px sticky menu */
     scroll-padding-top: 5rem;
   }

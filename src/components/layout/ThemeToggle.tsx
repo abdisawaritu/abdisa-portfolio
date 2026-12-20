@@ -8,8 +8,7 @@ import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
  * in px, like the Menu button, so the header still fits at a large text size.
  * When the section links show it is the last item, and the negative margin
  * lines its icon up with the right edge of the page content. Without
- * JavaScript it cannot work, so it is hidden and the page follows the system's
- * preference.
+ * JavaScript it cannot work, so it is hidden and the page stays dark.
  */
 const buttonClasses =
   "-scroll-mt-20 inline-flex size-[44px] shrink-0 items-center justify-center rounded-button text-foreground transition-colors duration-150 hover:text-accent motion-reduce:transition-none nav-fits:-mr-[12px] noscript:hidden";
@@ -25,20 +24,16 @@ const iconProps = {
   strokeLinejoin: "round",
 } as const;
 
-/** The theme on screen: the visitor's choice, or else the system's. */
+/** The theme on screen: light if the visitor chose it, otherwise dark. */
 function currentTheme(): Theme {
-  const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 /**
  * The navbar's Light and Dark theme button. It shows a moon in the light theme
  * and a sun in the dark one, and its name says what a press will do. Both are
  * switched in CSS (the `dark:` variant), so they are right from the first
- * paint and follow the system without any state here.
+ * paint without any state here.
  */
 export function ThemeToggle() {
   // In development React can remount the page and drop the attribute that the

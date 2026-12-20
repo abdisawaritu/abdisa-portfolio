@@ -336,3 +336,19 @@ The development terminal showed React's "A tree hydrated but some attributes of 
 | `npm run lint`, `npm run typecheck`, `npm test` (35 tests), build | All pass |
 
 Production builds never show this message. It was only a warning in the development terminal.
+
+## Dark by default (2026-12-20)
+
+The site opens in the dark theme whatever the system prefers; the light theme and the saved choice stay (DESIGN.md, O39). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (36 tests), build | All pass. One new test checks that the styles default to dark and no longer follow `prefers-color-scheme` |
+| First visit, with the system set to light, to dark and to no preference | Dark every time, on the home page and the 404 page: `color-scheme` dark at the first moment the document is ready, nothing saved, the button offers the light theme, no console errors |
+| Switching | Pressing the button gives the light theme and saves it, whatever the system prefers; a reload stays light from the first moment, with no dark flash; the 404 page is light too; switching back gives dark and survives a reload |
+| A choice saved earlier | "light" wins over the dark default, "dark" stays dark, and an unknown value falls back to dark |
+| Without JavaScript | Dark, and the theme button is hidden |
+| Both themes unchanged | Pictures of the Hero, About, Skills, Projects, Feature, Education, Contact and the footer in both themes at 1280, 768 and 375px are pixel-identical to the site as it was before (48 of 48) |
+| Navigation (48 checks) and axe (14 runs, WCAG 2.2 AA) | Pass in both themes |
+
+A visitor who has already chosen a theme keeps it. To see the new default in your own browser, open the site in a private window or clear its saved data (the `theme` entry).

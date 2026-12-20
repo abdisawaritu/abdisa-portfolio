@@ -38,10 +38,10 @@ export const metadata: Metadata = {
   openGraph: openGraphBase,
 };
 
-// Lets the browser paint a dark canvas before the styles arrive when the
-// system prefers dark.
+// Lets the browser paint a dark canvas before the styles arrive: the site
+// opens dark.
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
