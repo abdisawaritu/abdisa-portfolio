@@ -237,3 +237,25 @@ The owner's Formspree form, set in the Git-ignored `.env.local`, and the form wi
 | **One real message** through the form to Formspree | Sent 07:38 UTC, one request, answered `200` with `"ok":true`. The owner confirmed that it arrived in the inbox |
 
 Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Education section redesign (2026-12-20)
+
+Academic background, certifications and training, languages (moved from About) and work experience (restored from the removed Experience section) in one section (DESIGN.md, O35). Checked the same way (Linux, Node.js 24, headless Chromium, `next start`, with a stand-in form address).
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (32 tests), build | All pass |
+| Content | Three schools, three programs, three languages and two jobs as written; no languages left in About; no "B.A.", ALX or confidential Weder Strategies detail in the page |
+| Credential button | None shown, as no address is set. With one temporary address (removed afterwards): one button, on that card only, 44px tall, opening in a new tab with `noopener noreferrer` |
+| "More about this role" | Opens and closes with Enter and Space, shows the three other highlights, has a focus ring and a 44px target |
+| Layout | Two columns from 1024px and one below it, with no horizontal overflow from 320 to 1920px in both themes, also with text at 200% |
+| Navigation | The navbar and footer links reach the section and it is marked; there is no Experience link or section |
+| Contrast (measured from pictures, also under the pointer) | All 24 cases pass |
+| axe (WCAG 2.2 AA and best practices) | No violations, for the section with its panel open and for the whole site |
+| Hover and motion | A card rises 4px while its list item stays still; nothing moves with reduced motion |
+| Navigation, Feature, footer and Contact suites | All pass. One Feature assertion was updated: the internship titles may now appear, inside Education only |
+| Other sections | Hero, Skills, Projects, Feature and Contact are pixel-identical (30 pictures); only About and Education changed |
+
+Known limit: at 320px with text at 200%, a few long capitalised words split across lines. Nothing is cut off.
+
+Not checked: a real phone, Safari, Firefox and a screen reader.

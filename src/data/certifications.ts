@@ -1,28 +1,36 @@
 import type { Credential } from "@/types";
 
 /*
- * Certifications and training (docs/DESIGN.md, O6 and O24). The Evangadi
- * Tech program is a certificate, and the owner holds it. ALX has no
- * certificate, so it is training and is never described as a certification.
- * The program title for Evangadi comes from the owner's résumé, and the ALX
- * title comes from the owner's previous website. No dates or verification
- * links are shown, because none are confirmed.
+ * Certifications and professional training (docs/DESIGN.md, O35). The program
+ * names are the owner's wording of 2026-12-20. The owner holds the Evangadi
+ * certificate and completed the program. Whether a certificate was issued for
+ * the other two is not confirmed, so they are shown as training, with no
+ * status. No dates or links are shown, because none are confirmed.
+ *
+ * To add a "View Credential" button, set `verificationUrl` to the real https
+ * address. To call an entry a certificate, change its `kind`.
  */
 export const certifications: Credential[] = [
   {
-    title: "AI-Powered Full Stack Web Application Development",
+    title: "AI-Powered Full Stack Application Development",
     issuer: "Evangadi Tech Academy",
     kind: "certificate",
-    // TODO(content): the start and completion dates, and a verification link
-    // if there is one, once the owner provides them (O24).
+    status: "completed",
+    // TODO(content): the dates, and `verificationUrl` if there is one.
     period: null,
   },
   {
-    title: "AI Career Essentials",
-    issuer: "ALX Africa",
+    title: "Data Science and AI",
+    issuer: "GCI World",
     kind: "training",
-    // TODO(content): the year (2024 is on the previous website only), once the
-    // owner confirms it (O24).
+    // TODO(content): the status, the dates and `verificationUrl`.
+    period: null,
+  },
+  {
+    title: "Programming",
+    issuer: "Udacity / Five Million Ethiopian Coders",
+    kind: "training",
+    // TODO(content): the status, the dates and `verificationUrl`.
     period: null,
   },
 ];

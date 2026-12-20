@@ -3,7 +3,7 @@ import { ProfileCard } from "@/components/ui/ProfileCard";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AboutContent, HeroContent, Profile } from "@/types";
 
-type AboutProps = Pick<Profile, "name" | "about" | "languages"> &
+type AboutProps = Pick<Profile, "name" | "about"> &
   Pick<HeroContent, "photo"> &
   AboutContent;
 
@@ -12,11 +12,12 @@ const headingId = "about-heading";
 
 /**
  * The About section (docs/DESIGN.md, section 9), after the owner's design
- * reference of 2026-12-19: a profile card beside the heading, the text, "My
- * Journey in Numbers" and the spoken languages, with `electric` blue accents.
+ * reference of 2026-12-19: a profile card beside the heading, the text and "My
+ * Journey in Numbers", with `electric` blue accents.
  *
- * Layout: from 1024px the card fills columns 1 to 4 of the 12-column grid, as
- * tall as the content in columns 5 to 12. Below that everything is one column:
+ * Layout: from 1024px the card fills columns 1 to 4 of the 12-column grid and
+ * the content columns 5 to 12, both as tall as the taller one; the statistics
+ * stay level with the card's lower edge. Below that everything is one column:
  * the heading, the card, then the rest. The heading comes first in the code
  * too, so a screen reader hears it before the card it belongs to.
  *
@@ -24,8 +25,7 @@ const headingId = "about-heading";
  * their own column in rem, so enlarged text gets fewer columns and no label
  * runs out of its card.
  *
- * The text, the statistics and the languages are each shown only when they
- * have content.
+ * The text and the statistics are each shown only when they have content.
  */
 export function About({
   name,
@@ -33,7 +33,6 @@ export function About({
   photo,
   about,
   stats,
-  languages,
 }: AboutProps) {
   return (
     <Section
@@ -58,7 +57,7 @@ export function About({
           photo={photo}
           className="mt-8 lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0"
         />
-        <div className="@container mt-8 space-y-10 lg:col-span-8 lg:col-start-5 lg:mt-0 lg:pl-6">
+        <div className="@container mt-8 space-y-10 lg:col-span-8 lg:col-start-5 lg:mt-0 lg:flex lg:flex-col lg:justify-between lg:pl-6">
           {about && about.length > 0 ? (
             <div className="space-y-4">
               {about.map((paragraph) => (
@@ -76,19 +75,6 @@ export function About({
                   <StatCard key={stat.label} {...stat} />
                 ))}
               </ul>
-            </div>
-          ) : null}
-          {languages.length > 0 ? (
-            <div>
-              <h3 className="text-label text-muted">Languages</h3>
-              <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4 wrap-anywhere">
-                {languages.map((language) => (
-                  <div key={language.name}>
-                    <dt className="font-medium">{language.name}</dt>
-                    <dd className="text-sm text-muted">{language.level}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           ) : null}
         </div>

@@ -1,4 +1,5 @@
 import type { DateRange, Pending } from "./common";
+import type { EducationStatus } from "./education";
 
 /**
  * "certificate": the owner holds a certificate for it.
@@ -12,6 +13,11 @@ export type Credential = {
   issuer: string;
   kind: CredentialKind;
   period: Pending<DateRange>;
-  /** Link that verifies a certificate. Leave out if there is none. */
+  /** Leave out until the owner confirms it: no status is then shown. */
+  status?: EducationStatus;
+  /**
+   * The address of the certificate or its verification page. The "View
+   * Credential" button appears only when this is set. Never guess one.
+   */
   verificationUrl?: string;
 };

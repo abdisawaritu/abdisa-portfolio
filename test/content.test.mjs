@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { certifications } from "../src/data/certifications.ts";
 import { contact } from "../src/data/contact.ts";
+import { education } from "../src/data/education.ts";
+import { experience } from "../src/data/experience.ts";
 import { features, featuresCta } from "../src/data/features.ts";
 import { hero } from "../src/data/hero.ts";
 import { navigation } from "../src/data/navigation.ts";
@@ -85,6 +87,20 @@ test("profile and certificate links are https", () => {
   ].filter(Boolean);
   for (const url of urls) {
     assert.ok(isHttps(url), url);
+  }
+});
+
+test("every school and job has dates in order, and every job a description", () => {
+  for (const { period, institution, organization } of [
+    ...education,
+    ...experience,
+  ]) {
+    if (period && period.end !== "present") {
+      assert.ok(period.start <= period.end, institution ?? organization);
+    }
+  }
+  for (const { organization, highlights } of experience) {
+    assert.ok(highlights.length > 0, `${organization} has no description`);
   }
 });
 

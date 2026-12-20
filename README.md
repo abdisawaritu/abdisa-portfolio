@@ -73,13 +73,13 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 
 | File | Content |
 | --- | --- |
-| `profile.ts` | Name, role, location, About text, languages, profile links, email, phone number and CV link |
+| `profile.ts` | Name, role, location, About text, languages (shown in Education), profile links, email, phone number and CV link |
 | `hero.ts` | The greeting, the typed roles, the Hero buttons and the photo (also used in About) |
 | `about.ts` | The title in the About section's profile card and the "My Journey in Numbers" figures |
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order, and the line below the heading |
 | `features.ts` | The six cards of the Feature section, the line below its heading and the invitation below the cards |
-| `education.ts`, `certifications.ts` | Education entries, certifications and training |
+| `education.ts`, `certifications.ts`, `experience.ts` | The Education section: its line below the heading and the schools, certifications and training, and work experience. To show a "View Credential" button, set `verificationUrl` to the real address |
 | `navigation.ts` | The section links shared by the navbar and the footer |
 | `footer.ts` | The short introduction under the name in the footer |
 | `contact.ts` | The Contact section's heading, card titles, form wording, subject choices and closing line |
@@ -109,8 +109,9 @@ src/app/                    layout.tsx, page.tsx, not-found.tsx, robots.ts, site
                             (design tokens), favicon.ico, apple-icon.png, opengraph-image.jpg
 src/components/layout/      Container, Section, Navbar, NavLinks, MobileMenu, ThemeToggle, Footer, SkipLink
 src/components/sections/    Hero, About, Skills, Projects, Features, Education, Contact, ContactForm
-src/components/ui/          Button, Tag, Card, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
-                            ElectricParts, FeatureCard, FeatureIcons, ContactCard, ContactIcons, TimelineEntry, PeriodText, TextField, SelectField, TextArea, FieldParts,
+src/components/ui/          Button, Tag, ProjectCard, ProfileCard, StatCard, SkillCard, SkillParts,
+                            ElectricParts, FeatureCard, FeatureIcons, ContactCard, ContactIcons, ResumeParts, ResumeIcons,
+                            EducationCard, CredentialCard, LanguageCard, ExperienceCard, PeriodText, TextField, SelectField, TextArea, FieldParts,
                             TypingText, SocialLinkList, SocialIcons
 src/data/                   the static content modules listed above
 src/lib/                    period.ts (date text), contactForm.ts (form validation), site.ts (site metadata),

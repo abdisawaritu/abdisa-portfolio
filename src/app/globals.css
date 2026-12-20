@@ -28,6 +28,14 @@
   --color-contact-fill-hover: #b91c1c;
   --color-contact-fill-busy: #991b1b;
 
+  /* The Education section: a neutral off-white, or charcoal, with its own card,
+     border and text colors and a soft red behind badges and icons. */
+  --color-resume: light-dark(#f6f6f7, #141416);
+  --color-resume-card: light-dark(#ffffff, #1d1d20);
+  --color-resume-line: light-dark(#e4e4e7, #2f2f35);
+  --color-resume-muted: light-dark(#52525b, #a1a1aa);
+  --color-resume-soft: light-dark(#fdf0f1, #2f1d21);
+
   --color-line: light-dark(#e2e8f0, #1e293b);
   --color-field: light-dark(#64748b, #7c8aa0);
 

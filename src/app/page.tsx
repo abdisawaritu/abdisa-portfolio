@@ -9,7 +9,8 @@ import { Skills } from "@/components/sections/Skills";
 import { about } from "@/data/about";
 import { certifications } from "@/data/certifications";
 import { contact } from "@/data/contact";
-import { education } from "@/data/education";
+import { education, resumeIntro } from "@/data/education";
+import { experience } from "@/data/experience";
 import { features, featuresCta, featuresIntro } from "@/data/features";
 import { hero } from "@/data/hero";
 import { profile } from "@/data/profile";
@@ -59,12 +60,17 @@ export default function Home() {
         photo={hero.photo}
         about={profile.about}
         stats={about.stats}
-        languages={profile.languages}
       />
       <Skills groups={skills} learning={alwaysLearning} />
       <Projects intro={projectsIntro} projects={projects} />
       <Features intro={featuresIntro} features={features} cta={featuresCta} />
-      <Education education={education} credentials={certifications} />
+      <Education
+        intro={resumeIntro}
+        education={education}
+        credentials={certifications}
+        languages={profile.languages}
+        experience={experience}
+      />
       <Contact
         content={contact}
         email={profile.email}

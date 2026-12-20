@@ -1,14 +1,16 @@
 import type { Education } from "@/types";
 
+/** The line below the heading: the owner's wording, with its typos fixed. */
+export const resumeIntro =
+  "My academic journey, technical skills, certifications and project experience reflect my commitment to continuous learning and professional growth in software engineering and web development.";
+
 /*
  * Newest first. Addis Ababa University is the owner's confirmed entry: the
  * qualification, the dates (the end is the expected graduation) and the
- * coursework were approved by the owner. For the CPU college, the degree type,
- * dates and status come from the owner's previous website, which the owner told
- * us to use on 2026-12-18; the résumé says B.A., and the owner should confirm
- * the degree type (docs/DESIGN.md, O24). The college's name is the one in the
- * World Higher Education Database (whed.net) and on the résumé. The high school
- * details come from the previous website, and the owner approved showing them.
+ * coursework were approved by the owner. The CPU college's name, degree, dates
+ * and status are the owner's wording of 2026-12-20; the résumé says B.A., and
+ * the owner asked not to use it. The high school details come from the previous
+ * website, and the owner approved showing them.
  */
 export const education: Education[] = [
   {
@@ -30,7 +32,7 @@ export const education: Education[] = [
     ],
   },
   {
-    institution: "CPU Business and Information Technology College",
+    institution: "CPU Business and Technology College",
     qualification: "Bachelor of Science in Computer Science",
     // The end is the expected graduation, as for Addis Ababa University.
     period: { start: "2024", end: "2028" },
