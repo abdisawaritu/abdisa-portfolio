@@ -367,3 +367,17 @@ The Evangadi and Udacity cards have a description of exactly three short lines e
 | Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical to the previous commit (42 of 48 pictures; the other 6 are the Education section) |
 
 The lines come from the owner's earlier portfolio wording, the owner's Evangadi repository and the Udacity program's public listing; the sources and what was left out are in O40. Not checked: a real phone, Safari, Firefox and a screen reader.
+
+## Four projects and two new live demos (2026-12-21)
+
+The Apple Store Clone was removed from the Projects section and the live demos of the ChatGPT and Netflix clones were added (DESIGN.md, O30). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address. The previous commit's build was served next to it for comparison.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (37 tests), build | All pass |
+| The cards | Exactly four, in the order Forum, Dinkinesh, ChatGPT, Netflix. For the four, the sentence, technologies, picture, alt text and "Code" link are identical to the previous build, and so are the Forum's and Dinkinesh's "Live Demo" links. No trace of the Apple project is left in the page (text, links, picture names, alt text), and its picture file is no longer served (404) |
+| The two new buttons | Both addresses answer HTTP 200 over valid HTTPS with no redirect. A real click opens a new tab at the right address (4 of 4 clicks, both demos), the page answers 200 and its app appears on screen, with no script error in that page. The portfolio tab stays where it was. The links have `target="_blank"` and `rel="noopener noreferrer"`, and the accessible name says which project they belong to. By keyboard, one Tab from "Code" reaches "Live Demo", it shows a focus ring, and Enter opens the demo |
+| Layout, light and dark, at 320, 375, 425, 735, 736, 768, 1024, 1280 and 1920px (18 cases) | One column below 736px and a 2×2 grid from it, cards of equal size with their rows aligned, no sideways scroll, nothing outside its card, all four pictures loaded, no console message. The section is also complete without JavaScript |
+| Other sections | Hero, About, Skills, Feature, Education, Contact and the footer are pixel-identical to the previous commit, light and dark, at 1280, 768 and 375px (42 of 48 pictures; the other 6 are the Projects section, which is shorter) |
+
+The two demos are slow to load on the test machine's connection (5 to 15 seconds, once 54 seconds, even a 9-byte file took 6 seconds), but their files are small (about 150 KB each) and nothing failed; a strict "page fully loaded" check timed out in two of five full runs for that reason, so the final check waits for the page's status and for the app to appear instead. Not checked: a real phone, Safari, Firefox and a screen reader.

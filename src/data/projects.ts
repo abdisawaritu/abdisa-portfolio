@@ -51,25 +51,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "apple-store-clone",
-    title: "Apple Store Clone",
-    description:
-      "A responsive rebuild of the Apple homepage and product sections.",
-    technologies: ["HTML", "CSS", "Bootstrap"],
-    // The page in the picture is new-apple-index.html in this folder.
-    repoUrl:
-      "https://github.com/abdisawaritu/Evangadi/tree/main/Phase-1/Week-6/AppleBootstrapProject/Project/apple-responsive-staring-base-code",
-    // TODO(content): the live demo, if there is one.
-    liveUrl: null,
-    // The picture of the previous portfolio.
-    image: {
-      src: "/images/projects/apple-store-clone.png",
-      alt: "Top of the page: a half-open MacBook Air under its name and the buttons “Learn more” and “Buy”.",
-      width: 910,
-      height: 762,
-    },
-  },
-  {
     slug: "chatgpt-clone",
     title: "ChatGPT Clone",
     description:
@@ -77,8 +58,7 @@ export const projects: Project[] = [
     technologies: ["React", "Node.js", "Express", "MySQL", "Google Gemini API"],
     repoUrl:
       "https://github.com/abdisawaritu/Evangadi/tree/main/Phase-4(AI-Powered-Application-Development)/Week-2(Chatgpt-Clone)/chatgpt-clone",
-    // TODO(content): the live demo, which the owner will add later.
-    liveUrl: null,
+    liveUrl: "https://chat.abdisawaritu.com/",
     // TODO(content): a screenshot of the app. Until then, a free stock photo by
     // Levart_Photographer: https://unsplash.com/photos/drwpcjkvxuU
     image: {
@@ -95,8 +75,7 @@ export const projects: Project[] = [
       "A Netflix-inspired app for browsing trending movies and shows.",
     technologies: ["React", "Vite", "JavaScript", "Axios", "TMDB API", "Swiper"],
     repoUrl: "https://github.com/abdisawaritu/netflix",
-    // TODO(content): the live demo, which the owner will add later.
-    liveUrl: null,
+    liveUrl: "https://netflix-clone-five-weld-55.vercel.app",
     // TODO(content): a screenshot of the app. Until then, a free stock photo by
     // Thibault Penin: https://unsplash.com/photos/GrzoKN1aqSg
     image: {
