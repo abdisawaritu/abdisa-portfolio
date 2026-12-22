@@ -133,14 +133,15 @@ The site is meant to be hosted on Vercel.
 
 A static export (`output: 'export'`) is not supported, because the project uses `cacheComponents`. The security headers are set in `next.config.ts`.
 
-### Releasing, and moving abdisawaritu.com to this site
+### Moving abdisawaritu.com to this site
 
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) explains how a push becomes a release, how to roll back, and every step to move `abdisawaritu.com` from the previous cPanel website to this site without losing email or the forum. The short version:
+The domain serves the previous website today, from the same server as `forum.abdisawaritu.com` and the domain's email.
 
-- The domain's DNS lives on the hosting company's name servers, and its email is reached through the name `abdisawaritu.com` itself. Make email independent of the website first (a `mail` A record and the MX record on `mail.abdisawaritu.com`), then change only the apex A records and `www`.
-- Do not use Vercel's name servers, and keep the `forum` record.
-- Set `SITE_URL` to `https://abdisawaritu.com` afterwards and redeploy.
-- The previous site's CV link and two pages redirect permanently to the new site (`next.config.ts`).
+- Add the domain in the Vercel project and change only the records Vercel asks for (the domain itself and `www`).
+- Keep the `forum` record, so the live demo stays up.
+- The MX record points at `abdisawaritu.com` itself. Before changing that address, point the MX record at a separate name (for example `mail`) that keeps the current server's address, or email to the domain stops arriving.
+- Set `SITE_URL` to `https://abdisawaritu.com`.
+- The previous website and its files go offline when the records change.
 
 ## Accessibility
 

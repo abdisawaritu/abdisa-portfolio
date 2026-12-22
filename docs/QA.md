@@ -367,17 +367,3 @@ The Evangadi and Udacity cards have a description of exactly three short lines e
 | Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical to the previous commit (42 of 48 pictures; the other 6 are the Education section) |
 
 The lines come from the owner's earlier portfolio wording, the owner's Evangadi repository and the Udacity program's public listing; the sources and what was left out are in O40. Not checked: a real phone, Safari, Firefox and a screen reader.
-
-## Moving the domain: preparation (2026-12-21)
-
-The previous website's addresses redirect to the new site, and the domain is attached to the Vercel project (DESIGN.md, O41; steps in DEPLOYMENT.md). No DNS record was changed.
-
-| Check | Result |
-|---|---|
-| `npm run lint`, `npm run typecheck`, `npm test` (38 tests) | All pass. A new test checks that every redirect is permanent, that its target file exists and that its section exists |
-| Redirects on a production build | `/documents/Abdisa_Waritu_CV.pdf` gives 308 to `/documents/abdisa-waritu-cv.pdf` and then the exact published CV (same bytes); `/index.html` gives 308 to `/`; `/service-details.html` gives 308 to `/#feature`; the new CV and `/` answer 200 and an unknown address 404 |
-| Vercel | `abdisawaritu.com` and `www.abdisawaritu.com` are attached to the project and verified for the account; Vercel reports "invalid configuration" until the DNS is changed, as expected, and recommends two A records and one CNAME |
-| DNS read from the hosting company's name servers | Recorded in DEPLOYMENT.md, section 3.1: apex A, `www` CNAME, MX pointing at the apex, `mail` CNAME, SPF with `+a`, a DKIM key, no DMARC, and A records for `forum`, `webmail`, `cpanel`, `whm` and `ftp` |
-| HTTPS on the existing names | `abdisawaritu.com`, `www`, `forum`, `webmail`, `mail` and `cpanel` answer 200 with a valid certificate; `whm` and `ftp` are not web addresses |
-
-Not done, by design: any DNS change, any cPanel change, and removing the old files (the owner does these, in the order of DEPLOYMENT.md).
