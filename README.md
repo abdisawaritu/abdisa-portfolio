@@ -79,7 +79,7 @@ All the text on the site lives in `src/data`, and the sections only display it. 
 | `skills.ts` | The skill categories with their sentence, icon and skills (no levels), and the "Always Learning" text |
 | `projects.ts` | The projects, in display order, and the line below the heading |
 | `features.ts` | The six cards of the Feature section, the line below its heading and the invitation below the cards |
-| `education.ts`, `certifications.ts`, `experience.ts` | The Education section: its line below the heading and the schools, certifications and training, and work experience. In `certifications.ts`, `certificate` is the picture of a certificate (a file in `public/images/certificates/`, never edited) and `issued` its date; set `description` to replace "Description coming soon.", and `verificationUrl` to turn "Credential coming soon" into "View Credential" |
+| `education.ts`, `certifications.ts`, `experience.ts` | The Education section: its line below the heading and the schools, certifications and training, and work experience. In `certifications.ts`, `certificate` is the picture of a certificate (a file in `public/images/certificates/`, never edited) and `issued` its date; set `description` (one sentence, or a list of three short lines) to replace "Description coming soon.", and `verificationUrl` to turn "Credential coming soon" into "View Credential" |
 | `navigation.ts` | The section links shared by the navbar and the footer |
 | `footer.ts` | The short introduction under the name in the footer |
 | `contact.ts` | The Contact section's heading, card titles, form wording, subject choices and closing line |

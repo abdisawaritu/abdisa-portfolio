@@ -16,7 +16,7 @@ const kindLabels: Record<CredentialKind, string> = {
  * One certification or training program: the credential button at the top left,
  * then the program as an H4, the institution, the dates, a description, and the
  * kind and status, which stay at the bottom so they line up in cards side by
- * side. With a picture of the certificate the button is "View Certificate",
+ * side. A description given as lines is a short list of three. With a picture of the certificate the button is "View Certificate",
  * which opens the viewer. With only a `verificationUrl` it is the "View
  * Credential" link; with neither, a certificate has a disabled placeholder, so
  * no address is ever made up. The icon is left out where the card is too
@@ -98,9 +98,17 @@ export function CredentialCard({ credential }: { credential: Credential }) {
               Issued <time dateTime={issued}>{formatIsoDate(issued)}</time>
             </p>
           ) : null}
-          <p className="mt-2 text-muted">
-            {description ?? "Description coming soon."}
-          </p>
+          {Array.isArray(description) ? (
+            <ul className="mt-2 list-disc space-y-0.5 pl-4 text-muted marker:text-electric @min-[17rem]:pl-5">
+              {description.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-muted">
+              {description ?? "Description coming soon."}
+            </p>
+          )}
           <div className="mt-auto flex flex-wrap gap-2 pt-3">
             <Badge>{kindLabels[kind]}</Badge>
             {status ? <StatusBadge status={status} /> : null}

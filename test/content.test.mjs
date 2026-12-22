@@ -111,6 +111,21 @@ test("an issue date is a real date", () => {
   }
 });
 
+test("a description given as lines is exactly three short lines", () => {
+  const lined = certifications.filter((c) => Array.isArray(c.description));
+  assert.ok(lined.length >= 2, "Evangadi and Udacity have three lines each");
+  for (const { title, description } of lined) {
+    assert.equal(description.length, 3, `${title}: three lines`);
+    assert.equal(new Set(description).size, 3, `${title}: three different lines`);
+    for (const line of description) {
+      // More than 46 characters no longer fit one line in the narrowest
+      // desktop card (1024px).
+      assert.ok(line.length > 10 && line.length <= 46, `${title}: "${line}"`);
+      assert.doesNotMatch(line, /\.$/, `${title}: a line has no full stop`);
+    }
+  }
+});
+
 test("a local résumé path points at a file in public/", () => {
   if (profile.resumeUrl?.startsWith("/")) {
     assert.ok(existsSync(publicFile(profile.resumeUrl)), profile.resumeUrl);

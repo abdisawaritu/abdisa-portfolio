@@ -352,3 +352,18 @@ The site opens in the dark theme whatever the system prefers; the light theme an
 | Navigation (48 checks) and axe (14 runs, WCAG 2.2 AA) | Pass in both themes |
 
 A visitor who has already chosen a theme keeps it. To see the new default in your own browser, open the site in a private window or clear its saved data (the `theme` entry).
+
+## Three-line descriptions for Evangadi and Udacity (2026-12-21)
+
+The Evangadi and Udacity cards have a description of exactly three short lines each (DESIGN.md, O40). Checked on Linux with Node.js 24 and headless Chromium against the production build (`next start`), with a stand-in form address. The previous commit's build was served next to it for comparison.
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `npm run typecheck`, `npm test` (37 tests), build | All pass. A new test checks that a description given as lines is exactly three different lines of at most 46 characters, with no full stop |
+| The lines (98 checks, light and dark, at 320, 375, 768, 1023, 1024, 1280 and 1920px) | Each card shows exactly its three lines. From 1024px, where the cards are in two columns, every line fits on one line. In a narrower card a line wraps, never more than three items |
+| Everything else on the cards | No "Description coming soon." is left; the two "Credential coming soon" buttons are unchanged; the GCI World card keeps its sentence, and its certificate viewer still opens and closes; nothing runs off the page and there are no console messages |
+| Contrast (measured from pictures, 20 cases, both themes, also with a card under the pointer and with text at 200%) | Lowest text 4.98:1 in the light theme and 5.44:1 in the dark one; the new list markers are 3:1 or more |
+| axe (WCAG 2.2 AA and best practices) | No violations on the Education section in both themes (6 runs) |
+| Other sections | Hero, About, Skills, Projects, Feature, Contact and the footer are pixel-identical to the previous commit (42 of 48 pictures; the other 6 are the Education section) |
+
+The lines come from the owner's earlier portfolio wording, the owner's Evangadi repository and the Udacity program's public listing; the sources and what was left out are in O40. Not checked: a real phone, Safari, Firefox and a screen reader.

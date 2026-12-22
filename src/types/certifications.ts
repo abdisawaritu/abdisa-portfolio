@@ -13,8 +13,12 @@ export type Credential = {
   issuer: string;
   kind: CredentialKind;
   period: Pending<DateRange>;
-  /** What the program covered. `null` shows "Description coming soon.". */
-  description: Pending<string>;
+  /**
+   * What the program covered: one sentence, or a list of short lines (three,
+   * each short enough for one line on a desktop). `null` shows "Description
+   * coming soon.".
+   */
+  description: Pending<string | string[]>;
   /** Leave out until the owner confirms it: no status is then shown. */
   status?: EducationStatus;
   /** The date on the certificate, as "YYYY-MM-DD". Never guess one. */

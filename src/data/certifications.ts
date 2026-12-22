@@ -9,6 +9,16 @@ import type { Credential } from "@/types";
  * set `verificationUrl` to the real https address to turn the disabled
  * "Credential coming soon" button into "View Credential".
  *
+ * Evangadi (O40): the three lines follow the owner's own earlier wording of the
+ * program (HTML, CSS, Bootstrap, JavaScript, React, Node.js, Express.js,
+ * MySQL, Git, GitHub, AI-assisted development, real-world projects) and the
+ * AI-powered projects of the owner's Evangadi repository (a ChatGPT clone and
+ * a forum). MongoDB, which the résumé also names, is left out because nothing
+ * in that repository uses it. Udacity (O40): the three lines are the topics
+ * that the program's public listing gives for its "Programming Fundamentals"
+ * course (programming logic, problem solving, code structure, best practices,
+ * essential coding skills). It names no language, so none is claimed.
+ *
  * The GCI World entry has the owner's picture of the certificate (O38). Its
  * description and its issue date are the wording and the date printed on it.
  * The file is kept exactly as supplied. No certificate number and no
@@ -20,9 +30,13 @@ export const certifications: Credential[] = [
     issuer: "Evangadi Tech Academy",
     kind: "certificate",
     status: "completed",
-    // TODO(content): the dates, the description and `verificationUrl`.
+    // TODO(content): the dates and `verificationUrl`.
     period: null,
-    description: null,
+    description: [
+      "Frontend: HTML, CSS, JavaScript and React",
+      "Backend: Node.js, Express.js and MySQL",
+      "AI-powered apps: a ChatGPT clone and a forum",
+    ],
   },
   {
     title: "Data Science and AI",
@@ -47,8 +61,12 @@ export const certifications: Credential[] = [
     issuer: "Udacity / Five Million Ethiopian Coders",
     kind: "certificate",
     status: "completed",
-    // TODO(content): the dates, the description and `verificationUrl`.
+    // TODO(content): the dates and `verificationUrl`.
     period: null,
-    description: null,
+    description: [
+      "Programming logic and problem solving",
+      "Code structure and programming best practices",
+      "Essential coding skills for developers",
+    ],
   },
 ];
