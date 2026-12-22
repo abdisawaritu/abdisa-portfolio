@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import nextConfig from "../next.config.ts";
 import { certifications } from "../src/data/certifications.ts";
 import { contact } from "../src/data/contact.ts";
 import { education } from "../src/data/education.ts";
@@ -124,6 +125,23 @@ test("a description given as lines is exactly three short lines", () => {
       assert.doesNotMatch(line, /\.$/, `${title}: a line has no full stop`);
     }
   }
+});
+
+test("the old website's addresses lead to files and sections that exist", async () => {
+  const redirects = await nextConfig.redirects();
+  assert.ok(redirects.length >= 3);
+  for (const { source, destination, permanent } of redirects) {
+    assert.ok(permanent, `${source} is a permanent redirect`);
+    const [path, hash] = destination.split("#");
+    if (path.startsWith("/documents/")) {
+      assert.ok(existsSync(publicFile(path)), `${destination} is missing`);
+    }
+    if (hash) {
+      assert.ok(navigation.some((item) => item.sectionId === hash), `#${hash} is not a section`);
+    }
+  }
+  // The old CV link is the one the previous website had.
+  assert.ok(redirects.some(({ source }) => source === "/documents/Abdisa_Waritu_CV.pdf"));
 });
 
 test("a local résumé path points at a file in public/", () => {

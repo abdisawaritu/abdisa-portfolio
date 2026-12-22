@@ -21,6 +21,22 @@ const securityHeaders = [
   },
 ];
 
+/*
+ * Addresses of the previous website (a template on the owner's cPanel hosting,
+ * docs/DEPLOYMENT.md), which people may have saved or shared: the CV file and
+ * its two pages. They lead to the new site's CV and sections, so old links
+ * keep working after abdisawaritu.com moves here. They are permanent (308).
+ */
+const previousSiteRedirects = [
+  {
+    source: "/documents/Abdisa_Waritu_CV.pdf",
+    destination: "/documents/abdisa-waritu-cv.pdf",
+    permanent: true,
+  },
+  { source: "/index.html", destination: "/", permanent: true },
+  { source: "/service-details.html", destination: "/#feature", permanent: true },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -29,6 +45,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return previousSiteRedirects;
   },
   turbopack: {
     rules: {
